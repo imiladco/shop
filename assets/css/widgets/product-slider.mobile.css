@@ -1,0 +1,37 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-ps {
+	--ck-ps-gap: 12px;
+	--ck-ps-bleed-x: 16px;
+	--ck-ps-per-view: 1.55;
+	--ck-ps-arrows: none;
+}
+
+.ck-card,
+.ck-ps--card .ck-sk__card {
+	padding: 6px;
+	border-radius: 16px;
+}
+
+.ck-card .ck-card__title {
+	font-size: 13.5px;
+}
+
+/* موبایلِ پهن: عرض کارت همان می‌ماند و کارت بیشتری دیده می‌شود (Config::FIT) */
+@media (min-width: 480px) {
+	.ck-ps--fit {
+		--ck-ps-fit: 1.35;
+	}
+}
+
+@media (min-width: 620px) {
+	.ck-ps--fit {
+		--ck-ps-fit: 1.75;
+	}
+}
+
+@media (min-width: 768px) {
+	.ck-ps--fit {
+		--ck-ps-fit: 2.1;
+	}
+}

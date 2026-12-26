@@ -1,0 +1,14 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-br {
+	--ck-br-w: 116px;
+	--ck-br-gap: 8px;
+}
+
+.ck-br .ck-br__tile {
+	height: 76px;
+}
+
+.ck-br .ck-br__logo {
+	max-height: 44px;
+}

@@ -1,0 +1,42 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-sh {
+	/* اگر المنتور پیش‌فرض موبایل کنترل‌ها را چاپ نکرده باشد */
+	--ck-sh-head: grid;
+	--ck-sh-divider: none;
+	--ck-sh-desc-start: 0px;
+	--ck-sh-dock-dir: column;
+	--ck-sh-dock-align: stretch;
+	--ck-sh-dock-line: 0px;
+	--ck-sh-tabs-line: var(--ck-sh-track-width);
+	--ck-sh-link-full: none;
+	--ck-sh-link-short: inline;
+	--ck-sh-cond-align: flex-start;
+	--ck-sh-icon-gap: 12px;
+
+	row-gap: 14px;
+}
+
+.ck-sh__dock {
+	gap: 12px;
+}
+
+.ck-sh .ck-sh__title {
+	line-height: 30px;
+	white-space: normal;
+}
+
+.ck-sh .ck-sh__desc {
+	font-size: 13.5px;
+	line-height: 22px;
+}
+
+.ck-sh .ck-sh__option {
+	height: 46px;
+	font-size: 13.5px;
+}
+
+.ck-sh .ck-sh__cond-item {
+	height: 38px;
+	padding: 0 14px;
+}

@@ -172,17 +172,6 @@
 	padding-bottom: 14px;
 }
 
-@media (max-width: 767px) {
-	.ck-ln {
-		--ck-ln-rows: var(--ck-ln-half);
-	}
-
-	.ck-ln .ck-ln__list {
-		grid-auto-columns: minmax(0, 1fr);
-		column-gap: 12px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.ck-ln :is(.ck-ln__chevron, .ck-ln__icon, .ck-ln__link),
 	.ck-ln .ck-ln__link::before {

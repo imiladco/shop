@@ -8,6 +8,8 @@
 
 .ck-ps {
 	--ck-ps-per-view: 4;
+	--ck-ps-fit: 1;
+	--ck-ps-shown: calc(var(--ck-ps-per-view) * var(--ck-ps-fit));
 	--ck-ps-gap: 16px;
 	--ck-ps-bleed-y: 36px;
 	--ck-ps-bleed-x: 10px;
@@ -67,7 +69,7 @@
 }
 
 .ck-ps:not(.is-ready) .swiper-slide {
-	width: calc((100% - (var(--ck-ps-per-view) - 1) * var(--ck-ps-gap)) / var(--ck-ps-per-view));
+	width: calc((100% - (var(--ck-ps-shown) - 1) * var(--ck-ps-gap)) / var(--ck-ps-shown));
 }
 
 .ck-ps-equal-yes .swiper-wrapper {
@@ -282,7 +284,7 @@ body:not(.rtl) .ck-ps__arrow-icon.is-design svg {
 }
 
 .ck-ps__skeleton .ck-sk__card {
-	flex: 0 0 calc((100% - (var(--ck-ps-per-view) - 1) * var(--ck-ps-gap)) / var(--ck-ps-per-view));
+	flex: 0 0 calc((100% - (var(--ck-ps-shown) - 1) * var(--ck-ps-gap)) / var(--ck-ps-shown));
 	min-width: 0;
 }
 
@@ -663,25 +665,6 @@ body:not(.rtl) .ck-ps__arrow-icon.is-design svg {
 .ck-card :is(.ck-card__add, .ck-card__ask):focus-visible {
 	outline: 2px solid var(--ck-brand);
 	outline-offset: 2px;
-}
-
-@media (max-width: 767px) {
-	.ck-ps {
-		--ck-ps-gap: 12px;
-		--ck-ps-bleed-x: 16px;
-		--ck-ps-per-view: 1.55;
-		--ck-ps-arrows: none;
-	}
-
-	.ck-card,
-	.ck-ps--card .ck-sk__card {
-		padding: 6px;
-		border-radius: 16px;
-	}
-
-	.ck-card .ck-card__title {
-		font-size: 13.5px;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {

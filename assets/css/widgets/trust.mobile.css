@@ -1,0 +1,10 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-tr {
+	--ck-tr-cols: minmax(0, 1fr);
+	--ck-tr-span: auto;
+	--ck-tr-join: 1;
+	--ck-tr-areas: "icon label value" "icon text value" "button button button";
+	--ck-tr-label: var(--ck-ink);
+	--ck-tr-button: stretch;
+}

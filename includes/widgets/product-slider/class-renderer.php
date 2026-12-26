@@ -34,6 +34,7 @@ final class Renderer {
 	public static function render( Config $c, array $slides, array $data, array $arrows, string $empty_button = '', bool $preview = false ): string {
 		$class = 'ck-ps ck-ps--' . ( 'listing' === $c->card_source ? 'listing' : 'card' )
 			. ( $slides ? '' : ' ck-ps--empty' )
+			. ( $c->fits() ? ' ck-ps--fit' : '' )
 			. ( $c->skeleton_load ? ' ck-ps--sk-load' : '' )
 			. ( $c->skeleton_filter ? ' ck-ps--sk-filter' : '' )
 			. ( $preview ? ' is-sk-preview' : '' );

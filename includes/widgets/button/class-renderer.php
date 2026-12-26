@@ -20,7 +20,9 @@ final class Renderer {
 			$link['aria-label'] = $link['href']; // دکمهٔ بی‌متن هم باید نام داشته باشد
 		}
 
+		$text = '' !== $c->text ? '<span>' . esc_html( $c->text ) . '</span>' : '';
+
 		return '<div class="ck-bt ck-bt--' . $c->look . '"><' . $tag . ' class="ck-bt__box"' . Attrs::html( $link ) . '>'
-			. ( '' !== $c->text ? '<span>' . esc_html( $c->text ) . '</span>' : '' ) . $icon . '</' . $tag . '></div>';
+			. ( $c->icon_first ? $icon . $text : $text . $icon ) . '</' . $tag . '></div>';
 	}
 }

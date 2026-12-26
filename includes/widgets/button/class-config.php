@@ -35,6 +35,9 @@ final class Config {
 	/** @var array */
 	public $icon = [];
 
+	/** @var bool آیکون پیش از متن */
+	public $icon_first = false;
+
 	public static function from_settings( array $s ): self {
 		$c              = new self();
 		$c->look        = in_array( $s['look'] ?? '', [ self::GHOST, self::BRAND ], true ) ? $s['look'] : self::SOLID;
@@ -43,6 +46,7 @@ final class Config {
 		$c->icon_type   = Icons::type( $s['icon_type'] ?? 'none' );
 		$c->icon_design = is_string( $s['icon_design'] ?? null ) ? $s['icon_design'] : 'arrow-left';
 		$c->icon        = is_array( $s['icon'] ?? null ) ? $s['icon'] : [];
+		$c->icon_first  = 'before' === ( $s['icon_position'] ?? '' );
 
 		return $c;
 	}

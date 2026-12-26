@@ -184,22 +184,6 @@
 	70% { rotate: -6deg; }
 }
 
-@media (max-width: 767px) {
-	.ck-sh.ck-sh--headline .ck-sh__desc {
-		font-size: var(--ck-headline-desc, 14.5px);
-		line-height: var(--ck-headline-desc-lh, 26px);
-	}
-
-	.ck-sh.ck-sh--dial .ck-sh__head {
-		flex-direction: row;
-		min-height: 52px;
-	}
-
-	.ck-sh.ck-sh--dial-lg .ck-sh__head {
-		min-height: 64px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.ck-sh.ck-sh--box :is(.ck-sh__head, .ck-sh__icon) {
 		animation: none !important;

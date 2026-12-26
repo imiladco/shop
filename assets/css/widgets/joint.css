@@ -339,13 +339,6 @@
 	}
 }
 
-@media (max-width: 767px) {
-	.ck-jo {
-		--ck-jo-gap: 7px;
-		--ck-jo-r: 22px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.ck-jo :is(.ck-jo__part, .ck-jo__part i, .ck-jo__slot, .ck-jo__passes, .ck-jo__passes path, .ck-jo__key),
 	.ck-jo .ck-jo__part i::before {

@@ -60,6 +60,16 @@ class Button extends Widget_Base {
 		] );
 		$this->add_control( 'icon_design', [ 'label' => esc_html__( 'آیکون طرح', 'cnckaran-core' ), 'type' => Controls_Manager::SELECT, 'default' => 'arrow-left', 'options' => Icons::options(), 'condition' => [ 'icon_type' => 'design' ] ] );
 		$this->add_control( 'icon', [ 'label' => esc_html__( 'انتخاب آیکون', 'cnckaran-core' ), 'type' => Controls_Manager::ICONS, 'skin' => 'inline', 'condition' => [ 'icon_type' => 'custom' ] ] );
+		$this->add_control( 'icon_position', [
+			'label'     => esc_html__( 'جای آیکون', 'cnckaran-core' ),
+			'type'      => Controls_Manager::SELECT,
+			'default'   => 'after',
+			'options'   => [
+				'after'  => esc_html__( 'بعد از متن', 'cnckaran-core' ),
+				'before' => esc_html__( 'قبل از متن', 'cnckaran-core' ),
+			],
+			'condition' => [ 'icon_type!' => 'none' ],
+		] );
 		$this->end_controls_section();
 
 		$box = '{{WRAPPER}} .ck-bt .ck-bt__box';

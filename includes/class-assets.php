@@ -1,6 +1,8 @@
 <?php
 namespace Cnckaran_Core;
 
+use Cnckaran_Core\Support\Responsive;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -31,6 +33,16 @@ final class Assets {
 		'cnckaran-identity'       => 'assets/css/widgets/identity.css',
 		'cnckaran-social'         => 'assets/css/widgets/social.css',
 		'cnckaran-links'          => 'assets/css/widgets/links.css',
+	];
+
+	/**
+	 * استایل‌هایی که فقط زیر مرز یک دستگاه لازم‌اند (name.mobile.css). مرز از
+	 * تنظیمات المنتور می‌آید، نه عدد ثابت؛ پس اگر سایت موبایل را از ۱۲۰۰
+	 * شروع کند، ویجت‌ها هم همان‌جا عوض می‌شوند.
+	 */
+	private const DEVICE_STYLES = [
+		'tablet' => [ 'trust', 'brands' ],
+		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links' ],
 	];
 
 	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */
@@ -71,9 +83,45 @@ final class Assets {
 	public function register_styles(): void {
 		wp_register_style( self::COMMON, CNCKARAN_CORE_URL . 'assets/css/common.css', [], self::version( 'assets/css/common.css' ) );
 
+		$devices = Responsive::devices();
+
 		foreach ( self::STYLES as $handle => $path ) {
-			wp_register_style( $handle, CNCKARAN_CORE_URL . $path, array_merge( [ self::COMMON ], self::STYLE_DEPS[ $handle ] ?? [] ), self::version( $path ) );
+			$deps  = array_merge( [ self::COMMON ], self::STYLE_DEPS[ $handle ] ?? [] );
+			$parts = self::device_parts( substr( $handle, strlen( 'cnckaran-' ) ), $devices );
+
+			if ( ! $parts ) {
+				wp_register_style( $handle, CNCKARAN_CORE_URL . $path, $deps, self::version( $path ) );
+				continue;
+			}
+
+			// هندل اصلی فقط گروه است: پایه و بعد دستگاه‌ها، از بزرگ به کوچک
+			$previous = $handle . '-base';
+			wp_register_style( $previous, CNCKARAN_CORE_URL . $path, $deps, self::version( $path ) );
+			foreach ( $parts as $device => $part ) {
+				wp_register_style( $handle . '-' . $device, CNCKARAN_CORE_URL . $part['path'], [ $previous ], self::version( $part['path'] ), $part['media'] );
+				$previous = $handle . '-' . $device;
+			}
+			wp_register_style( $handle, false, [ $previous ], CNCKARAN_CORE_VERSION );
 		}
+	}
+
+	/**
+	 * @param array<string,int|null> $devices خروجی Responsive::devices()
+	 * @return array<string,array{path:string,media:string}>
+	 */
+	public static function device_parts( string $name, array $devices ): array {
+		$parts = [];
+		foreach ( self::DEVICE_STYLES as $device => $names ) {
+			// تبلتِ خاموش در المنتور یعنی مرزی برایش نیست
+			if ( in_array( $name, $names, true ) && ! empty( $devices[ $device ] ) ) {
+				$parts[ $device ] = [
+					'path'  => 'assets/css/widgets/' . $name . '.' . $device . '.css',
+					'media' => '(max-width: ' . (int) $devices[ $device ] . 'px)',
+				];
+			}
+		}
+
+		return $parts;
 	}
 
 	public function register_scripts(): void {

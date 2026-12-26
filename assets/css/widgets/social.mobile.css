@@ -1,0 +1,29 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-so.ck-so--tiles {
+	gap: 6px;
+}
+
+.ck-so--tiles .ck-so__link {
+	gap: 7px;
+	min-height: 76px;
+	border-radius: 12px;
+	font-size: 12.5px;
+}
+
+.ck-so.ck-so--pills {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ck-so--pills .ck-so__link {
+	gap: 8px;
+	padding-inline: 6px;
+}
+
+/* تنگ کردن فاصله‌ها فقط وقتی لازم است که دو دکمه باید در عرض گوشی جا شوند */
+@media (min-width: 480px) {
+	.ck-so--pills .ck-so__link {
+		padding-inline: 16px;
+	}
+}

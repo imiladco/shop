@@ -18,6 +18,9 @@ test( 'button: looks, link, icon', function () {
 	$html = widget_html( Button::class, [ 'look' => 'ghost', 'link' => [ 'url' => 'https://x.test/' ], 'icon_type' => 'design' ] );
 	T::contains( 'ck-bt--ghost"><a class="ck-bt__box" href="https://x.test/">', $html );
 	T::contains( 'ck-bt__icon', $html );
+	$first = widget_html( Button::class, [ 'text' => 'x', 'icon_type' => 'design', 'icon_position' => 'before' ] );
+	T::true( strpos( $first, 'ck-bt__icon' ) < strpos( $first, '<span>x</span>' ), 'icon before the text' );
+	T::true( strpos( $html, 'ck-bt__icon' ) > strpos( $html, '</span>' ), 'icon after the text by default' );
 	T::contains( 'aria-label="https://x.test/"', widget_html( Button::class, [ 'text' => '', 'link' => [ 'url' => 'https://x.test/' ], 'icon_type' => 'design' ] ) );
 	T::contains( 'ck-bt--solid', widget_html( Button::class, [ 'look' => 'x"y' ] ) );
 	T::eq( '', widget_html( Button::class, [ 'text' => '' ] ) );

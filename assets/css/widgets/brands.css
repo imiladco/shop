@@ -127,33 +127,6 @@
 	border-radius: var(--ck-sk-radius, 7px);
 }
 
-/* ---------- اگر المنتور پیش‌فرض دستگاه‌ها را چاپ نکرده باشد ---------- */
-
-@media (max-width: 1024px) {
-	.ck-br {
-		--ck-br-flow: column;
-		--ck-br-cols: none;
-		--ck-br-rows: repeat(var(--ck-br-lines), auto);
-		--ck-br-over: auto;
-		--ck-br-pull: var(--ck-br-bleed);
-	}
-}
-
-@media (max-width: 767px) {
-	.ck-br {
-		--ck-br-w: 116px;
-		--ck-br-gap: 8px;
-	}
-
-	.ck-br .ck-br__tile {
-		height: 76px;
-	}
-
-	.ck-br .ck-br__logo {
-		max-height: 44px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.ck-br :is(.ck-br__tile, .ck-br__logo) {
 		transition: none;

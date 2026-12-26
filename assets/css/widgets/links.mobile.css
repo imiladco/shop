@@ -1,0 +1,10 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-ln {
+	--ck-ln-rows: var(--ck-ln-half);
+}
+
+.ck-ln .ck-ln__list {
+	grid-auto-columns: minmax(0, 1fr);
+	column-gap: 12px;
+}

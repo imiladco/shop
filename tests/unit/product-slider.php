@@ -157,7 +157,7 @@ test( 'jetengine: each card renders with its own product as the current object, 
 test( 'slider render: structure, arrows, sync and data', function () {
 	$c    = Config::from_settings( slider_defaults( [ 'sync_id' => 'offers' ] ), PS_DEVICES );
 	$html = Renderer::render( $c, [ '<p>A</p>', '<p>B</p>' ], [ 'element' => 'e1' ], [ 'prev' => 'P', 'next' => 'N' ] );
-	T::contains( '<div class="ck-ps ck-ps--card ck-ps--sk-load ck-ps--sk-filter" data-ck-ps="{&quot;element&quot;:&quot;e1&quot;}" data-ck-sync="offers" aria-roledescription="carousel">', $html );
+	T::contains( '<div class="ck-ps ck-ps--card ck-ps--fit ck-ps--sk-load ck-ps--sk-filter" data-ck-ps="{&quot;element&quot;:&quot;e1&quot;}" data-ck-sync="offers" aria-roledescription="carousel">', $html );
 	T::contains( '<div class="ck-ps__viewport swiper swiper-container"><div class="swiper-wrapper">', $html );
 	T::contains( '<div class="swiper-slide ck-ps__slide" role="group" aria-label="1 از 2"><p>A</p></div>', $html );
 	T::contains( '<div class="ck-ps__empty" hidden>', $html );

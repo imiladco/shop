@@ -5,6 +5,7 @@ link
 icon_type
 icon_design
 icon
+icon_position
 section_style_button
 typography
 height

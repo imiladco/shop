@@ -19,6 +19,12 @@ final class Config extends Query_Options {
 	public const PER_VIEW_DEFAULTS = [ 'desktop' => 4, 'tablet' => 3, 'mobile' => 1.55 ];
 	public const GAP_DEFAULTS      = [ 'desktop' => 16, 'tablet' => 16, 'mobile' => 12 ];
 
+	/**
+	 * موبایلِ پهن: کمینهٔ عرض صفحه => ضریب «تعداد در نما»ی موبایل، تا عرض کارت
+	 * تقریباً ثابت بماند. همین عددها در product-slider.mobile.css هم هست.
+	 */
+	public const FIT = [ 480 => 1.35, 620 => 1.75, 768 => 2.1 ];
+
 	/** @var array<string,array{perView:float,perGroup:int,gap:int}> هر دستگاه */
 	public $devices = [];
 
@@ -133,6 +139,11 @@ final class Config extends Query_Options {
 		return (int) max( 1, ceil( max( array_column( $this->devices, 'perView' ) ?: [ 1 ] ) ) );
 	}
 
+	/** یک کارتِ تمام‌عرض انتخاب کاربر است و تمام‌عرض می‌ماند */
+	public function fits(): bool {
+		return (float) ( end( $this->devices )['perView'] ?? 1 ) > 1;
+	}
+
 	/** پیکربندی سوایپر برای اسکریپت */
 	public function swiper( array $devices ): array {
 		$per_device = [];
@@ -144,7 +155,14 @@ final class Config extends Query_Options {
 			];
 		}
 
-		$bp = Responsive::swiper_breakpoints( $per_device, $devices );
+		$bp  = Responsive::swiper_breakpoints( $per_device, $devices );
+		$max = (int) end( $devices );
+		foreach ( $this->fits() ? self::FIT : [] as $min => $ratio ) {
+			if ( $min <= $max ) {
+				$bp['breakpoints'][ $min ] = [ 'slidesPerView' => round( $bp['base']['slidesPerView'] * $ratio, 3 ) ] + $bp['base'];
+			}
+		}
+		ksort( $bp['breakpoints'] );
 
 		return $bp['base'] + [
 			'breakpoints' => (object) $bp['breakpoints'],

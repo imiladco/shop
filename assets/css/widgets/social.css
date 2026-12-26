@@ -127,29 +127,6 @@
 	}
 }
 
-@media (max-width: 767px) {
-	.ck-so.ck-so--tiles {
-		gap: 6px;
-	}
-
-	.ck-so--tiles .ck-so__link {
-		gap: 7px;
-		min-height: 76px;
-		border-radius: 12px;
-		font-size: 12.5px;
-	}
-
-	.ck-so.ck-so--pills {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.ck-so--pills .ck-so__link {
-		gap: 8px;
-		padding-inline: 6px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.ck-so :is(.ck-so__link, .ck-so__icon) {
 		transition: none;

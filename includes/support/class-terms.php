@@ -24,7 +24,8 @@ final class Terms {
 			'taxonomy'   => $taxonomy,
 			'hide_empty' => false,
 			'number'     => 0,
-			'orderby'    => 'name',
+			// ترتیب کشیدنی دسته‌ها در ووکامرس؛ برای دسته‌های مرتب‌نشده همان الفبایی است
+			'orderby'    => 'product_cat' === $taxonomy ? 'menu_order' : 'name',
 		] );
 
 		if ( is_wp_error( $terms ) || ! is_array( $terms ) ) {

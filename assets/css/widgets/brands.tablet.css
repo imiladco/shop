@@ -1,0 +1,9 @@
+/* فقط در تبلت و کوچک‌تر؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-br {
+	--ck-br-flow: column;
+	--ck-br-cols: none;
+	--ck-br-rows: repeat(var(--ck-br-lines), auto);
+	--ck-br-over: auto;
+	--ck-br-pull: var(--ck-br-bleed);
+}

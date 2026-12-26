@@ -214,26 +214,6 @@
 	from { opacity: 0; }
 }
 
-/* ---------- اگر المنتور پیش‌فرض دستگاه‌ها را چاپ نکرده باشد ---------- */
-
-@media (max-width: 1024px) {
-	.ck-tr {
-		--ck-tr-cols: repeat(var(--ck-tr-n), minmax(0, 1fr));
-		--ck-tr-span: 1 / -1;
-	}
-}
-
-@media (max-width: 767px) {
-	.ck-tr {
-		--ck-tr-cols: minmax(0, 1fr);
-		--ck-tr-span: auto;
-		--ck-tr-join: 1;
-		--ck-tr-areas: "icon label value" "icon text value" "button button button";
-		--ck-tr-label: var(--ck-ink);
-		--ck-tr-button: stretch;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.ck-tr :is(.ck-tr__item, .ck-tr__icon, .ck-tr__button) {
 		animation: none !important;

@@ -599,12 +599,6 @@
 	to { stroke-dashoffset: 0; }
 }
 
-@media (max-width: 767px) {
-	.ck-id {
-		--ck-id-r: 22px;
-	}
-}
-
 @media (hover: hover) {
 	.ck-id__more:hover .ck-id__chevron {
 		translate: 0 3px;
