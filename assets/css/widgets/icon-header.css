@@ -18,23 +18,24 @@
 .ck-sh.ck-sh--headline .ck-sh__title {
 	align-self: auto;
 	font-size: var(--ck-headline, clamp(30px, 4.4vw, 54px));
-	line-height: 1.28;
+	font-weight: var(--ck-headline-weight, 900);
+	line-height: var(--ck-headline-lh, 1.28);
 	white-space: var(--ck-headline-wrap, normal);
 }
 
 .ck-sh--headline .ck-sh__title > span {
-	display: block;
+	display: var(--ck-headline-line, block);
 }
 
 .ck-sh--headline .ck-sh__kicker {
-	font-size: 0.7em;
+	font-size: var(--ck-headline-kicker, 0.7em);
 }
 
 .ck-sh.ck-sh--headline .ck-sh__desc {
 	display: block;
 	margin-inline-start: 0;
-	font-size: 15.5px;
-	line-height: 28px;
+	font-size: var(--ck-headline-desc, 15.5px);
+	line-height: var(--ck-headline-desc-lh, 28px);
 }
 
 .ck-sh.ck-sh--headline .ck-sh__title + .ck-sh__desc {
@@ -185,8 +186,8 @@
 
 @media (max-width: 767px) {
 	.ck-sh.ck-sh--headline .ck-sh__desc {
-		font-size: 14.5px;
-		line-height: 26px;
+		font-size: var(--ck-headline-desc, 14.5px);
+		line-height: var(--ck-headline-desc-lh, 26px);
 	}
 
 	.ck-sh.ck-sh--dial .ck-sh__head {

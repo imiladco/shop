@@ -1,5 +1,5 @@
 /**
- * هندسهٔ مشترک قطعه‌ها (هیرو و سکشن «کدام قطعه»).
+ * هندسهٔ مشترک قطعه‌ها (هیرو، سکشن «کدام قطعه» و سکشن برند).
  *
  * هر شکل فهرستی از گوشه‌هاست: [x, y, شعاع, تورفته؟, کمان؟]. قطعه و جای خالی
  * دورش از یک فهرست ساخته می‌شوند، پس شکاف در هر اندازه یکنواخت است.
@@ -59,5 +59,64 @@
 		} );
 	}
 
-	window.cnckaranShape = { path: path, clip: clip, grow: grow };
+	/** قطعه‌ای در راست که زبانه‌اش از x تا tip می‌رود، و صفحه‌ای که آن را می‌گیرد */
+	function sideKey( o ) {
+		var part = [ [ o.x, 0, o.R ], [ o.W, 0, o.R ], [ o.W, o.H, o.R ], [ o.x, o.H, o.R ], [ o.x, o.cy + o.a, o.F, 1 ], [ o.tip, o.cy + o.b, o.r ], [ o.tip, o.cy - o.b, o.r ], [ o.x, o.cy - o.a, o.F, 1 ] ];
+		var g = grow( part, o.gap );
+		return [ part, [ [ 0, 0, o.R ], [ g[ 0 ][ 0 ], 0, o.R * 0.7 ], g[ 7 ], g[ 6 ], g[ 5 ], g[ 4 ], [ g[ 3 ][ 0 ], o.H, o.R * 0.7 ], [ 0, o.H, o.R ] ] ];
+	}
+
+	/** خط‌های موازی دور قطعه که دورتر کم‌رنگ‌تر می‌شوند */
+	function rings( part, gap, step, count, strength ) {
+		var html = '';
+		for ( var n = 0; n < count; n++ ) {
+			html += '<path style="--n:' + n + ';--a:' + ( strength * Math.pow( 1 - n / count, 1.5 ) ).toFixed( 3 ) + '" d="' + path( grow( part, gap + step * ( n + 1 ) ) ) + '"/>';
+		}
+		return html;
+	}
+
+	function length( pts ) {
+		return pts.reduce( function ( sum, p, i ) {
+			return sum + ( i ? Math.hypot( p[ 0 ] - pts[ i - 1 ][ 0 ], p[ 1 ] - pts[ i - 1 ][ 1 ] ) : 0 );
+		}, 0 );
+	}
+
+	/** نوری که از گوشهٔ چهارم خط راه می‌افتد (خطِ یک sideKey) */
+	function spark( line, name ) {
+		return '<path class="' + name + '" pathLength="100" style="--s:' + ( length( line.slice( 0, 4 ) ) / length( line.concat( [ line[ 0 ] ] ) ) * 100 ).toFixed( 1 ) + '" d="' + path( line ) + '"/>';
+	}
+
+	function media( query ) {
+		return !! ( window.matchMedia && window.matchMedia( query ).matches );
+	}
+
+	/** یک دور نور؛ تا تمام نشده دوباره شروع نمی‌شود */
+	function trace( el ) {
+		if ( el.classList.contains( 'is-trace' ) ) {
+			return;
+		}
+		el.classList.add( 'is-trace' );
+		setTimeout( function () {
+			el.classList.remove( 'is-trace' );
+		}, 1950 );
+	}
+
+	/** نوری که داخل صحنه دنبال ماوس می‌آید و با رفتنش به جای اول برمی‌گردد */
+	function light( stage ) {
+		stage.addEventListener( 'pointermove', function ( e ) {
+			var box = stage.getBoundingClientRect(), x = e.clientX - box.left + 'px', y = e.clientY - box.top + 'px';
+			stage.style.setProperty( '--mx', x );
+			stage.style.setProperty( '--my', y );
+			stage.style.setProperty( '--lx', x );
+			stage.style.setProperty( '--ly', y );
+			stage.classList.add( 'is-lit' );
+		} );
+		stage.addEventListener( 'pointerleave', function () {
+			stage.style.removeProperty( '--lx' );
+			stage.style.removeProperty( '--ly' );
+			stage.classList.remove( 'is-lit' );
+		} );
+	}
+
+	window.cnckaranShape = { path: path, clip: clip, grow: grow, sideKey: sideKey, rings: rings, spark: spark, media: media, trace: trace, light: light };
 }() );

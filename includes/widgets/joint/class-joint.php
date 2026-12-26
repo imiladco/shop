@@ -1,6 +1,7 @@
 <?php
 namespace Cnckaran_Core\Widgets\Joint;
 
+use Cnckaran_Core\Widgets\Nested_Content;
 use Cnckaran_Core\Widgets\Widget_Helpers;
 use Elementor\Modules\NestedElements\Base\Widget_Nested_Base;
 
@@ -21,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Joint extends Widget_Nested_Base {
 
 	use Widget_Helpers;
+	use Nested_Content;
 	use \Cnckaran_Core\Support\Style_Kit;
 	use Controls;
 
@@ -50,25 +52,6 @@ class Joint extends Widget_Nested_Base {
 
 	/* ---------------- کانتینرها ---------------- */
 
-	private static function container( string $title, array $elements, array $settings = [] ): array {
-		$zero = [ 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ];
-
-		return [
-			'elType'   => 'container',
-			'settings' => $settings + [
-				'_title'        => $title,
-				'content_width' => 'full',
-				'flex_gap'      => [ 'unit' => 'px', 'size' => 10, 'column' => '10', 'row' => '10', 'isLinked' => true ],
-				'padding'       => $zero,
-			],
-			'elements' => $elements,
-		];
-	}
-
-	private static function widget( string $type, array $settings ): array {
-		return [ 'elType' => 'widget', 'widgetType' => $type, 'settings' => $settings, 'elements' => [] ];
-	}
-
 	private static function dial( string $look, string $icon, string $number, string $tel ): array {
 		return self::widget( 'cnckaran-icon-header', [
 			'look'        => $look,
@@ -84,11 +67,11 @@ class Joint extends Widget_Nested_Base {
 	protected function get_default_children_elements(): array {
 		$grid = [
 			'container_type'      => 'grid',
-			'grid_columns_grid'   => [ 'unit' => 'custom', 'size' => 'calc(50% - 5px) minmax(0, 1fr) minmax(0, 1fr)', 'sizes' => [] ],
-			'grid_columns_grid_mobile' => [ 'unit' => 'custom', 'size' => 'repeat(2, minmax(0, 1fr))', 'sizes' => [] ],
-			'grid_rows_grid'      => [ 'unit' => 'custom', 'size' => 'auto', 'sizes' => [] ],
-			'grid_gaps'           => [ 'unit' => 'px', 'column' => '10', 'row' => '10', 'isLinked' => true ],
-			'grid_gaps_mobile'    => [ 'unit' => 'px', 'column' => '8', 'row' => '8', 'isLinked' => true ],
+			'grid_columns_grid'   => self::tracks( 'calc(50% - 5px) minmax(0, 1fr) minmax(0, 1fr)' ),
+			'grid_columns_grid_mobile' => self::tracks( 'repeat(2, minmax(0, 1fr))' ),
+			'grid_rows_grid'      => self::tracks( 'auto' ),
+			'grid_gaps'           => self::gap( 10 ),
+			'grid_gaps_mobile'    => self::gap( 8 ),
 		];
 
 		$main = self::dial( 'dial-lg', 'phone', '۰۲۱ ۰۰۰۰ ۰۰۰۱', '+982100000001' );
@@ -116,14 +99,6 @@ class Joint extends Widget_Nested_Base {
 		];
 	}
 
-	protected function get_default_repeater_title_setting_key(): string {
-		return '';
-	}
-
-	protected function get_default_children_title(): string {
-		return esc_html__( 'بخش %d', 'cnckaran-core' );
-	}
-
 	protected function get_default_children_placeholder_selector(): string {
 		return '.ck-jo__body';
 	}
@@ -141,15 +116,8 @@ class Joint extends Widget_Nested_Base {
 
 	protected function render(): void {
 		$this->guard( function () {
-			$c        = Config::from_settings( $this->get_settings_for_display() );
-			$children = [];
-			foreach ( [ 0, 1 ] as $i ) {
-				ob_start();
-				$this->print_child( $i );
-				$children[ $i ] = (string) ob_get_clean();
-			}
-
-			echo Renderer::render( $c, $children, $this->is_edit_mode() ); // phpcs:ignore WordPress.Security.EscapeOutput -- Renderer escapes; children are Elementor elements.
+			$c = Config::from_settings( $this->get_settings_for_display() );
+			echo Renderer::render( $c, $this->children_html( 2 ), $this->is_edit_mode() ); // phpcs:ignore WordPress.Security.EscapeOutput -- Renderer escapes; children are Elementor elements.
 		} );
 	}
 

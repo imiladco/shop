@@ -1,0 +1,624 @@
+/**
+ * سکشن برند: لوگو روی قطعهٔ آبیِ کوچکی که در نوار روشن جا افتاده.
+ * روی هم (عرض کم): نوار نیست و کل سکشن آبی است، با نقش نشان در پس‌زمینه.
+ */
+
+/* ظرفِ container query عرضش را از محتوا نمی‌گیرد؛ joint.css را ببینید */
+.elementor-widget-cnckaran-identity {
+	width: 100%;
+}
+
+.ck-id {
+	--ck-id-gap: 10px;
+	--ck-id-r: 28px;
+	--ck-id-neck: 104px;
+	--ck-id-c1: #3560ee;
+	--ck-id-c2: #2447c6;
+	--ck-id-c3: #1b389f;
+	--ck-id-rim1: #a9bcff;
+	--ck-id-rim2: #1b36a0;
+	--ck-id-light: rgb(150 178 255 / 0.38);
+	--ck-id-plate: var(--ck-soft);
+	--ck-id-line: var(--ck-brand);
+	--ck-id-line-lit: var(--ck-brand);
+	--ck-id-strength: 0.42;
+	--ck-id-count: 3;
+	--ck-id-step: 7;
+	--ck-id-spark: #ffb23e;
+
+	container: ck-id / inline-size;
+	direction: rtl;
+	scroll-margin-block: 150px 90px;
+}
+
+.ck-id__stage {
+	position: relative;
+	color: var(--ck-ink);
+}
+
+.ck-id__plate,
+.ck-id__part,
+.ck-id__halo {
+	position: absolute;
+	inset: 0;
+}
+
+.ck-id__plate {
+	border-radius: var(--ck-id-r);
+	background: var(--ck-id-plate);
+}
+
+.ck-id.is-ready .ck-id__plate {
+	border-radius: 0;
+}
+
+.ck-id__part {
+	container-type: size;
+	background: linear-gradient(160deg, var(--ck-id-rim1), color-mix(in srgb, var(--ck-id-c1) 88%, #fff) 30%, var(--ck-id-rim2) 75%, color-mix(in srgb, var(--ck-id-c1) 60%, var(--ck-id-rim1)));
+}
+
+.ck-id__part i {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	/* المنتور تا رسیدن به دید، background-image را برمی‌دارد؛ رنگ می‌ماند */
+	background: var(--ck-id-c2) linear-gradient(150deg, var(--ck-id-c1), var(--ck-id-c2) 45%, var(--ck-id-c3));
+}
+
+.ck-id__part i::before {
+	content: "";
+	position: absolute;
+	top: -320px;
+	left: -320px;
+	width: 640px;
+	height: 640px;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--ck-id-light), transparent);
+	opacity: 0.63;
+	translate: var(--lx, calc(100cqw - 260px)) var(--ly, 20px);
+	transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+}
+
+.ck-id__stage.is-lit .ck-id__part i::before {
+	opacity: 1;
+}
+
+.ck-id__halo {
+	display: none;
+}
+
+/* ---------- چهار کانتینر ---------- */
+
+.ck-id__body {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) fit-content(42%);
+	align-content: center;
+	column-gap: var(--ck-id-col, 24px);
+	box-sizing: border-box;
+	min-height: var(--ck-id-min, 128px);
+	padding: 16px 0;
+	padding-inline-end: var(--ck-id-side, 28px);
+}
+
+.ck-id__slot {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+/* لبهٔ چپ این اسلات نوک زبانه است؛ پهنایش را لوگو تعیین می‌کند */
+.ck-id__slot--logo {
+	--ck-lg-mark: #fff;
+	--ck-lg-word: #fff;
+	--ck-lg-tagline: currentColor;
+
+	grid-area: 1 / 1 / 3;
+	margin-inline-end: 24px;
+	padding-inline: var(--ck-id-side, 28px) 26px;
+	color: #fff;
+}
+
+.ck-id__slot--about {
+	--ck-headline: 19px;
+	--ck-headline-lh: 30px;
+	--ck-headline-kicker: 1em;
+	--ck-headline-line: inline-block;
+	--ck-headline-gap: 2px;
+	--ck-headline-desc: 14px;
+	--ck-headline-desc-lh: 26px;
+
+	grid-area: 1 / 2;
+	align-self: end;
+	color: var(--ck-t2);
+	text-wrap: balance;
+}
+
+.ck-id__slot--side {
+	grid-area: 1 / 3 / 3;
+}
+
+.ck-id .ck-sh {
+	--ck-t3: currentColor;
+}
+
+.ck-id .elementor-widget-text-editor {
+	color: inherit;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: inherit;
+	line-height: 27px;
+}
+
+.ck-id .elementor-widget-text-editor p {
+	margin: 0;
+}
+
+.ck-id .elementor-widget-text-editor strong {
+	color: var(--ck-id-strong, var(--ck-ink));
+	font-weight: 800;
+}
+
+.ck-id__slot--side .elementor-widget-text-editor.elementor-widget-text-editor {
+	color: var(--ck-id-note, var(--ck-t3));
+	font-size: 12.5px;
+	line-height: 24px;
+}
+
+/* ---------- ادامه ---------- */
+
+.ck-id .ck-id__more {
+	--ck-id-more: var(--ck-id-more-color, var(--ck-brand));
+
+	display: inline-flex;
+	grid-area: 2 / 2;
+	align-items: center;
+	align-self: start;
+	justify-self: start;
+	gap: 6px;
+	min-width: 0;
+	height: 40px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	box-shadow: none;
+	color: var(--ck-id-more);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.ck-id .ck-id__more:is(:hover, :focus) {
+	background: none;
+	color: var(--ck-id-more-hover, var(--ck-id-more));
+}
+
+.ck-id .ck-id__more:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.ck-id__chevron {
+	font-size: 18px;
+	transition: rotate 0.35s var(--ck-ease), translate 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.ck-id__more[aria-expanded="true"] .ck-id__chevron {
+	rotate: 180deg;
+}
+
+.ck-id__fold {
+	display: grid;
+	grid-template-rows: 0fr;
+	grid-area: 3 / 1 / auto / -1;
+	transition: grid-template-rows 0.45s var(--ck-ease);
+}
+
+/* visibility، تا محتوای بسته با کیبورد و صفحه‌خوان هم بسته باشد */
+.ck-id__fold > div {
+	overflow: hidden;
+	min-height: 0;
+	visibility: hidden;
+	transition: visibility 0.45s;
+}
+
+.ck-id.is-open .ck-id__fold {
+	grid-template-rows: 1fr;
+}
+
+.ck-id.is-open .ck-id__fold > div {
+	visibility: visible;
+}
+
+.ck-id--nofold :is(.ck-id__fold, .ck-id__more) {
+	display: none;
+}
+
+.ck-id__slot--story {
+	--ck-headline: 15px;
+	--ck-headline-lh: 28px;
+	--ck-headline-weight: 800;
+	--ck-headline-gap: 2px;
+	--ck-headline-desc: 14px;
+	--ck-headline-desc-lh: 27px;
+
+	padding-block: var(--ck-id-story-top, 52px) 14px;
+	padding-inline-start: var(--ck-id-side, 28px);
+	color: var(--ck-t2);
+}
+
+/* ---------- خط‌های ابزار ---------- */
+
+.ck-id__passes {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--ck-id-line);
+	stroke-width: 1.25;
+}
+
+.ck-id__passes path {
+	stroke-opacity: var(--a);
+}
+
+.ck-id__passes.is-lit {
+	stroke: var(--ck-id-line-lit);
+	stroke-width: 2;
+	opacity: 0;
+	-webkit-mask: radial-gradient(190px at var(--mx, 0) var(--my, 0), #000, transparent);
+	mask: radial-gradient(190px at var(--mx, 0) var(--my, 0), #000, transparent);
+	transition: opacity 0.35s;
+}
+
+.ck-id__passes.is-lit path {
+	stroke-opacity: 0.6;
+}
+
+.ck-id__stage.is-lit .ck-id__passes.is-lit {
+	opacity: 1;
+}
+
+.ck-id__passes .ck-id__spark {
+	stroke: var(--ck-id-spark);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-dasharray: 6 94;
+	stroke-opacity: 0;
+	filter: drop-shadow(0 0 5px var(--ck-id-spark));
+}
+
+.ck-id.is-trace .ck-id__passes .ck-id__spark {
+	animation: ck-id-trace 1.9s cubic-bezier(0.5, 0.05, 0.35, 1);
+}
+
+@keyframes ck-id-trace {
+	0% { stroke-dashoffset: calc(var(--s) * -1px); stroke-opacity: 0; }
+	12%, 86% { stroke-opacity: 1; }
+	100% { stroke-dashoffset: -100px; stroke-opacity: 0; }
+}
+
+/* ---------- کنار هم ---------- */
+
+@container ck-id (min-width: 901px) {
+	/* تا پیش از رسیدن اسکریپت، لوگو روی کارت آبی ساده می‌نشیند */
+	.ck-id:not(.is-ready) .ck-id__part {
+		display: none;
+	}
+
+	.ck-id:not(.is-ready) .ck-id__slot--logo {
+		margin-block: -16px;
+		border-radius: var(--ck-id-r);
+		background-color: var(--ck-id-c2);
+	}
+
+	.ck-id__part,
+	.ck-id__slot--logo {
+		transition: transform 0.7s 0.25s cubic-bezier(0.3, 1.25, 0.5, 1), translate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+	}
+
+	.ck-id--enter.is-ready:not(.is-in) :is(.ck-id__part, .ck-id__slot--logo) {
+		transform: translateX(56px);
+	}
+
+	.ck-id--enter .ck-id__passes:not(.is-lit) path:not(.ck-id__spark) {
+		transition: stroke-opacity 0.5s calc(0.75s + var(--n) * 60ms);
+	}
+
+	.ck-id--enter.is-ready:not(.is-in) .ck-id__passes path {
+		stroke-opacity: 0;
+	}
+
+	.ck-id--light .ck-id__stage:has(.ck-id__slot--logo:hover) :is(.ck-id__part, .ck-id__slot--logo) {
+		translate: 6px 0;
+	}
+}
+
+@container ck-id (min-width: 901px) and (max-width: 1040px) {
+	.ck-id__body {
+		column-gap: var(--ck-id-col, 14px);
+		padding-inline-end: var(--ck-id-side, 20px);
+	}
+
+	.ck-id__slot--about {
+		--ck-headline-desc: 13px;
+		--ck-headline-desc-lh: 24px;
+	}
+}
+
+/* ---------- روی هم: همه‌چیز روی قطعهٔ آبی ---------- */
+
+@container ck-id (max-width: 900px) {
+	.ck-id__stage {
+		--stacked: 1;
+
+		color: var(--ck-id-text, #fff);
+	}
+
+	.ck-id .ck-id__plate {
+		display: none;
+	}
+
+	.ck-id__part {
+		border-radius: var(--ck-id-r);
+	}
+
+	.ck-id__part i {
+		inset: 1.5px;
+		border-radius: calc(var(--ck-id-r) - 1.5px);
+	}
+
+	.ck-id__body {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 28px var(--ck-id-side, 28px) 18px;
+	}
+
+	.ck-id__slot--logo {
+		grid-area: auto;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ck-id__slot--about {
+		--ck-headline: 32px;
+		--ck-headline-lh: 44px;
+		--ck-headline-line: block;
+		--ck-headline-gap: 8px;
+		--ck-headline-desc-lh: 27px;
+
+		grid-area: auto;
+		align-self: auto;
+		max-width: 430px;
+		margin-top: 22px;
+		color: inherit;
+	}
+
+	.ck-id .ck-id__more {
+		--ck-id-more: var(--ck-id-more-stacked, currentColor);
+
+		grid-area: auto;
+	}
+
+	.ck-id__fold {
+		grid-area: auto;
+	}
+
+	.ck-id__slot--story {
+		padding: 20px 0 14px;
+		color: inherit;
+	}
+
+	.ck-id__slot--side {
+		grid-area: auto;
+		margin-top: 12px;
+	}
+
+	/*
+	 * حق نشر کنار دکمه‌ها. وزن انتخابگر عمداً بین پیش‌فرض المنتور
+	 * (.e-con.e-flex) و کنترل «جهت» خود کانتینر است تا کاربر بتواند عوضش کند.
+	 */
+	:where(.ck-id__slot--side) > :not(i).e-con.e-flex {
+		--flex-direction: row-reverse;
+		--justify-content: space-between;
+		--align-items: center;
+	}
+
+	/* متن و کاشی‌های داخل: روشن روی آبی */
+	.ck-id .ck-sh {
+		--ck-ink: currentColor;
+		--ck-t2: color-mix(in srgb, currentColor 88%, transparent);
+		--ck-t3: color-mix(in srgb, currentColor 88%, transparent);
+	}
+
+	.ck-id .ck-sh:is(.ck-sh--section, .ck-sh--headline) .ck-sh__title {
+		color: inherit;
+	}
+
+	.ck-id .elementor-widget-text-editor {
+		--ck-id-strong: currentColor;
+
+		color: color-mix(in srgb, currentColor 88%, transparent);
+	}
+
+	.ck-id__slot--side .elementor-widget-text-editor.elementor-widget-text-editor {
+		color: color-mix(in srgb, currentColor 80%, transparent);
+	}
+
+	.ck-id .ck-so {
+		--ck-so-bg: var(--ck-id-tile, rgb(255 255 255 / 0.13));
+		--ck-so-ring: var(--ck-id-tile-ring, rgb(255 255 255 / 0.26));
+		--ck-so-color: var(--ck-id-tile-text, #fff);
+		--ck-so-icon: currentColor;
+	}
+
+	.ck-id .ck-sh--button .ck-sh__head.ck-sh__head {
+		--ck-sh-ring: var(--ck-id-tile-ring, rgb(255 255 255 / 0.26));
+
+		background-color: var(--ck-id-tile, rgb(255 255 255 / 0.13));
+		color: var(--ck-id-tile-text, #fff);
+	}
+
+	.ck-id .ck-sh--button .ck-sh__icon.ck-sh__icon {
+		color: inherit;
+	}
+
+	.ck-id .ck-so .ck-so__link.ck-so__link:hover,
+	.ck-id .ck-sh--button a.ck-sh__head.ck-sh__head:hover {
+		background-color: #fff;
+		color: var(--ck-brand);
+	}
+
+	/* ---------- نقش نشان ---------- */
+
+	.ck-id__halo {
+		display: block;
+		overflow: hidden;
+		border-radius: var(--ck-id-r);
+		color: var(--ck-id-halo, #fff);
+	}
+
+	.ck-id__halo svg {
+		position: absolute;
+		top: -60px;
+		left: -44px;
+		width: 370px;
+		height: 370px;
+		overflow: visible;
+		fill: none;
+		stroke: currentColor;
+		-webkit-mask: radial-gradient(closest-side, #000 42%, transparent);
+		mask: radial-gradient(closest-side, #000 42%, transparent);
+	}
+
+	.ck-id__halo path:not(.ck-id__face) {
+		fill: color-mix(in srgb, currentColor 4%, transparent);
+	}
+
+	.ck-id__halo path {
+		stroke-width: 2;
+		stroke-opacity: 0.38;
+		transition: opacity 0.5s calc(var(--n, 0) * 80ms);
+	}
+
+	.ck-id__halo .ck-id__face {
+		stroke-width: 2.6;
+		stroke-opacity: 0.6;
+	}
+
+	.ck-id__halo .ck-id__cut.ck-id__cut {
+		fill: none;
+		stroke: var(--ck-id-spark);
+		stroke-width: 8;
+		stroke-linecap: round;
+		stroke-opacity: 1;
+		stroke-dasharray: 9 91;
+		stroke-dashoffset: 0;
+		filter: drop-shadow(0 0 10px var(--ck-id-spark));
+	}
+
+	.ck-id__halo .is-far {
+		stroke: currentColor;
+		stroke-width: 5;
+		stroke-dasharray: 5 95;
+		filter: none;
+	}
+
+	.ck-id--enter.is-ready:not(.is-in) .ck-id__halo path {
+		opacity: 0;
+	}
+
+	.ck-id--trace.is-run .ck-id__cut {
+		animation: ck-id-cut 4.4s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+	}
+
+	.ck-id--trace.is-run .is-far {
+		animation-duration: 4.8s;
+		animation-direction: reverse;
+	}
+
+	.ck-id:not(.ck-id--trace) .ck-id__cut {
+		display: none;
+	}
+}
+
+@container ck-id (max-width: 608px) {
+	.ck-id__body {
+		padding: 20px var(--ck-id-side, 16px) 12px;
+	}
+
+	.ck-id__halo svg {
+		top: -4px;
+		left: calc(30.5cqw - 206px);
+		width: 256px;
+		height: 256px;
+	}
+
+	.ck-id__halo path {
+		stroke-width: 2.6;
+	}
+
+	.ck-id__slot--about {
+		--ck-headline: min(8.3cqw, 30px);
+		--ck-headline-lh: 1.36;
+		--ck-headline-desc-lh: 26px;
+
+		margin-top: 20px;
+	}
+
+	.ck-id__slot--story {
+		--ck-headline-desc-lh: 26px;
+
+		padding-top: 16px;
+	}
+
+	.ck-id__slot--side {
+		margin-top: 16px;
+	}
+
+	:where(.ck-id__slot--side) > :not(i).e-con.e-flex {
+		--flex-direction: column;
+		--justify-content: flex-start;
+		--align-items: stretch;
+	}
+
+	.ck-id__slot--side .elementor-widget-text-editor.elementor-widget-text-editor {
+		font-size: min(3.6cqw, 12.5px);
+		text-align: center;
+	}
+}
+
+@keyframes ck-id-cut {
+	from { stroke-dashoffset: 100; }
+	to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 767px) {
+	.ck-id {
+		--ck-id-r: 22px;
+	}
+}
+
+@media (hover: hover) {
+	.ck-id__more:hover .ck-id__chevron {
+		translate: 0 3px;
+	}
+
+	.ck-id__more[aria-expanded="true"]:hover .ck-id__chevron {
+		translate: 0 -3px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-id :is(.ck-id__part, .ck-id__slot, .ck-id__fold, .ck-id__fold > div, .ck-id__passes, .ck-id__passes path, .ck-id__halo path, .ck-id__chevron),
+	.ck-id .ck-id__part i::before {
+		animation: none !important;
+		transition: none !important;
+	}
+}

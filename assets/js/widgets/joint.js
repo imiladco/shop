@@ -10,29 +10,12 @@
 
 	var S = window.cnckaranShape;
 
-	function media( query ) {
-		return !! ( window.matchMedia && window.matchMedia( query ).matches );
-	}
-
-	/** قطعه‌ای در راست که زبانه‌اش از x تا tip می‌رود، و صفحه‌ای که آن را می‌گیرد */
-	function sideKey( o ) {
-		var part = [ [ o.x, 0, o.R ], [ o.W, 0, o.R ], [ o.W, o.H, o.R ], [ o.x, o.H, o.R ], [ o.x, o.cy + o.a, o.F, 1 ], [ o.tip, o.cy + o.b, o.r ], [ o.tip, o.cy - o.b, o.r ], [ o.x, o.cy - o.a, o.F, 1 ] ];
-		var g = S.grow( part, o.gap );
-		return [ part, [ [ 0, 0, o.R ], [ g[ 0 ][ 0 ], 0, o.R * 0.7 ], g[ 7 ], g[ 6 ], g[ 5 ], g[ 4 ], [ g[ 3 ][ 0 ], o.H, o.R * 0.7 ], [ 0, o.H, o.R ] ] ];
-	}
-
 	/** زبانه رو به پایین تا عمق d، به نیم‌عرض root */
 	function downKey( o ) {
 		var c = o.W / 2, tip = o.root + 11;
 		var part = [ [ 0, 0, o.R ], [ o.W, 0, o.R ], [ o.W, o.y, o.R ], [ c + o.root, o.y, o.F, 1 ], [ c + tip, o.d, 18 ], [ c - tip, o.d, 18 ], [ c - o.root, o.y, o.F, 1 ], [ 0, o.y, o.R ] ];
 		var g = S.grow( part, o.gap );
 		return [ part, [ [ 0, g[ 7 ][ 1 ], o.R * 0.7 ], g[ 6 ], g[ 5 ], g[ 4 ], g[ 3 ], [ o.W, g[ 2 ][ 1 ], o.R * 0.7 ], [ o.W, o.H, o.R ], [ 0, o.H, o.R ] ] ];
-	}
-
-	function length( pts ) {
-		return pts.reduce( function ( sum, p, i ) {
-			return sum + ( i ? Math.hypot( p[ 0 ] - pts[ i - 1 ][ 0 ], p[ 1 ] - pts[ i - 1 ][ 1 ] ) : 0 );
-		}, 0 );
 	}
 
 	function Joint( el ) {
@@ -42,7 +25,7 @@
 		this.part = el.querySelector( '.ck-jo__part' );
 		this.slots = el.querySelectorAll( '.ck-jo__slot' );
 		this.passes = el.querySelectorAll( '.ck-jo__passes' );
-		this.calm = media( '(prefers-reduced-motion: reduce)' );
+		this.calm = S.media( '(prefers-reduced-motion: reduce)' );
 		this.draw();
 		el.classList.add( 'is-ready' );
 		this.watch();
@@ -144,7 +127,7 @@
 			line = line ? this.lastLine() : null; // زبانه ارتفاع سکشن را عوض کرده باشد
 			var cy = line ? line.middle + f * 0.06 : H / 2;
 			var b = Math.max( 24, Math.min( f * 1.14, cy - 10, H - cy - 10 ) );
-			shapes = sideKey( { W: W, H: H, x: x, tip: tip, cy: cy, a: b * 0.74, b: b, R: R, F: F, r: 18, gap: gap } );
+			shapes = S.sideKey( { W: W, H: H, x: x, tip: tip, cy: cy, a: b * 0.74, b: b, R: R, F: F, r: 18, gap: gap } );
 		} else {
 			H = stage.clientHeight;
 			var head = this.slots[ 0 ], y = head.offsetTop + head.offsetHeight + 12;
@@ -167,27 +150,18 @@
 			return;
 		}
 		var step = this.prop( '--step', 15 ), count = Math.round( this.prop( '--count', 18 ) ), strength = this.prop( '--ck-jo-strength', 0.5 );
-		var html = '';
-		for ( var n = 0; n < count; n++ ) {
-			html += '<path style="--n:' + n + ';--a:' + ( strength * Math.pow( 1 - n / count, 1.5 ) ).toFixed( 3 ) + '" d="' + S.path( S.grow( part, gap + step * ( n + 1 ) ) ) + '"/>';
-		}
+		var html = S.rings( part, gap, step, count, strength );
 		this.passes[ 1 ].innerHTML = html;
 		if ( ! stacked && this.el.classList.contains( 'ck-jo--trace' ) ) {
-			var line = S.grow( part, gap + step );
-			html += '<path class="ck-jo__spark" pathLength="100" style="--s:' + ( length( line.slice( 0, 4 ) ) / length( line.concat( [ line[ 0 ] ] ) ) * 100 ).toFixed( 1 ) + '" d="' + S.path( line ) + '"/>';
+			html += S.spark( S.grow( part, gap + step ), 'ck-jo__spark' );
 		}
 		this.passes[ 0 ].innerHTML = html;
 	};
 
 	Joint.prototype.trace = function () {
-		var el = this.el;
-		if ( this.calm || el.classList.contains( 'is-trace' ) || ! el.classList.contains( 'ck-jo--trace' ) ) {
-			return;
+		if ( ! this.calm && this.el.classList.contains( 'ck-jo--trace' ) ) {
+			S.trace( this.el );
 		}
-		el.classList.add( 'is-trace' );
-		setTimeout( function () {
-			el.classList.remove( 'is-trace' );
-		}, 1950 );
 	};
 
 	Joint.prototype.watch = function () {
@@ -229,28 +203,15 @@
 
 	Joint.prototype.setupPointer = function () {
 		var self = this, stage = this.stage;
-		if ( this.calm || ! media( '(hover: hover)' ) ) {
+		if ( this.calm || ! S.media( '(hover: hover)' ) ) {
 			return;
 		}
 		this.slots[ 0 ].addEventListener( 'pointerover', function () {
 			self.trace();
 		} );
-		if ( ! this.el.classList.contains( 'ck-jo--light' ) ) {
-			return;
+		if ( this.el.classList.contains( 'ck-jo--light' ) ) {
+			S.light( stage );
 		}
-		stage.addEventListener( 'pointermove', function ( e ) {
-			var box = stage.getBoundingClientRect(), x = e.clientX - box.left + 'px', y = e.clientY - box.top + 'px';
-			stage.style.setProperty( '--mx', x );
-			stage.style.setProperty( '--my', y );
-			stage.style.setProperty( '--lx', x );
-			stage.style.setProperty( '--ly', y );
-			stage.classList.add( 'is-lit' );
-		} );
-		stage.addEventListener( 'pointerleave', function () {
-			stage.style.removeProperty( '--lx' );
-			stage.style.removeProperty( '--ly' );
-			stage.classList.remove( 'is-lit' );
-		} );
 	};
 
 	function init( root ) {

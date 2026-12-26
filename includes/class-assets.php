@@ -24,6 +24,8 @@ final class Assets {
 		'cnckaran-trust'          => 'assets/css/widgets/trust.css',
 		'cnckaran-brands'         => 'assets/css/widgets/brands.css',
 		'cnckaran-joint'          => 'assets/css/widgets/joint.css',
+		'cnckaran-logo'           => 'assets/css/widgets/logo.css',
+		'cnckaran-identity'       => 'assets/css/widgets/identity.css',
 		'cnckaran-social'         => 'assets/css/widgets/social.css',
 		'cnckaran-links'          => 'assets/css/widgets/links.css',
 	];
@@ -43,6 +45,7 @@ final class Assets {
 		'cnckaran-trust'          => [ 'assets/js/widgets/trust.js', [] ],
 		'cnckaran-brands'         => [ 'assets/js/widgets/brands.js', [] ],
 		'cnckaran-joint'          => [ 'assets/js/widgets/joint.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-identity'       => [ 'assets/js/widgets/identity.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-links'          => [ 'assets/js/widgets/links.js', [] ],
 	];
 
@@ -59,7 +62,7 @@ final class Assets {
 		if ( is_admin() ) {
 			return;
 		}
-		echo '<noscript><style>.ck-ps__skeleton{display:none!important}.ck-ps__viewport{opacity:1!important}.ck-sh--sk [class*="ck-sh__"]::after{display:none!important}</style></noscript>' . "\n";
+		echo '<noscript><style>.ck-ps__skeleton{display:none!important}.ck-ps__viewport{opacity:1!important}.ck-sh--sk [class*="ck-sh__"]::after{display:none!important}.ck-id__fold{grid-template-rows:1fr!important}.ck-id__fold>div{visibility:visible!important}.ck-id__more{display:none!important}</style></noscript>' . "\n";
 	}
 
 	public function register_styles(): void {
@@ -84,7 +87,7 @@ final class Assets {
 
 	public function editor_scripts(): void {
 		if ( Requirements::has( 'nested-elements' ) ) {
-			wp_enqueue_script( 'cnckaran-editor-joint', CNCKARAN_CORE_URL . 'assets/js/editor/joint.js', [ 'nested-elements', 'jquery' ], self::version( 'assets/js/editor/joint.js' ), true );
+			wp_enqueue_script( 'cnckaran-editor-nested', CNCKARAN_CORE_URL . 'assets/js/editor/nested.js', [ 'nested-elements', 'jquery' ], self::version( 'assets/js/editor/nested.js' ), true );
 		}
 	}
 

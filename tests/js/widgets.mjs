@@ -1,5 +1,5 @@
 /**
- * تست رفتاری هیرو، سکشن دوتکه، فهرست لینک و برندها:  node tests/js/widgets.mjs
+ * تست رفتاری هیرو، سکشن دوتکه، سکشن برند، فهرست لینک و برندها:  node tests/js/widgets.mjs
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -13,7 +13,7 @@ const widget = ( name, settings = {}, children = [] ) => execFileSync( 'php', [ 
 const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 
 /** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
-const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only' } ).window;
@@ -121,6 +121,40 @@ const tests = {
 		assert.ok( ! /NaN/.test( t.q( '.ck-jo__passes' ).innerHTML ) );
 		const empty = page( widget( 'Joint\\Joint' ), [ 'shape', 'widgets/joint' ] );
 		assert.ok( empty.q( '.ck-jo' ).classList.contains( 'is-ready' ), 'empty containers do not break it' );
+	},
+
+	'identity: the strip runs on under the part only while the story is open'() {
+		const t = page( widget( 'Identity\\Identity', {}, [ '<p>L</p>', '<p>A</p>', '<p>S</p>', '<p>X</p>' ] ), [ 'shape', 'widgets/identity' ], { reduced: true, height: 140 } );
+		const id = t.q( '.ck-id' ).ckIdentity;
+		assert.ok( t.q( '.ck-id' ).classList.contains( 'is-ready' ) );
+		assert.equal( t.q( '.ck-id__passes.is-lit' ).children.length, 3 );
+		assert.equal( t.all( '.ck-id__spark' ).length, 1 );
+		const corners = () => {
+			let n = 0;
+			const clip = t.w.cnckaranShape.clip;
+			t.w.cnckaranShape.clip = ( pts ) => { const d = clip( pts ); assert.ok( ! /NaN/.test( d ) ); n = n || pts.length; return d; };
+			id.draw();
+			t.w.cnckaranShape.clip = clip;
+			return n;
+		};
+		assert.equal( corners(), 10, 'open: two extra corners below the part' );
+		Object.defineProperty( id.fold, 'offsetHeight', { value: 0 } );
+		assert.equal( corners(), 8 );
+	},
+
+	'identity: the button opens, closes and renames itself'() {
+		const t = page( widget( 'Identity\\Identity' ), [ 'shape', 'widgets/identity' ] );
+		const b = t.q( '.ck-id__more' );
+		assert.equal( b.textContent, 'مشاهدهٔ بیشتر' );
+		b.click();
+		assert.ok( t.q( '.ck-id' ).classList.contains( 'is-open' ) );
+		assert.equal( b.getAttribute( 'aria-expanded' ), 'true' );
+		assert.equal( b.textContent, 'بستن' );
+		t.w.HTMLElement.prototype.scrollIntoView = () => {};
+		b.click();
+		assert.equal( b.getAttribute( 'aria-expanded' ), 'false' );
+		const none = page( widget( 'Identity\\Identity', { fold: 'none', show_passes: '', show_halo: '' } ), [ 'shape', 'widgets/identity' ] );
+		assert.ok( none.q( '.ck-id' ).classList.contains( 'is-ready' ) );
 	},
 
 	'links: fold on small screens, open on the rest'() {

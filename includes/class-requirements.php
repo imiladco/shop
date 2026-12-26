@@ -84,7 +84,7 @@ final class Requirements {
 			'woocommerce' => sprintf( __( 'ووکامرس %s+', 'cnckaran-core' ), self::MIN_WC ),
 			/* translators: %s: minimum version */
 			'jet-engine'  => sprintf( __( 'جت‌انجین %s+', 'cnckaran-core' ), self::MIN_JET ),
-			'nested-elements' => __( 'المنتور با «کانتینر» فعال (برای سکشن دوتکه)', 'cnckaran-core' ),
+			'nested-elements' => __( 'المنتور با «کانتینر» فعال (برای سکشن دوتکه و سکشن برند)', 'cnckaran-core' ),
 		];
 
 		return $labels[ $dependency ] ?? $dependency;

@@ -1,0 +1,88 @@
+/**
+ * لوگو. رنگ‌ها از --ck-lg-* می‌آیند؛ سکشن برند آن‌ها را روی قطعهٔ آبی سفید می‌کند.
+ */
+
+.ck-lg {
+	display: flex;
+}
+
+.ck-lg .ck-lg__box {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ck-lg-gap, 12px);
+	max-width: 100%;
+	color: inherit;
+	text-decoration: none;
+	direction: ltr;
+}
+
+.ck-lg a.ck-lg__box:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.ck-lg .ck-lg__name {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.ck-lg .ck-lg__mark {
+	flex: none;
+	width: auto;
+	height: var(--ck-lg-mark-h, 48px);
+	aspect-ratio: 270.6 / 333;
+	color: var(--ck-lg-mark, var(--ck-brand));
+}
+
+.ck-lg .ck-lg__side {
+	display: grid;
+	gap: var(--ck-lg-tagline-gap, 16px);
+	min-width: 0;
+}
+
+.ck-lg .ck-lg__word {
+	display: block;
+	width: var(--ck-lg-word-w, 164px);
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 909 / 142;
+	color: var(--ck-lg-word, #0b1c4d);
+}
+
+.ck-lg .ck-lg__accent {
+	fill: var(--ck-lg-accent, #f59e0b);
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.ck-lg .ck-lg__img {
+	display: block;
+	width: var(--ck-lg-img-w, auto);
+	max-width: 100%;
+	height: auto;
+}
+
+.ck-lg .ck-lg__tagline {
+	color: var(--ck-lg-tagline, var(--ck-t3));
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 16px;
+	text-align: right;
+	white-space: nowrap;
+	direction: rtl;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ck-lg .ck-lg__accent {
+		transition: rotate 0.8s cubic-bezier(0.3, 1.5, 0.5, 1);
+	}
+
+	.ck-lg .ck-lg__box:hover .ck-lg__accent {
+		rotate: 360deg;
+	}
+}
