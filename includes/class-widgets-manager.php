@@ -19,6 +19,13 @@ final class Widgets_Manager {
 	private const WIDGETS = [
 		Widgets\Section_Header\Section_Header::class => [ 'woocommerce' ],
 		Widgets\Product_Slider\Product_Slider::class => [ 'woocommerce' ],
+		Widgets\Icon_Header\Icon_Header::class       => [],
+		Widgets\Hero\Hero::class                     => [],
+		Widgets\Trust\Trust::class                   => [],
+		Widgets\Brands\Brands::class                 => [],
+		Widgets\Joint\Joint::class                   => [ 'nested-elements' ],
+		Widgets\Social\Social::class                 => [],
+		Widgets\Links\Links::class                   => [],
 	];
 
 	public function hook(): void {

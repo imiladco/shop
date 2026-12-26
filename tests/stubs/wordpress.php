@@ -115,6 +115,7 @@ function get_terms( $args ) {
 	}
 	return $terms;
 }
+function wp_get_nav_menu_items( $menu ) { return $GLOBALS['wp_menu_items'][ $menu ] ?? false; }
 function get_term_meta( $id, $key, $single = false ) { return $GLOBALS['wp_term_meta'][ $id ][ $key ] ?? ''; }
 function wp_get_attachment_image( $id, $size, $icon = false, $attr = [] ) {
 	$a = '';

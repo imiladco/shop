@@ -58,3 +58,75 @@ $GLOBALS['cnckaran_tests'] = [];
 function test( string $name, callable $fn ): void {
 	$GLOBALS['cnckaran_tests'][ $name ] = $fn;
 }
+
+/* ---------------- کمک‌های مشترک ویجت‌ها ---------------- */
+
+/** کنترل‌های ثبت‌شدهٔ یک ویجت به ترتیب فراخوانی */
+function widget_controls( string $class ): array {
+	$w = new $class();
+	$m = new ReflectionMethod( $w, 'register_controls' );
+	$m->setAccessible( true );
+	$m->invoke( $w );
+
+	return $w->log;
+}
+
+/** خروجی ویجت با پیش‌فرض‌های خودش، مثل وقتی تازه روی صفحه گذاشته شده */
+function widget_html( string $class, array $settings = [], array $children = [] ): string {
+	$w        = new $class();
+	$defaults = [];
+	foreach ( widget_controls( $class ) as $c ) {
+		if ( array_key_exists( 'default', $c[2] ) ) {
+			$defaults[ $c[1] ] = $c[2]['default'];
+		}
+	}
+	$w->settings = $settings + $defaults;
+	if ( $children ) {
+		$w->children = $children;
+	}
+	ob_start();
+	$w->render_public();
+
+	return (string) ob_get_clean();
+}
+
+/** ساختار کنترل‌ها سالم، نام‌ها یکتا و برابر فهرست ذخیره‌شده، و Config فقط نام‌های موجود را می‌خواند */
+function check_widget_controls( string $class, string $fixture, array $config_files ): void {
+	$open = 0; $tabs = 0; $names = []; $list = []; $needs = [];
+	foreach ( widget_controls( $class ) as [ $type, $name, $args ] ) {
+		if ( 'section' === $type ) { T::eq( 0, $open, "nested {$name}" ); $open++; }
+		if ( 'end_section' === $type ) { $open--; }
+		if ( 'tabs' === $type ) { $tabs++; }
+		if ( 'end_tabs' === $type ) { $tabs--; }
+		if ( in_array( $type, [ 'control', 'responsive', 'group' ], true ) ) { T::eq( 1, $open, "{$name} outside section" ); }
+		if ( null !== $name ) { T::false( isset( $names[ $name ] ), "duplicate {$name}" ); $names[ $name ] = true; }
+		if ( in_array( $type, [ 'control', 'responsive', 'group', 'section' ], true ) ) { $list[] = $name; }
+		if ( 'repeater' === ( $args['type'] ?? '' ) ) {
+			foreach ( array_keys( $args['fields'] ) as $field ) {
+				$names[ $field ] = true;
+				$list[]          = $name . '.' . $field;
+			}
+		}
+		foreach ( array_keys( ( $args['condition'] ?? [] ) ) as $key ) {
+			$needs[ rtrim( $key, '!' ) ] = $name;
+		}
+	}
+	T::eq( 0, $open );
+	T::eq( 0, $tabs );
+	foreach ( $needs as $key => $name ) {
+		T::true( isset( $names[ $key ] ), "{$name} depends on unknown {$key}" );
+	}
+
+	$file = __DIR__ . '/fixtures/' . $fixture . '-controls.txt';
+	if ( getenv( 'UPDATE_FIXTURES' ) ) {
+		file_put_contents( $file, implode( "\n", $list ) . "\n" );
+	}
+	T::eq( array_filter( explode( "\n", (string) file_get_contents( $file ) ) ), $list );
+
+	foreach ( $config_files as $path ) {
+		preg_match_all( "/\\$(?:s|row|item)\['([a-z_0-9]+)'\]/", (string) file_get_contents( CNCKARAN_CORE_PATH . 'includes/widgets/' . $path ), $m );
+		foreach ( array_unique( $m[1] ) as $key ) {
+			T::true( isset( $names[ $key ] ) || in_array( $key, [ 'raw', 'text', 'url', 'network', 'name', 'note', 'image', 'image_url', 'scale', 'link', 'label', 'value', 'count', 'current' ], true ), "{$path} reads unknown setting {$key}" );
+		}
+	}
+}

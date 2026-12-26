@@ -58,10 +58,14 @@ trait Content_Controls {
 		$this->end_controls_section();
 	}
 
-	/** @param array{show?:string} $args show = پیش‌فرض کلید نمایش ('yes' یا '') */
+	/**
+	 * @param array{show?:string,tabs?:bool,short?:string,condition?:array} $args
+	 *        show = پیش‌فرض کلید نمایش ('yes' یا '')؛ tabs = این سربرگ تب دارد؟
+	 */
 	private function register_link_section( array $args = [] ): void {
 		$this->start_controls_section( 'section_link', [
-			'label' => esc_html__( 'لینک «مشاهدهٔ همه»', 'cnckaran-core' ),
+			'label'     => esc_html__( 'لینک «مشاهدهٔ همه»', 'cnckaran-core' ),
+			'condition' => $args['condition'] ?? [],
 		] );
 
 		$this->add_control( 'show_link', [
@@ -80,7 +84,8 @@ trait Content_Controls {
 		$this->add_control( 'link_text_short', [
 			'label'     => esc_html__( 'متن کوتاه', 'cnckaran-core' ),
 			'type'      => Controls_Manager::TEXT,
-			'default'   => esc_html__( 'مشاهدهٔ همه', 'cnckaran-core' ),
+			'default'   => $args['short'] ?? esc_html__( 'مشاهدهٔ همه', 'cnckaran-core' ),
+			'placeholder' => esc_html__( 'خالی = همان متن', 'cnckaran-core' ),
 			'condition' => [ 'show_link' => 'yes' ],
 		] );
 
@@ -92,13 +97,15 @@ trait Content_Controls {
 			'condition' => [ 'show_link' => 'yes' ],
 		] );
 
-		$this->add_control( 'link_follows_tab', [
-			'label'       => esc_html__( 'دنبال کردن تب فعال', 'cnckaran-core' ),
-			'type'        => Controls_Manager::SWITCHER,
-			'default'     => 'yes',
-			'description' => esc_html__( 'با انتخاب یک دسته، لینک به صفحهٔ همان دسته می‌رود؛ با «همه» به لینک بالا برمی‌گردد.', 'cnckaran-core' ),
-			'condition'   => [ 'show_link' => 'yes' ],
-		] );
+		if ( $args['tabs'] ?? true ) {
+			$this->add_control( 'link_follows_tab', [
+				'label'       => esc_html__( 'دنبال کردن تب فعال', 'cnckaran-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'description' => esc_html__( 'با انتخاب یک دسته، لینک به صفحهٔ همان دسته می‌رود؛ با «همه» به لینک بالا برمی‌گردد.', 'cnckaran-core' ),
+				'condition'   => [ 'show_link' => 'yes' ],
+			] );
+		}
 
 		$this->add_icon_controls( 'link_icon', __( 'فلش (طرح)', 'cnckaran-core' ), [ 'show_link' => 'yes' ] );
 

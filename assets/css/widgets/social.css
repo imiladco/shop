@@ -1,0 +1,157 @@
+/**
+ * شبکه‌های اجتماعی: کاشی، دکمه یا فقط آیکون.
+ * سکشن «کدام قطعه» روی موبایل کاشی‌ها را با متغیرهای --ck-so-* سفید می‌کند.
+ */
+
+.ck-so {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-so .ck-so__item {
+	min-width: 0;
+	margin: 0;
+}
+
+.ck-so .ck-so__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 0;
+	color: var(--ck-so-color);
+	text-decoration: none;
+	background-color: var(--ck-so-bg);
+	box-shadow: inset 0 0 0 var(--ck-so-ring-w, 1px) var(--ck-so-ring);
+	transition: background-color 0.2s, box-shadow 0.2s, color 0.2s, scale 0.2s;
+}
+
+.ck-so .ck-so__link:active {
+	scale: 0.97;
+}
+
+.ck-so .ck-so__link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.ck-so .ck-so__icon {
+	color: var(--ck-so-icon, inherit);
+	transition: translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), color 0.2s;
+}
+
+.ck-so .ck-so__text {
+	overflow: hidden;
+	max-width: 100%;
+	font-weight: 700;
+	line-height: 20px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ---------- کاشی ---------- */
+
+.ck-so.ck-so--tiles {
+	display: grid;
+	grid-template-columns: repeat(var(--ck-so-count, 4), minmax(0, 1fr));
+}
+
+.ck-so--tiles .ck-so__link {
+	flex-direction: column;
+	gap: 8px;
+	min-height: 88px;
+	padding: 6px 4px;
+	border-radius: 16px;
+	background-color: var(--ck-so-bg, #263e86);
+	box-shadow: inset 0 0 0 var(--ck-so-ring-w, 1px) var(--ck-so-ring, rgb(255 255 255 / 0.18));
+	color: var(--ck-so-color, #fff);
+	font-size: 14.5px;
+}
+
+.ck-so--tiles .ck-so__icon {
+	font-size: 28px;
+}
+
+.ck-so--tiles .ck-so__link:hover {
+	background-color: #fff;
+	color: var(--ck-brand);
+}
+
+/* ---------- دکمه و آیکون ---------- */
+
+.ck-so.ck-so--pills,
+.ck-so.ck-so--icons {
+	gap: 8px;
+}
+
+:is(.ck-so--pills, .ck-so--icons) .ck-so__link {
+	gap: 10px;
+	min-height: 48px;
+	padding: 4px 16px;
+	border-radius: 12px;
+	background-color: var(--ck-so-bg, #fff);
+	box-shadow: inset 0 0 0 var(--ck-so-ring-w, 1px) var(--ck-so-ring, var(--ck-line-2));
+	color: var(--ck-so-color, var(--ck-ink));
+	font-size: 14px;
+}
+
+:is(.ck-so--pills, .ck-so--icons) .ck-so__icon {
+	color: var(--ck-so-icon, var(--ck-brand));
+	font-size: 20px;
+}
+
+:is(.ck-so--pills, .ck-so--icons) .ck-so__link:hover {
+	--ck-so-ring: var(--ck-brand);
+	--ck-so-ring-w: 1.5px;
+
+	color: var(--ck-brand);
+}
+
+.ck-so--icons .ck-so__link {
+	min-width: 48px;
+	padding: 4px;
+}
+
+@media (hover: hover) {
+	.ck-so--tiles .ck-so__link:hover .ck-so__icon {
+		translate: 0 -3px;
+		scale: 1.1;
+	}
+
+	:is(.ck-so--pills, .ck-so--icons) .ck-so__link:hover .ck-so__icon {
+		scale: 1.15;
+	}
+}
+
+@media (max-width: 767px) {
+	.ck-so.ck-so--tiles {
+		gap: 6px;
+	}
+
+	.ck-so--tiles .ck-so__link {
+		gap: 7px;
+		min-height: 76px;
+		border-radius: 12px;
+		font-size: 12.5px;
+	}
+
+	.ck-so.ck-so--pills {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ck-so--pills .ck-so__link {
+		gap: 8px;
+		padding-inline: 6px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-so :is(.ck-so__link, .ck-so__icon) {
+		transition: none;
+	}
+}

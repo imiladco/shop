@@ -1,0 +1,159 @@
+/**
+ * تست رفتاری هیرو، سکشن دوتکه، فهرست لینک و برندها:  node tests/js/widgets.mjs
+ */
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+
+const { JSDOM } = createRequire( import.meta.url )( 'jsdom' );
+const root = new URL( '../../', import.meta.url ).pathname;
+const source = ( name ) => readFileSync( root + 'assets/js/' + name + '.js', 'utf8' );
+const widget = ( name, settings = {}, children = [] ) => execFileSync( 'php', [ root + 'tests/js/widget-fixture.php', name, JSON.stringify( settings ), JSON.stringify( children ) ], { encoding: 'utf8' } );
+const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+
+/** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+
+function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
+	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only' } ).window;
+	const media = [];
+	w.matchMedia = ( query ) => {
+		const m = { query, matches: /reduced-motion/.test( query ) ? reduced : /max-width/.test( query ) ? small : false, listeners: [], addEventListener( e, fn ) { this.listeners.push( fn ); } };
+		media.push( m );
+		return m;
+	};
+	Object.defineProperties( w.HTMLElement.prototype, {
+		clientWidth: { get: () => width }, clientHeight: { get: () => height },
+		offsetWidth: { get() { return this.classList.contains( 'ck-jo__slot--part' ) ? 400 : 200; } }, offsetHeight: { get: () => 60 },
+	} );
+	scripts.forEach( ( s ) => w.eval( source( s ) ) );
+	start( w );
+	const q = ( s ) => w.document.querySelector( s );
+	return { w, q, all: ( s ) => [ ...w.document.querySelectorAll( s ) ], media };
+}
+
+const HERO = [ 'shape', 'widgets/hero' ];
+const PHOTOS = { slides: [ { form: 'dovetail', image: { id: 1, url: 'x' }, line_1: 'یک', line_2: 'دو' }, { form: 'plate', line_1: 'سه', line_2: 'چهار' }, { form: 'flange', image: { id: 2, url: 'x' }, line_2: 'پنج' } ] };
+
+const tests = {
+	'shape: a square with sharp corners, grown by 5'() {
+		const { w } = page( '', [ 'shape' ] );
+		const S = w.cnckaranShape;
+		const grown = S.grow( [ [ 0, 0, 2 ], [ 10, 0, 0 ], [ 10, 10, 0 ], [ 0, 10, 4, 1 ] ], 5 ).map( ( p ) => [ ...p.slice( 0, 3 ) ] );
+		assert.deepEqual( JSON.parse( JSON.stringify( grown ) ), [ [ -5, -5, 7 ], [ 15, -5, 5 ], [ 15, 15, 5 ], [ -5, 15, 0 ] ] );
+		assert.ok( ! /NaN|Infinity/.test( S.path( [ [ 0, 0, 0 ], [ 10, 0, 0 ], [ 20, 0, 5 ], [ 20, 10, 50 ] ] ) ), 'straight joints and huge radii stay finite' );
+	},
+
+	'hero: cuts the part, the photo and every slide shape'() {
+		const t = page( widget( 'Hero\\Hero', PHOTOS ), HERO, { reduced: true } );
+		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-ready' ) );
+		const hero = t.q( '.ck-he' ).ckHero;
+		const commands = new Set();
+		for ( let i = 0; i < 3; i++ ) {
+			hero.show( i );
+			const clip = t.q( '.ck-he__seat' ).style.clipPath || hero.seat.getAttribute( 'style' ) || '';
+			assert.ok( ! /NaN/.test( clip ) );
+		}
+		[ 'dovetail', 'flange', 'octagon' ].forEach( ( form ) => {
+			let path = '';
+			const clip = t.w.cnckaranShape.clip;
+			t.w.cnckaranShape.clip = ( pts, holes ) => { path = clip( pts, holes ); return path; };
+			hero.form = form;
+			t.q( '.ck-he__stage' ).dataset.form = form;
+			const seen = [];
+			t.w.cnckaranShape.clip = ( pts, holes ) => { seen.push( clip( pts, holes ).replace( /[^MLCZ]/g, '' ) ); return ''; };
+			hero.draw();
+			t.w.cnckaranShape.clip = clip;
+			commands.add( seen[ 1 ] );
+		} );
+		assert.equal( commands.size, 1, 'all forms share one command list, so the browser can morph between them' );
+	},
+
+	async 'hero: paging, photo kept by a slide without one, wrap around'() {
+		const t = page( widget( 'Hero\\Hero', PHOTOS ), HERO );
+		const on = ( s ) => t.all( s ).findIndex( ( e ) => e.classList.contains( 'is-on' ) );
+		assert.equal( t.q( '.ck-he' ).classList.contains( 'is-held' ), false );
+		t.q( '[data-turn="1"]' ).click();
+		assert.equal( on( '.ck-he__slide' ), 1 );
+		assert.equal( on( '.ck-he__img' ), 0, 'the blue slide keeps the first photo behind it' );
+		assert.ok( t.q( '.ck-he__stage' ).classList.contains( 'is-full' ) );
+		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-held' ), 'a click stops the autoplay' );
+		assert.equal( t.q( '.ck-he__dock' ).getAttribute( 'aria-live' ), 'polite' );
+		t.q( '[data-turn="1"]' ).click();
+		assert.equal( on( '.ck-he__img' ), 1 );
+		t.q( '[data-turn="1"]' ).click(); // فلنج → زبانه: از صفحهٔ کامل رد می‌شود
+		assert.equal( t.q( '.ck-he__stage' ).dataset.form, 'plate' );
+		await tick( 560 );
+		assert.equal( on( '.ck-he__slide' ), 0 );
+		assert.equal( t.q( '.ck-he__stage' ).dataset.form, 'dovetail' );
+		assert.equal( t.q( '[aria-current]' ).dataset.to, '0' );
+	},
+
+	'hero: the clock turns the page, keyboard follows RTL, reduced motion waits'() {
+		const t = page( widget( 'Hero\\Hero', PHOTOS ), HERO );
+		t.q( '.ck-he__clock' ).dispatchEvent( new t.w.Event( 'animationend' ) );
+		assert.equal( t.q( '.ck-he' ).ckHero.at, 1 );
+		assert.ok( ! t.q( '.ck-he' ).classList.contains( 'is-held' ) );
+		t.q( '.ck-he__pager' ).dispatchEvent( new t.w.KeyboardEvent( 'keydown', { key: 'ArrowRight' } ) );
+		assert.equal( t.q( '.ck-he' ).ckHero.at, 0 );
+		t.q( '[data-play]' ).click();
+		assert.ok( ! t.q( '.ck-he' ).classList.contains( 'is-held' ) );
+
+		const calm = page( widget( 'Hero\\Hero', PHOTOS ), HERO, { reduced: true } );
+		assert.ok( calm.q( '.ck-he' ).classList.contains( 'is-held' ) );
+		assert.equal( calm.q( '[data-play]' ).getAttribute( 'aria-label' ), 'پخش خودکار' );
+	},
+
+	'hero: one slide and no pager still draws'() {
+		const t = page( widget( 'Hero\\Hero', { slides: [ { form: 'octagon', line_2: 'تنها' } ] } ), HERO );
+		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-ready' ) );
+	},
+
+	'joint: tool paths, spark and the wrapped widget'() {
+		const box = ( inner ) => `<div class="elementor-element e-con" data-element_type="container">${ inner }</div>`;
+		const el = ( id ) => `<div class="elementor-element" data-element_type="widget" id="${ id }">x</div>`;
+		const t = page( widget( 'Joint\\Joint', {}, [ box( el( 'a' ) ), box( '<div class="elementor-element-overlay"></div>' + el( 'chats' ) + el( 'phones' ) ) ] ), [ 'shape', 'widgets/joint' ], { reduced: true } );
+		assert.ok( t.q( '.ck-jo' ).classList.contains( 'is-ready' ) );
+		assert.equal( t.q( '.ck-jo__key' ).id, 'chats', 'the editor overlay is not mistaken for content' );
+		assert.equal( t.q( '.ck-jo__passes.is-lit' ).children.length, 18 );
+		assert.equal( t.all( '.ck-jo__spark' ).length, 1 );
+		assert.ok( ! /NaN/.test( t.q( '.ck-jo__passes' ).innerHTML ) );
+		const empty = page( widget( 'Joint\\Joint' ), [ 'shape', 'widgets/joint' ] );
+		assert.ok( empty.q( '.ck-jo' ).classList.contains( 'is-ready' ), 'empty containers do not break it' );
+	},
+
+	'links: fold on small screens, open on the rest'() {
+		const t = page( widget( 'Links\\Links' ), [ 'widgets/links' ], { small: true } );
+		assert.equal( t.q( 'details' ).open, false );
+		assert.ok( t.q( '.ck-ln' ).classList.contains( 'is-foldable' ) );
+		t.media[ 0 ].matches = false;
+		t.media[ 0 ].listeners.forEach( ( fn ) => fn() );
+		assert.equal( t.q( 'details' ).open, true );
+		assert.equal( t.q( 'summary' ).getAttribute( 'tabindex' ), '-1' );
+	},
+
+	'brands: a tile waits only for its own logo'() {
+		const html = widget( 'Brands\\Brands', { brands: [ { brand_name: 'A', brand_image: { id: 1, url: 'x' } }, { brand_name: 'B' } ] } );
+		const t = page( html, [] );
+		Object.defineProperty( t.w.HTMLImageElement.prototype, 'complete', { get: () => false } );
+		t.w.eval( source( 'widgets/brands' ) );
+		start( t.w );
+		assert.deepEqual( t.all( '.ck-br__item' ).map( ( e ) => e.classList.contains( 'is-loading' ) ), [ true, false ] );
+		t.q( 'img' ).dispatchEvent( new t.w.Event( 'error' ) );
+		assert.equal( t.all( '.is-loading' ).length, 0, 'a broken logo does not shimmer forever' );
+	},
+};
+
+let failed = 0;
+for ( const [ name, fn ] of Object.entries( tests ) ) {
+	try {
+		await fn();
+		console.log( 'ok   ' + name );
+	} catch ( e ) {
+		failed++;
+		console.error( 'FAIL ' + name + '\n' + e.stack );
+	}
+}
+console.log( `${ Object.keys( tests ).length - failed } passed, ${ failed } failed` );
+process.exit( failed ? 1 : 0 );

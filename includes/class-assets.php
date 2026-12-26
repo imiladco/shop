@@ -19,17 +19,38 @@ final class Assets {
 	private const STYLES = [
 		'cnckaran-section-header' => 'assets/css/widgets/section-header.css',
 		'cnckaran-product-slider' => 'assets/css/widgets/product-slider.css',
+		'cnckaran-icon-header'    => 'assets/css/widgets/icon-header.css',
+		'cnckaran-hero'           => 'assets/css/widgets/hero.css',
+		'cnckaran-trust'          => 'assets/css/widgets/trust.css',
+		'cnckaran-brands'         => 'assets/css/widgets/brands.css',
+		'cnckaran-joint'          => 'assets/css/widgets/joint.css',
+		'cnckaran-social'         => 'assets/css/widgets/social.css',
+		'cnckaran-links'          => 'assets/css/widgets/links.css',
+	];
+
+	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */
+	private const STYLE_DEPS = [
+		'cnckaran-icon-header' => [ 'cnckaran-section-header' ],
 	];
 
 	/** هندل => [مسیر نسبی, وابستگی‌ها] */
 	private const SCRIPTS = [
 		'cnckaran-section-header' => [ 'assets/js/widgets/section-header.js', [] ],
 		'cnckaran-product-slider' => [ 'assets/js/widgets/product-slider.js', [] ],
+		'cnckaran-icon-header'    => [ 'assets/js/widgets/icon-header.js', [] ],
+		'cnckaran-shape'          => [ 'assets/js/shape.js', [] ],
+		'cnckaran-hero'           => [ 'assets/js/widgets/hero.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-trust'          => [ 'assets/js/widgets/trust.js', [] ],
+		'cnckaran-brands'         => [ 'assets/js/widgets/brands.js', [] ],
+		'cnckaran-joint'          => [ 'assets/js/widgets/joint.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-links'          => [ 'assets/js/widgets/links.js', [] ],
 	];
 
 	public function hook(): void {
 		add_action( 'elementor/frontend/after_register_styles', [ $this, 'register_styles' ] );
 		add_action( 'elementor/frontend/after_register_scripts', [ $this, 'register_scripts' ] );
+		// بعد از nested-elements المنتور
+		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ], 20 );
 		add_action( 'wp_head', [ self::class, 'noscript' ], 99 );
 	}
 
@@ -45,7 +66,7 @@ final class Assets {
 		wp_register_style( self::COMMON, CNCKARAN_CORE_URL . 'assets/css/common.css', [], self::version( 'assets/css/common.css' ) );
 
 		foreach ( self::STYLES as $handle => $path ) {
-			wp_register_style( $handle, CNCKARAN_CORE_URL . $path, [ self::COMMON ], self::version( $path ) );
+			wp_register_style( $handle, CNCKARAN_CORE_URL . $path, array_merge( [ self::COMMON ], self::STYLE_DEPS[ $handle ] ?? [] ), self::version( $path ) );
 		}
 	}
 
@@ -58,6 +79,12 @@ final class Assets {
 				self::version( $script[0] ),
 				[ 'in_footer' => true, 'strategy' => 'defer' ]
 			);
+		}
+	}
+
+	public function editor_scripts(): void {
+		if ( Requirements::has( 'nested-elements' ) ) {
+			wp_enqueue_script( 'cnckaran-editor-joint', CNCKARAN_CORE_URL . 'assets/js/editor/joint.js', [ 'nested-elements', 'jquery' ], self::version( 'assets/js/editor/joint.js' ), true );
 		}
 	}
 

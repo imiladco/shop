@@ -64,6 +64,14 @@ final class Requirements {
 				// پذیرفتن نسخه‌ای است که به‌هرحال API آن با try و method_exists محافظت شده
 				$version = Integrations\Jet_Engine::version();
 				return '' === $version || version_compare( $version, self::MIN_JET, '>=' );
+
+			case 'nested-elements':
+				// ویجتی که داخلش کانتینر المنتور می‌نشیند: «کانتینر» باید فعال باشد
+				if ( ! class_exists( '\\Elementor\\Modules\\NestedElements\\Base\\Widget_Nested_Base' ) ) {
+					return false;
+				}
+				$experiments = \Elementor\Plugin::$instance->experiments ?? null;
+				return ! $experiments || ! method_exists( $experiments, 'is_feature_active' ) || $experiments->is_feature_active( 'container' );
 		}
 
 		return false;
@@ -76,6 +84,7 @@ final class Requirements {
 			'woocommerce' => sprintf( __( 'ووکامرس %s+', 'cnckaran-core' ), self::MIN_WC ),
 			/* translators: %s: minimum version */
 			'jet-engine'  => sprintf( __( 'جت‌انجین %s+', 'cnckaran-core' ), self::MIN_JET ),
+			'nested-elements' => __( 'المنتور با «کانتینر» فعال (برای سکشن دوتکه)', 'cnckaran-core' ),
 		];
 
 		return $labels[ $dependency ] ?? $dependency;

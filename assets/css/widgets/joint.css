@@ -1,0 +1,355 @@
+/**
+ * سکشن دوتکه: قطعهٔ آبی با زبانه، جا افتاده در صفحهٔ سرمه‌ای.
+ * شکل دقیق را joint.js می‌بُرد؛ بدون آن دو کارت گوشه‌گرد کنار هم دیده می‌شود.
+ */
+
+/*
+ * ظرفِ container query عرضش را از محتوا نمی‌گیرد؛ بدون عرض صریح در ردیف فلکس
+ * صفر می‌شود و در ستون فلکس، کروم ارتفاع را پیش از شکست‌ها اندازه می‌گیرد.
+ */
+.elementor-widget-cnckaran-joint {
+	width: 100%;
+}
+
+.ck-jo {
+	--ck-jo-w: 34%;
+	--ck-jo-gap: 10px;
+	--ck-jo-r: 28px;
+	--ck-jo-tongue: 60px;
+	--ck-jo-c1: #3560ee;
+	--ck-jo-c2: #2447c6;
+	--ck-jo-c3: #1b389f;
+	--ck-jo-rim1: #a9bcff;
+	--ck-jo-rim2: #1b36a0;
+	--ck-jo-light: rgb(150 178 255 / 0.38);
+	--ck-jo-text: #fff;
+	--ck-jo-plate: #0b1c4d;
+	--ck-jo-glow: #1d3c97;
+	--ck-jo-line: #8fb0ff;
+	--ck-jo-line-lit: #fff;
+	--ck-jo-strength: 0.5;
+	--ck-jo-spark: #ffb23e;
+
+	container: ck-jo / inline-size;
+	direction: rtl;
+}
+
+.ck-jo__stage {
+	--w: min(var(--ck-jo-w), 410px);
+	--count: var(--ck-jo-count, 18);
+	--step: var(--ck-jo-step, 15);
+	--from: translateX(72px);
+	--past: translateX(-6px);
+
+	position: relative;
+	color: var(--ck-jo-text);
+}
+
+.ck-jo__plate,
+.ck-jo__part,
+.ck-jo__part i {
+	position: absolute;
+	inset: 0;
+}
+
+.ck-jo__plate {
+	background: radial-gradient(120% 160% at 0 0, var(--ck-jo-glow), transparent 62%), var(--ck-jo-plate);
+}
+
+.ck-jo__part {
+	container-type: size;
+	background: linear-gradient(160deg, var(--ck-jo-rim1), color-mix(in srgb, var(--ck-jo-c1) 88%, #fff) 30%, var(--ck-jo-rim2) 75%, color-mix(in srgb, var(--ck-jo-c1) 60%, var(--ck-jo-rim1)));
+}
+
+.ck-jo__part i {
+	overflow: hidden;
+	/* المنتور تا رسیدن به دید، background-image را برمی‌دارد؛ رنگ می‌ماند */
+	background: var(--ck-jo-c2) linear-gradient(150deg, var(--ck-jo-c1), var(--ck-jo-c2) 45%, var(--ck-jo-c3));
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ck-jo-rim1) 35%, transparent);
+}
+
+.ck-jo__part i::before {
+	content: "";
+	position: absolute;
+	top: -320px;
+	left: -320px;
+	width: 640px;
+	height: 640px;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--ck-jo-light), transparent);
+	opacity: 0.63;
+	translate: var(--lx, calc(100cqw - 260px)) var(--ly, 20px);
+	transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+}
+
+.ck-jo__stage.is-lit .ck-jo__part i::before {
+	opacity: 1;
+}
+
+.ck-jo:not(.is-ready) .ck-jo__plate {
+	clip-path: inset(0 calc(var(--w) + var(--ck-jo-gap)) 0 0 round var(--ck-jo-r));
+}
+
+.ck-jo:not(.is-ready) .ck-jo__part {
+	clip-path: inset(0 0 0 calc(100% - var(--w)) round var(--ck-jo-r));
+}
+
+/* ---------- دو کانتینر ---------- */
+
+.ck-jo__body {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--w) minmax(0, 1fr);
+	min-height: var(--ck-jo-min, 0);
+}
+
+.ck-jo__slot {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+/* تیتر عمداً از قطعه بیرون می‌زند و روی زبانه ادامه پیدا می‌کند */
+.ck-jo__slot--part {
+	--ck-headline: var(--ck-jo-headline, min(54px, 4.5cqw));
+	--ck-headline-wrap: nowrap;
+
+	z-index: 1;
+	padding: 44px 44px 42px;
+	pointer-events: none;
+}
+
+.ck-jo__slot--part > * {
+	pointer-events: auto;
+}
+
+.ck-jo__slot--plate {
+	--ck-dial: min(1.3cqw, 16px);
+	--ck-dial-lg: min(2.25cqw, 27px);
+
+	padding-block: 28px;
+	padding-inline: calc(var(--tongue, 120px) + var(--ck-jo-clear, 52px)) var(--ck-jo-side, 40px);
+}
+
+.ck-jo .ck-sh {
+	--ck-ink: currentColor;
+	--ck-t2: color-mix(in srgb, currentColor 88%, transparent);
+	--ck-t3: color-mix(in srgb, currentColor 88%, transparent);
+}
+
+.ck-jo .ck-sh:is(.ck-sh--section, .ck-sh--headline) .ck-sh__title {
+	color: inherit;
+}
+
+/* ---------- خط‌های مسیر ابزار ---------- */
+
+.ck-jo__passes {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--ck-jo-line);
+	stroke-width: 1.25;
+}
+
+.ck-jo__passes path {
+	stroke-opacity: var(--a);
+}
+
+.ck-jo__passes.is-lit {
+	stroke: var(--ck-jo-line-lit);
+	stroke-width: 1.5;
+	opacity: 0;
+	-webkit-mask: radial-gradient(190px at var(--mx, 0) var(--my, 0), #000, transparent);
+	mask: radial-gradient(190px at var(--mx, 0) var(--my, 0), #000, transparent);
+	transition: opacity 0.35s;
+}
+
+.ck-jo__passes.is-lit path {
+	stroke-opacity: 0.6;
+}
+
+.ck-jo__stage.is-lit .ck-jo__passes.is-lit {
+	opacity: 1;
+}
+
+.ck-jo__passes .ck-jo__spark {
+	stroke: var(--ck-jo-spark);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-dasharray: 6 94;
+	stroke-opacity: 0;
+	filter: drop-shadow(0 0 5px var(--ck-jo-spark));
+}
+
+.ck-jo.is-trace .ck-jo__passes .ck-jo__spark {
+	animation: ck-jo-trace 1.9s cubic-bezier(0.5, 0.05, 0.35, 1);
+}
+
+@keyframes ck-jo-trace {
+	0% { stroke-dashoffset: calc(var(--s) * -1px); stroke-opacity: 0; }
+	12%, 86% { stroke-opacity: 1; }
+	100% { stroke-dashoffset: -100px; stroke-opacity: 0; }
+}
+
+/* ---------- جا افتادن ---------- */
+
+@keyframes ck-jo-lock {
+	from { transform: var(--from); animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1); }
+	62% { transform: var(--past); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+}
+
+@keyframes ck-jo-ring {
+	0% { stroke-opacity: 0; }
+	30% { stroke-opacity: 0.95; }
+	100% { stroke-opacity: var(--a); }
+}
+
+.ck-jo--enter.is-ready:not(.is-in) .ck-jo__passes path {
+	stroke-opacity: 0;
+}
+
+.ck-jo--enter.is-in :is(.ck-jo__part, .ck-jo__slot--part) {
+	animation: ck-jo-lock 1s both;
+}
+
+.ck-jo--enter.is-in .ck-jo__passes:not(.is-lit) path:not(.ck-jo__spark) {
+	animation: ck-jo-ring 0.8s calc(0.56s + var(--n) * 42ms) both;
+}
+
+@container ck-jo (min-width: 901px) {
+	.ck-jo__part,
+	.ck-jo__slot--part {
+		transition: translate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+	}
+
+	/* با نشانه‌گرفتن قطعه، کمی از جایش بیرون می‌آید */
+	.ck-jo--light .ck-jo__stage:has(.ck-jo__slot--part > *:hover) :is(.ck-jo__part, .ck-jo__slot--part) {
+		translate: 6px 0;
+	}
+}
+
+@container ck-jo (min-width: 901px) and (max-width: 1100px) {
+	.ck-jo__slot--part {
+		padding-inline: 32px;
+	}
+
+	.ck-jo__slot--plate {
+		padding-inline: calc(var(--tongue, 100px) + var(--ck-jo-clear, 36px)) var(--ck-jo-side, 28px);
+	}
+}
+
+/* ---------- روی هم: زبانه رو به پایین، دور اولین ویجتِ صفحهٔ سرمه‌ای ---------- */
+
+@container ck-jo (max-width: 900px) {
+	.ck-jo__stage {
+		--stacked: 1;
+		--w: 100%;
+		--from: translateY(-48px);
+		--past: translateY(5px);
+	}
+
+	.ck-jo:not(.is-ready) .ck-jo__plate {
+		clip-path: none;
+		border-radius: var(--ck-jo-r);
+	}
+
+	.ck-jo:not(.is-ready) .ck-jo__part {
+		visibility: hidden;
+	}
+
+	.ck-jo__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ck-jo__slot--part {
+		--ck-headline: var(--ck-jo-headline, min(6.1cqw, 52px));
+		--ck-headline-wrap: normal;
+		--ck-headline-gap: 12px;
+		--ck-sh-items: center;
+
+		padding: 34px 24px 0;
+		text-align: center;
+	}
+
+	.ck-jo .ck-jo__slot--part .ck-sh--headline .ck-sh__title > span {
+		display: inline;
+		font-size: 1em;
+	}
+
+	.ck-jo__slot--plate {
+		--ck-dial: min(2.2cqw, 16px);
+		--ck-dial-lg: min(3.5cqw, 28px);
+
+		padding: 0 var(--ck-jo-side, 24px) 24px;
+	}
+
+	.ck-jo .ck-jo__slot--plate > .e-con:is(:not(.e-con-boxed), .e-con-boxed) .elementor-element.ck-jo__key {
+		--ck-so-bg: var(--ck-jo-key-bg, #fff);
+		--ck-so-color: var(--ck-jo-key-color, #0b1c4d);
+		--ck-so-icon: var(--ck-jo-key-icon, var(--ck-brand, #2447c6));
+		--ck-so-ring: transparent;
+
+		align-self: center;
+		width: var(--ck-jo-key-w, min(372px, 78cqw));
+		max-width: 100%;
+		margin: 26px auto 20px;
+		padding-bottom: 16px;
+	}
+
+	.ck-jo--enter.is-in .ck-jo__key {
+		animation: ck-jo-lock 1s both;
+	}
+}
+
+@container ck-jo (max-width: 608px) {
+	.ck-jo__stage {
+		--count: var(--ck-jo-count, 14);
+		--step: var(--ck-jo-step, 11);
+	}
+
+	.ck-jo__slot--part {
+		--ck-headline: var(--ck-jo-headline, 9.4cqw);
+		--ck-headline-gap: 8px;
+		--ck-sh-items: flex-start;
+
+		padding: 22px 22px 0;
+		text-align: start;
+	}
+
+	.ck-jo .ck-jo__slot--part .ck-sh--headline .ck-sh__title > span {
+		display: block;
+	}
+
+	.ck-jo .ck-jo__slot--part .ck-sh--headline .ck-sh__title > .ck-sh__kicker {
+		font-size: 0.7em;
+	}
+
+	.ck-jo__slot--plate {
+		--ck-dial: min(4.5cqw, 16px);
+		--ck-dial-lg: min(7.4cqw, 26px);
+
+		padding: 0 var(--ck-jo-side, 16px) 16px;
+	}
+
+	.ck-jo .ck-jo__slot--plate > .e-con:is(:not(.e-con-boxed), .e-con-boxed) .elementor-element.ck-jo__key {
+		margin-block: 24px 14px;
+	}
+}
+
+@media (max-width: 767px) {
+	.ck-jo {
+		--ck-jo-gap: 7px;
+		--ck-jo-r: 22px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-jo :is(.ck-jo__part, .ck-jo__part i, .ck-jo__slot, .ck-jo__passes, .ck-jo__passes path, .ck-jo__key),
+	.ck-jo .ck-jo__part i::before {
+		animation: none !important;
+		transition: none !important;
+	}
+}

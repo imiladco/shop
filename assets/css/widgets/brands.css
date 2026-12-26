@@ -1,0 +1,161 @@
+/**
+ * برندها. شبکه یا ردیف کشیدنی، برای هر دستگاه جدا (کنترل «چیدمان»).
+ */
+
+.ck-br {
+	--ck-br-n: 8;
+	--ck-br-lines: 2;
+	--ck-br-w: 140px;
+	--ck-br-gap: 12px;
+	--ck-br-bleed: 0px;
+	--ck-br-ring: var(--ck-line-2);
+	--ck-br-ring-w: 1px;
+	--ck-br-shadow: transparent;
+	--ck-br-gray: 1;
+	--ck-br-opacity: 0.78;
+	--ck-br-flow: row;
+	--ck-br-cols: repeat(var(--ck-br-n), minmax(0, 1fr));
+	--ck-br-rows: none;
+	--ck-br-over: visible;
+	--ck-br-pull: 0px;
+
+	min-width: 0;
+}
+
+.ck-br .ck-br__list {
+	display: grid;
+	grid-auto-columns: var(--ck-br-w);
+	grid-auto-flow: var(--ck-br-flow);
+	grid-template-columns: var(--ck-br-cols);
+	grid-template-rows: var(--ck-br-rows);
+	gap: var(--ck-br-gap);
+	/* جای سایهٔ هاور وقتی ردیف اسکرول می‌شود */
+	margin: 0 calc(-1 * var(--ck-br-pull)) -14px;
+	padding: 0 var(--ck-br-pull) 14px;
+	overflow-x: var(--ck-br-over);
+	overscroll-behavior-x: contain;
+	list-style: none;
+	scroll-padding-inline: var(--ck-br-pull);
+	scroll-snap-type: x proximity;
+	scrollbar-width: none;
+}
+
+.ck-br .ck-br__list::-webkit-scrollbar {
+	display: none;
+}
+
+.ck-br .ck-br__list:focus-visible {
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 4px;
+}
+
+.ck-br .ck-br__item {
+	min-width: 0;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+.ck-br .ck-br__tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 92px;
+	padding: 8px;
+	border-radius: 14px;
+	background-color: #fff;
+	box-shadow: inset 0 0 0 var(--ck-br-ring-w) var(--ck-br-ring), 0 12px 20px -12px var(--ck-br-shadow);
+	color: var(--ck-ink);
+	text-align: center;
+	text-decoration: none;
+	transition: box-shadow 0.3s, background-color 0.3s;
+}
+
+.ck-br .ck-br__tile:hover {
+	--ck-br-shadow: rgb(11 28 77 / 0.14);
+	--ck-br-gray: 0;
+	--ck-br-opacity: 1;
+}
+
+.ck-br a.ck-br__tile:focus-visible {
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 2px;
+}
+
+.ck-br .ck-br__logo {
+	display: block;
+	width: auto;
+	max-width: 78%;
+	height: auto;
+	max-height: 52px;
+	object-fit: contain;
+	opacity: var(--ck-br-opacity);
+	filter: grayscale(var(--ck-br-gray));
+	transition: filter 0.3s, opacity 0.3s;
+}
+
+.ck-br .ck-br__name {
+	color: var(--ck-t2);
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1.5;
+}
+
+.ck-br .ck-br__note {
+	color: var(--ck-t2);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 14px;
+}
+
+/* ---------- اسکلتون: تا رسیدن فایل هر لوگو ---------- */
+
+.ck-br--sk .has-logo.is-loading :is(.ck-br__logo, .ck-br__note),
+.ck-br.is-sk-preview .has-logo :is(.ck-br__logo, .ck-br__note) {
+	opacity: 0;
+}
+
+.ck-br--sk .has-logo.is-loading .ck-br__tile::after,
+.ck-br.is-sk-preview .ck-br__tile::after {
+	content: "";
+	position: absolute;
+	width: 58%;
+	height: var(--ck-br-sk-h, 22px);
+	border-radius: var(--ck-sk-radius, 7px);
+}
+
+/* ---------- اگر المنتور پیش‌فرض دستگاه‌ها را چاپ نکرده باشد ---------- */
+
+@media (max-width: 1024px) {
+	.ck-br {
+		--ck-br-flow: column;
+		--ck-br-cols: none;
+		--ck-br-rows: repeat(var(--ck-br-lines), auto);
+		--ck-br-over: auto;
+		--ck-br-pull: var(--ck-br-bleed);
+	}
+}
+
+@media (max-width: 767px) {
+	.ck-br {
+		--ck-br-w: 116px;
+		--ck-br-gap: 8px;
+	}
+
+	.ck-br .ck-br__tile {
+		height: 76px;
+	}
+
+	.ck-br .ck-br__logo {
+		max-height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-br :is(.ck-br__tile, .ck-br__logo) {
+		transition: none;
+	}
+}

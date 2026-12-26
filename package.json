@@ -2,7 +2,7 @@
   "name": "cnckaran-core",
   "private": true,
   "scripts": {
-    "test": "php tests/run.php && node tests/js/slider.mjs && node tests/js/header.mjs"
+    "test": "php tests/run.php && node tests/js/slider.mjs && node tests/js/header.mjs && node tests/js/widgets.mjs"
   },
   "devDependencies": {
     "jsdom": "24.1.3"

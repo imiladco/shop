@@ -14,12 +14,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 trait Style_Controls {
 
-	private function register_head_style(): void {
+	/** @param bool $dock این سربرگ ردیف فیلتر دارد؟ */
+	private function register_head_style( bool $dock = true, array $condition = [] ): void {
 		$root = '{{WRAPPER}} .ck-sh';
 
-		$this->style_section( 'section_style_head', esc_html__( 'چیدمان', 'cnckaran-core' ) );
+		$this->style_section( 'section_style_head', esc_html__( 'چیدمان', 'cnckaran-core' ), $condition );
 
-		$this->kit_size( 'rows_gap', esc_html__( 'فاصلهٔ سطر عنوان و فیلترها', 'cnckaran-core' ), $root, 'row-gap: {{SIZE}}{{UNIT}};' );
+		if ( $dock ) {
+			$this->kit_size( 'rows_gap', esc_html__( 'فاصلهٔ سطر عنوان و فیلترها', 'cnckaran-core' ), $root, 'row-gap: {{SIZE}}{{UNIT}};' );
+		}
 		$this->kit_size( 'bottom_gap', esc_html__( 'فاصلهٔ پایین سربرگ', 'cnckaran-core' ), $root, 'margin-bottom: {{SIZE}}{{UNIT}};' );
 		$this->kit_size( 'icon_gap', esc_html__( 'آیکون ↔ عنوان', 'cnckaran-core' ), $root, '--ck-sh-icon-gap: {{SIZE}}{{UNIT}};', [ 0, 60 ], [ 'condition' => [ 'icon_type!' => 'none' ] ] );
 		$this->kit_size( 'divider_gap_before', esc_html__( 'عنوان ↔ خط جداکننده', 'cnckaran-core' ), $root, '--ck-sh-divider-before: {{SIZE}}{{UNIT}};', [ 0, 60 ] );
@@ -66,7 +69,7 @@ trait Style_Controls {
 		$this->end_controls_section();
 	}
 
-	private function register_icon_style(): void {
+	private function register_icon_style( string $look = 'amber', array $look_condition = [] ): void {
 		$icon = '{{WRAPPER}} .ck-sh__icon';
 
 		$this->style_section( 'section_style_icon', esc_html__( 'آیکون', 'cnckaran-core' ), [ 'icon_type!' => 'none' ] );
@@ -74,13 +77,14 @@ trait Style_Controls {
 		$this->add_control( 'icon_look', [
 			'label'        => esc_html__( 'ظاهر آماده', 'cnckaran-core' ),
 			'type'         => Controls_Manager::SELECT,
-			'default'      => 'amber',
+			'default'      => $look,
 			'options'      => [
 				'amber' => esc_html__( 'نارنجی (جدیدترین‌ها)', 'cnckaran-core' ),
 				'soft'  => esc_html__( 'آبی ملایم (استوک، برندها)', 'cnckaran-core' ),
 				'plain' => esc_html__( 'بدون قاب', 'cnckaran-core' ),
 			],
 			'prefix_class' => 'ck-sh-icon-',
+			'condition'    => $look_condition,
 			'description'  => esc_html__( 'تنظیم‌های زیر روی همین ظاهر می‌نشینند.', 'cnckaran-core' ),
 		] );
 		$this->kit_size( 'icon_size', esc_html__( 'اندازهٔ آیکون', 'cnckaran-core' ), $icon, 'font-size: {{SIZE}}{{UNIT}};', [ 6, 80 ], [ 'size_units' => [ 'px', 'em' ] ] );
@@ -120,11 +124,11 @@ trait Style_Controls {
 		$this->end_controls_section();
 	}
 
-	private function register_link_style(): void {
+	private function register_link_style( array $condition = [] ): void {
 		$link  = '{{WRAPPER}} .ck-sh__link';
 		$hover = $link . ':hover, ' . $link . ':focus-visible';
 
-		$this->style_section( 'section_style_link', esc_html__( 'لینک «مشاهدهٔ همه»', 'cnckaran-core' ), [ 'show_link' => 'yes' ] );
+		$this->style_section( 'section_style_link', esc_html__( 'لینک «مشاهدهٔ همه»', 'cnckaran-core' ), [ 'show_link' => 'yes' ] + $condition );
 
 		$this->kit_typography( 'link_typography', $link );
 		$this->kit_states( 'link_tabs', [

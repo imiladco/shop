@@ -1,0 +1,242 @@
+/**
+ * آیتم‌های خرید مطمئن.
+ *
+ * سه چیدمان از یک مارکاپ، با متغیر (کنترل «چیدمان» برای هر دستگاه):
+ *   row   همه در یک ردیف؛ آیتم شاخص پهن‌تر
+ *   grid  ستونی؛ آیتم شاخص تمام‌عرض
+ *   list  قاب پیوسته با خط جداکننده
+ * --ck-tr-join صفر یا یک است: در فهرست یک می‌شود و اندازه‌ها با آن بین حالت
+ * «خانه» و «سطر» جابه‌جا می‌شوند.
+ */
+
+.ck-tr {
+	--ck-tr-n: 3;
+	--ck-tr-gap: 12px;
+	--ck-tr-main-width: 1.6fr;
+	--ck-tr-radius: 20px;
+	--ck-tr-value-gap: 8px;
+	--ck-tr-line: var(--ck-line-2);
+	--ck-tr-cols: var(--ck-tr-tracks);
+	--ck-tr-span: auto;
+	--ck-tr-join: 0;
+	--ck-tr-areas: "icon label button" "value value button" "text text button";
+	--ck-tr-label: var(--ck-t2);
+	--ck-tr-button: end;
+}
+
+.ck-tr .ck-tr__list {
+	display: grid;
+	grid-template-columns: var(--ck-tr-cols);
+	gap: calc(var(--ck-tr-gap) * (1 - var(--ck-tr-join))) var(--ck-tr-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-tr .ck-tr__item {
+	--ck-tr-top: calc(var(--ck-tr-radius) * (1 - var(--ck-tr-join)));
+	--ck-tr-bottom: var(--ck-tr-top);
+
+	position: relative;
+	display: grid;
+	grid-template-areas: var(--ck-tr-areas);
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-rows: auto auto 1fr;
+	align-items: center;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	padding: calc(20px - 6px * var(--ck-tr-join)) calc(24px - 8px * var(--ck-tr-join));
+	border-radius: var(--ck-tr-top) var(--ck-tr-top) var(--ck-tr-bottom) var(--ck-tr-bottom);
+	background-color: var(--ck-soft);
+	color: var(--ck-ink);
+	transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.ck-tr .ck-tr__item.is-start {
+	--ck-tr-top: var(--ck-tr-radius);
+	--ck-tr-bottom: calc(var(--ck-tr-radius) * (1 - var(--ck-tr-join)));
+}
+
+.ck-tr .ck-tr__item.is-end {
+	--ck-tr-bottom: var(--ck-tr-radius);
+}
+
+/* در فهرست، قاب شاخص از قاب پیوسته جدا می‌ایستد */
+.ck-tr .ck-tr__item.is-start:not(:first-child) {
+	margin-top: calc(8px * var(--ck-tr-join));
+}
+
+.ck-tr .ck-tr__item:not(.is-end)::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	inset-inline: 68px 16px;
+	height: calc(1px * var(--ck-tr-join));
+	background-color: var(--ck-tr-line);
+}
+
+.ck-tr .ck-tr__item.is-main {
+	grid-column: var(--ck-tr-span);
+	background-color: #0b1c4d;
+	color: #fff;
+}
+
+.ck-tr .ck-tr__icon {
+	grid-area: icon;
+	box-sizing: border-box;
+	width: calc(20px + 20px * var(--ck-tr-join));
+	height: calc(20px + 20px * var(--ck-tr-join));
+	margin-inline-end: calc(8px + 4px * var(--ck-tr-join));
+	border-radius: 12px;
+	background-color: rgb(255 255 255 / var(--ck-tr-join));
+	color: var(--ck-brand);
+	font-size: 20px;
+	transition: translate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.ck-tr .is-main .ck-tr__icon {
+	background-color: rgb(255 255 255 / calc(0.12 * var(--ck-tr-join)));
+	color: #fff;
+}
+
+/* برچسب و متن درشت هرکدام خانهٔ خودشان را در شبکه دارند */
+.ck-tr .ck-tr__head {
+	color: inherit;
+	display: contents;
+	font: inherit;
+}
+
+.ck-tr .ck-tr__label {
+	grid-area: label;
+	min-width: 0;
+	color: var(--ck-tr-label);
+	font-size: calc(14px + 1px * var(--ck-tr-join));
+	font-weight: calc(500 + 200 * var(--ck-tr-join));
+	line-height: 24px;
+}
+
+.ck-tr .ck-tr__value {
+	color: inherit;
+	grid-area: value;
+	margin-top: calc(var(--ck-tr-value-gap) * (1 - var(--ck-tr-join)));
+	margin-inline-start: calc(12px * var(--ck-tr-join));
+	font-size: calc(24px - 7px * var(--ck-tr-join));
+	font-weight: 900;
+	line-height: calc(40px - 16px * var(--ck-tr-join));
+	white-space: nowrap;
+}
+
+.ck-tr .is-main .ck-tr__value {
+	font-size: calc(32px - 8px * var(--ck-tr-join));
+}
+
+.ck-tr .ck-tr__text {
+	grid-area: text;
+	align-self: start;
+	margin: 0;
+	color: var(--ck-t2);
+	font-size: calc(14px - 1px * var(--ck-tr-join));
+	line-height: 24px;
+}
+
+.ck-tr .is-main :is(.ck-tr__label, .ck-tr__text) {
+	color: rgb(255 255 255 / 0.78);
+}
+
+.ck-tr .ck-tr__button {
+	display: inline-flex;
+	grid-area: button;
+	align-items: center;
+	justify-content: center;
+	justify-self: var(--ck-tr-button);
+	gap: 8px;
+	box-sizing: border-box;
+	min-height: calc(44px + 4px * var(--ck-tr-join));
+	margin-top: calc(16px * var(--ck-tr-join));
+	margin-inline-start: calc(16px * (1 - var(--ck-tr-join)));
+	padding: 4px 16px;
+	border-radius: 10px;
+	background-color: var(--ck-brand);
+	color: #fff;
+	font-size: calc(14px + 1px * var(--ck-tr-join));
+	font-weight: 800;
+	line-height: 1.6;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.ck-tr .is-main .ck-tr__button {
+	background-color: #fff;
+	color: var(--ck-ink);
+}
+
+.ck-tr a.ck-tr__button:hover {
+	background-color: #1c3aab;
+}
+
+.ck-tr .is-main a.ck-tr__button:hover {
+	background-color: var(--ck-tint);
+}
+
+.ck-tr a.ck-tr__button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.ck-tr .ck-tr__button-icon {
+	font-size: 18px;
+}
+
+@media (hover: hover) {
+	.ck-tr .ck-tr__item:hover .ck-tr__icon {
+		translate: 0 -3px;
+	}
+}
+
+/* ---------- ورود پله‌ای ---------- */
+
+.ck-tr.is-waiting .ck-tr__item {
+	opacity: 0;
+}
+
+.ck-tr.is-seated .ck-tr__item {
+	animation: ck-tr-seat 0.75s calc(var(--i) * 110ms) both, ck-tr-show 0.3s calc(var(--i) * 110ms) both;
+}
+
+@keyframes ck-tr-seat {
+	from { transform: translateX(-44px); animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1); }
+	62% { transform: translateX(4px); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+}
+
+@keyframes ck-tr-show {
+	from { opacity: 0; }
+}
+
+/* ---------- اگر المنتور پیش‌فرض دستگاه‌ها را چاپ نکرده باشد ---------- */
+
+@media (max-width: 1024px) {
+	.ck-tr {
+		--ck-tr-cols: repeat(var(--ck-tr-n), minmax(0, 1fr));
+		--ck-tr-span: 1 / -1;
+	}
+}
+
+@media (max-width: 767px) {
+	.ck-tr {
+		--ck-tr-cols: minmax(0, 1fr);
+		--ck-tr-span: auto;
+		--ck-tr-join: 1;
+		--ck-tr-areas: "icon label value" "icon text value" "button button button";
+		--ck-tr-label: var(--ck-ink);
+		--ck-tr-button: stretch;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-tr :is(.ck-tr__item, .ck-tr__icon, .ck-tr__button) {
+		animation: none !important;
+		transition: none;
+	}
+}

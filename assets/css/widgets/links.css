@@ -1,0 +1,191 @@
+/**
+ * فهرست لینک فوتر: «دسترسی سریع» و «دستهٔ محصولات».
+ * ستون‌ها پر می‌شوند و لینک بعدی ستون تازه‌ای کنار قبلی باز می‌کند.
+ */
+
+.ck-ln {
+	--ck-ln-rows: 3;
+	--ck-ln-row: 44px;
+	--ck-ln-title-gap: 14px;
+	--ck-ln-indent: 0px;
+	--ck-ln-icon: 22px;
+	--ck-ln-mark: #f59e0b;
+	--ck-ln-current: var(--ck-brand);
+	--ck-ln-fold-h: 56px;
+	--ck-ln-fold-line: var(--ck-line-2);
+
+	min-width: 0;
+	color: var(--ck-t2);
+}
+
+/* لینک‌های بی‌آیکون زیر متنِ عنوان می‌ایستند، نه زیر آیکونش */
+.ck-ln.has-title-icon:not(:has(.ck-ln__list :is(.ck-ln__icon, .ck-ln__image))) {
+	--ck-ln-indent: 30px;
+}
+
+.ck-ln .ck-ln__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--ck-ln-title-gap);
+	list-style: none;
+	pointer-events: none;
+}
+
+.ck-ln .ck-ln__head::-webkit-details-marker {
+	display: none;
+}
+
+.ck-ln .ck-ln__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	color: var(--ck-ink);
+	font-size: 16px;
+	font-weight: 800;
+	line-height: 28px;
+}
+
+.ck-ln .ck-ln__title-icon {
+	color: var(--ck-brand);
+	font-size: 20px;
+}
+
+.ck-ln .ck-ln__chevron {
+	display: none;
+	font-size: 18px;
+	transition: rotate 0.25s var(--ck-ease);
+}
+
+.ck-ln .ck-ln__list {
+	display: grid;
+	grid-auto-columns: max-content;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(var(--ck-ln-rows), auto);
+	column-gap: 32px;
+	margin: 0;
+	padding: 0;
+	padding-inline-start: var(--ck-ln-indent);
+	list-style: none;
+}
+
+.ck-ln .ck-ln__item {
+	min-width: 0;
+	margin: 0;
+}
+
+.ck-ln .ck-ln__link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: var(--ck-ln-row);
+	color: inherit;
+	font-size: 14.5px;
+	line-height: 1.6;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.ck-ln .ck-ln__link[aria-current] {
+	color: var(--ck-ln-current);
+}
+
+.ck-ln a.ck-ln__link:hover {
+	color: var(--ck-brand);
+}
+
+.ck-ln a.ck-ln__link:focus-visible,
+.ck-ln .ck-ln__head:focus-visible {
+	border-radius: 6px;
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 2px;
+}
+
+.ck-ln .ck-ln__icon {
+	color: var(--ck-brand);
+	font-size: var(--ck-ln-icon);
+	transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), color 0.2s;
+}
+
+.ck-ln .ck-ln__image {
+	flex: none;
+	width: var(--ck-ln-icon);
+	height: var(--ck-ln-icon);
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+.ck-ln .ck-ln__count {
+	color: var(--ck-t3);
+	font-size: 0.86em;
+}
+
+@media (hover: hover) {
+	.ck-ln a.ck-ln__link:hover .ck-ln__icon {
+		scale: 1.18;
+	}
+
+	/* خط کوتاه نارنجی، فقط جایی که تورفتگی برایش جا باز کرده */
+	.ck-ln.has-title-icon:not(:has(.ck-ln__list :is(.ck-ln__icon, .ck-ln__image))) a.ck-ln__link::before {
+		content: "";
+		position: absolute;
+		top: calc(50% - 2px);
+		inset-inline-start: -18px;
+		width: 12px;
+		height: 2px;
+		border-radius: 2px;
+		background-color: var(--ck-ln-mark);
+		scale: 0 1;
+		transform-origin: 100% 50%;
+		transition: scale 0.3s var(--ck-ease);
+	}
+
+	.ck-ln.has-title-icon a.ck-ln__link:hover::before {
+		scale: 1;
+	}
+}
+
+/* ---------- تاشو (کلاس را اسکریپت می‌گذارد) ---------- */
+
+.ck-ln.is-foldable {
+	border-bottom: 1px solid var(--ck-ln-fold-line);
+}
+
+.ck-ln.is-foldable .ck-ln__head {
+	min-height: var(--ck-ln-fold-h);
+	margin-bottom: 0;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.ck-ln.is-foldable .ck-ln__chevron {
+	display: inline-flex;
+}
+
+.ck-ln.is-foldable [open] .ck-ln__chevron {
+	rotate: 180deg;
+}
+
+.ck-ln.is-foldable .ck-ln__list {
+	padding-bottom: 14px;
+}
+
+@media (max-width: 767px) {
+	.ck-ln {
+		--ck-ln-rows: var(--ck-ln-half);
+	}
+
+	.ck-ln .ck-ln__list {
+		grid-auto-columns: minmax(0, 1fr);
+		column-gap: 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-ln :is(.ck-ln__chevron, .ck-ln__icon, .ck-ln__link),
+	.ck-ln .ck-ln__link::before {
+		transition: none !important;
+	}
+}
