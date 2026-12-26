@@ -1,14 +1,8 @@
-name: cnckaran-core
+name: CI
 
 on:
   push:
-    paths: [ 'cnckaran-core/**', '.github/workflows/cnckaran-core.yml' ]
   pull_request:
-    paths: [ 'cnckaran-core/**', '.github/workflows/cnckaran-core.yml' ]
-
-defaults:
-  run:
-    working-directory: cnckaran-core
 
 jobs:
   php:
