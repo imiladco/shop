@@ -111,6 +111,15 @@
 }
 
 @media (max-width: 389px) {
+	.ck-hd {
+		--ck-lg-mark-h: 45px;
+		--ck-lg-word-w: 138px;
+	}
+
+	.ck-hd .ck-hd__row {
+		--ck-hd-gap: 10px;
+	}
+
 	.ck-hd .ck-hd__used {
 		gap: 6px;
 		padding: 0 10px;
@@ -123,6 +132,11 @@
 }
 
 @media (max-width: 369px) {
+	.ck-hd {
+		--ck-lg-mark-h: 42px;
+		--ck-lg-word-w: 130px;
+	}
+
 	.ck-hd .ck-hd__used .ck-icon {
 		display: none;
 	}

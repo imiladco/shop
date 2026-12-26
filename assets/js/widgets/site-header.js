@@ -124,6 +124,14 @@
 			this.centers = [];
 			this.width = this.edge = this.raf = this.last = 0;
 			this.listen();
+			// عرض ریل بی‌خبر هم عوض می‌شود: رسیدن استایل صفحه، نوار اسکرول
+			if ( window.ResizeObserver ) {
+				new window.ResizeObserver( () => requestAnimationFrame( () => {
+					if ( hd.wide && this.width && Math.abs( this.rail.offsetWidth - this.width ) > 0.5 ) {
+						this.fit();
+					}
+				} ) ).observe( this.rail );
+			}
 		}
 
 		get open() {
@@ -922,9 +930,11 @@
 		}
 
 		fit() {
-			const band = this.band ? this.band.offsetHeight : 0, row = this.search && this.search.form;
+			const row = this.search && this.search.form;
 			if ( this.holder ) {
-				this.holder.style.setProperty( '--ck-hd-top', -band + 'px' );
+				// نوار و هر فاصله‌ای که بالای هدر در قالب هست، بیرون می‌ماند
+				const above = this.el.getBoundingClientRect().top - this.holder.getBoundingClientRect().top + ( this.band ? this.band.offsetHeight : 0 );
+				this.holder.style.setProperty( '--ck-hd-top', -Math.round( above ) + 'px' );
 			}
 			if ( row && ! this.wide ) {
 				const lift = row.getBoundingClientRect().top - this.top.getBoundingClientRect().top - 12;

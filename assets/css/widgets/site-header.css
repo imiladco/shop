@@ -124,6 +124,11 @@
 	white-space: nowrap;
 }
 
+/* در کانتینر ردیفی هم تمام عرض بماند */
+.elementor-widget-cnckaran-site-header {
+	width: 100%;
+}
+
 /* چسبیدن: خودِ قالب هدر می‌چسبد، چون هدر داخلش جایی برای حرکت ندارد؛ نوار بالا بیرون می‌ماند */
 .elementor-location-header:has(.ck-hd--sticky) {
 	position: sticky;
