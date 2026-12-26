@@ -7,7 +7,7 @@ band_image_2
 band_image_3
 band_image_4
 section_top
-sticky
+stick_top
 logo_source
 logo_image
 logo_tagline
@@ -75,6 +75,7 @@ width
 side
 top_height
 top_gap
+after
 bg
 section_style_band
 band_height

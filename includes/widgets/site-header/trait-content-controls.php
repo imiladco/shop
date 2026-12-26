@@ -104,7 +104,7 @@ trait Content_Controls {
 
 	private function top_controls(): void {
 		$this->start_controls_section( 'section_top', [ 'label' => esc_html__( 'لوگو، منو و جستجو', 'cnckaran-core' ) ] );
-		$this->switch_control( 'sticky', esc_html__( 'چسبیدن به بالای صفحه', 'cnckaran-core' ), esc_html__( 'در قالب «هدر» المنتور کار می‌کند؛ با پایین رفتن جمع‌وجور می‌شود و با بالا آمدن برمی‌گردد.', 'cnckaran-core' ) );
+		$this->switch_control( 'stick_top', esc_html__( 'چسبیدن به بالای صفحه', 'cnckaran-core' ), esc_html__( 'در قالب «هدر» المنتور کار می‌کند؛ با پایین رفتن جمع‌وجور می‌شود و با بالا آمدن برمی‌گردد.', 'cnckaran-core' ) );
 		$this->add_control( 'logo_source', [
 			'label'     => esc_html__( 'لوگو', 'cnckaran-core' ),
 			'type'      => Controls_Manager::SELECT,

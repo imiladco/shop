@@ -1,6 +1,7 @@
 /** هدر سایت بالاتر از مرز موبایل. */
 
 .ck-hd {
+	--ck-hd-after: 24px;
 	--ck-hd-band-h: 64px;
 	--ck-hd-top-h: 100px;
 	--ck-hd-make: 136px;

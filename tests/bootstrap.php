@@ -99,6 +99,8 @@ function check_widget_controls( string $class, string $fixture, array $config_fi
 		if ( 'tabs' === $type ) { $tabs++; }
 		if ( 'end_tabs' === $type ) { $tabs--; }
 		if ( in_array( $type, [ 'control', 'responsive', 'group' ], true ) ) { T::eq( 1, $open, "{$name} outside section" ); }
+		// این شناسه‌ها مال تب «پیشرفته»ی المنتور پرو است و مقدار ما را بی‌صدا عوض می‌کند
+		T::false( in_array( $name, [ 'sticky', 'sticky_on', 'sticky_offset', 'sticky_parent', 'custom_css' ], true ), "{$name} belongs to Elementor Pro" );
 		if ( null !== $name ) { T::false( isset( $names[ $name ] ), "duplicate {$name}" ); $names[ $name ] = true; }
 		if ( in_array( $type, [ 'control', 'responsive', 'group', 'section' ], true ) ) { $list[] = $name; }
 		if ( in_array( $args['type'] ?? '', [ 'repeater', 'nested-elements-repeater' ], true ) ) {

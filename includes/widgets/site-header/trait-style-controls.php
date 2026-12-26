@@ -17,6 +17,7 @@ trait Style_Controls {
 			'side'       => [ esc_html__( 'فاصله از کنار صفحه', 'cnckaran-core' ), '--ck-hd-side', [ 0, 80 ] ],
 			'top_height' => [ esc_html__( 'ارتفاع ردیف لوگو', 'cnckaran-core' ), '--ck-hd-top-h', [ 48, 160 ] ],
 			'top_gap'    => [ esc_html__( 'فاصلهٔ بخش‌های ردیف', 'cnckaran-core' ), '--ck-hd-gap', [ 0, 80 ] ],
+			'after'      => [ esc_html__( 'فاصلهٔ زیر هدر', 'cnckaran-core' ), '--ck-hd-after', [ 0, 120 ] ],
 		] );
 		$this->hd_colors( [ 'bg' => [ esc_html__( 'پس‌زمینه', 'cnckaran-core' ), '--ck-hd-bg' ] ] );
 		$this->end_controls_section();

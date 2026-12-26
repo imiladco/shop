@@ -42,7 +42,7 @@ test( 'site header: design defaults, usable without script', function () {
 } );
 
 test( 'site header: parts switch off', function () {
-	$html = widget_html( Site_Header::class, [ 'show_band' => '', 'show_search' => '', 'show_dock' => '', 'sticky' => '', 'make_text' => '', 'call_text' => '', 'used_text' => '' ] );
+	$html = widget_html( Site_Header::class, [ 'show_band' => '', 'show_search' => '', 'show_dock' => '', 'stick_top' => '', 'make_text' => '', 'call_text' => '', 'used_text' => '' ] );
 	foreach ( [ 'ck-hd__band', 'ck-hd__search', 'ck-hd__pod', 'ck-hd__depot', 'ck-hd__make', 'ck-hd__end', 'ck-hd--sticky' ] as $part ) {
 		T::not_contains( $part, $html );
 	}

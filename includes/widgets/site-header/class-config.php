@@ -75,7 +75,7 @@ final class Config {
 
 	public static function from_settings( array $s ): self {
 		$c              = new self();
-		$c->sticky      = self::on( $s, 'sticky' );
+		$c->sticky      = self::on( $s, 'stick_top' );
 		$c->search      = self::on( $s, 'show_search' );
 		$c->dock        = self::on( $s, 'show_dock' );
 		$c->placeholder = self::text( $s['search_placeholder'] ?? '' );

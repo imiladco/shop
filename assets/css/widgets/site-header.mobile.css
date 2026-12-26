@@ -4,6 +4,7 @@
 	--ck-hd-w: 735px;
 	--ck-hd-side: 16px;
 	--ck-hd-gap: 12px;
+	--ck-hd-after: 12px;
 	--ck-hd-band-h: 40px;
 	--ck-lg-mark-h: 48px;
 	--ck-lg-word-w: 147px;
@@ -139,6 +140,22 @@
 
 	.ck-hd .ck-hd__used .ck-icon {
 		display: none;
+	}
+}
+
+@media (max-width: 339px) {
+	.ck-hd {
+		--ck-lg-mark-h: 38px;
+		--ck-lg-word-w: 114px;
+	}
+
+	.ck-hd .ck-lg .ck-lg__tagline {
+		font-size: 10.5px;
+	}
+
+	.ck-hd .ck-hd__used {
+		padding: 0 8px;
+		font-size: 12px;
 	}
 }
 
