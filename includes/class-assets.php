@@ -33,6 +33,7 @@ final class Assets {
 		'cnckaran-identity'       => 'assets/css/widgets/identity.css',
 		'cnckaran-social'         => 'assets/css/widgets/social.css',
 		'cnckaran-links'          => 'assets/css/widgets/links.css',
+		'cnckaran-site-header'    => 'assets/css/widgets/site-header.css',
 	];
 
 	/**
@@ -41,13 +42,15 @@ final class Assets {
 	 * شروع کند، ویجت‌ها هم همان‌جا عوض می‌شوند.
 	 */
 	private const DEVICE_STYLES = [
+		'desktop' => [ 'site-header' ], // بالاتر از مرز موبایل
 		'tablet' => [ 'trust', 'brands' ],
-		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links' ],
+		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links', 'site-header' ],
 	];
 
 	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */
 	private const STYLE_DEPS = [
 		'cnckaran-icon-header' => [ 'cnckaran-section-header' ],
+		'cnckaran-site-header' => [ 'cnckaran-logo' ],
 	];
 
 	/** هندل => [مسیر نسبی, وابستگی‌ها] */
@@ -62,6 +65,7 @@ final class Assets {
 		'cnckaran-joint'          => [ 'assets/js/widgets/joint.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-identity'       => [ 'assets/js/widgets/identity.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-links'          => [ 'assets/js/widgets/links.js', [] ],
+		'cnckaran-site-header'    => [ 'assets/js/widgets/site-header.js', [ 'cnckaran-shape' ] ],
 	];
 
 	public function hook(): void {
@@ -112,11 +116,13 @@ final class Assets {
 	public static function device_parts( string $name, array $devices ): array {
 		$parts = [];
 		foreach ( self::DEVICE_STYLES as $device => $names ) {
+			$desktop = 'desktop' === $device;
+			$edge    = (int) ( $devices[ $desktop ? 'mobile' : $device ] ?? 0 );
 			// تبلتِ خاموش در المنتور یعنی مرزی برایش نیست
-			if ( in_array( $name, $names, true ) && ! empty( $devices[ $device ] ) ) {
+			if ( in_array( $name, $names, true ) && $edge ) {
 				$parts[ $device ] = [
 					'path'  => 'assets/css/widgets/' . $name . '.' . $device . '.css',
-					'media' => '(max-width: ' . (int) $devices[ $device ] . 'px)',
+					'media' => $desktop ? '(min-width: ' . ( $edge + 1 ) . 'px)' : '(max-width: ' . $edge . 'px)',
 				];
 			}
 		}

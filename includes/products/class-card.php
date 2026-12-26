@@ -183,7 +183,7 @@ final class Card {
 	}
 
 	/** نام دقیق‌ترین دستهٔ محصول */
-	private static function category_name( int $product_id ): string {
+	public static function category_name( int $product_id ): string {
 		$ids  = Query_Options::context_terms( $product_id );
 		$term = $ids ? get_term( $ids[0], 'product_cat' ) : null;
 

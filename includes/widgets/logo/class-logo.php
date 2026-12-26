@@ -95,7 +95,7 @@ class Logo extends Widget_Base {
 		} );
 	}
 
-	private static function image( array $image ): string {
+	public static function image( array $image ): string {
 		$id = (int) ( $image['id'] ?? 0 );
 		if ( ! $id ) {
 			return '';

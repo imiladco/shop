@@ -13,7 +13,7 @@ const widget = ( name, settings = {}, children = [] ) => execFileSync( 'php', [ 
 const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 
 /** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
-const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only' } ).window;
@@ -188,6 +188,61 @@ const tests = {
 		assert.deepEqual( t.all( '.ck-br__item' ).map( ( e ) => e.classList.contains( 'is-loading' ) ), [ true, false ] );
 		t.q( 'img' ).dispatchEvent( new t.w.Event( 'error' ) );
 		assert.equal( t.all( '.is-loading' ).length, 0, 'a broken logo does not shimmer forever' );
+	},
+
+	async 'site header: panel, search, dock and call form'() {
+		const html = widget( 'Site_Header\\Site_Header', { whatsapp: '09121112233' } );
+		const t = page( html, [ 'shape', 'widgets/site-header' ], { reduced: true } );
+		t.w.requestAnimationFrame = ( fn ) => t.w.setTimeout( () => fn( t.w.performance.now() ), 0 );
+		t.w.cancelAnimationFrame = t.w.clearTimeout;
+		const { w, q, all } = t, click = ( s ) => q( s ).dispatchEvent( new w.MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
+		const key = ( el, k ) => el.dispatchEvent( new w.KeyboardEvent( 'keydown', { key: k, bubbles: true, cancelable: true } ) );
+		assert.ok( q( '.ck-hd' ).classList.contains( 'is-live' ) );
+
+		click( '[data-pod=stock]' );
+		assert.ok( q( '.ck-hd__depot' ).classList.contains( 'is-in' ) );
+		assert.equal( q( '[data-pod=stock]' ).getAttribute( 'aria-expanded' ), 'true' );
+		assert.equal( q( '.ck-hd__bar' ).inert, true );
+		click( '[data-pod=tel]' );
+		assert.ok( ! q( '.ck-hd__depot' ).classList.contains( 'is-in' ) && q( '.ck-hd__pod' ).classList.contains( 'is-calling' ), 'one panel at a time' );
+
+		const form = q( '.ck-hd__form' ), send = () => form.dispatchEvent( new w.Event( 'submit', { bubbles: true, cancelable: true } ) );
+		let opened = '';
+		w.open = ( url ) => { opened = url; };
+		form.elements.phone.value = '۰۹۱۲';
+		send();
+		assert.ok( ! opened && q( '.ck-hd__fld.is-bad' ), 'a short number is refused' );
+		form.elements.phone.value = '+۹۸ ۹۱۲ ۱۱۱ ۲۲۳۳';
+		send();
+		assert.ok( decodeURIComponent( opened ).includes( '۰۹۱۲۱۱۱۲۲۳۳' ) && ! q( '.ck-hd__fld.is-bad' ) );
+		key( w.document, 'Escape' );
+		assert.equal( q( '.ck-hd__bar' ).inert, false );
+
+		let asked = [];
+		w.fetch = ( url ) => {
+			asked.push( url );
+			const items = /zz/.test( url ) ? [] : [ { name: 'کولت ER۳۲ <b>', url: 'https://shop.test/p', image: '', note: 'x' } ];
+			return Promise.resolve( { ok: true, json: () => Promise.resolve( { items } ) } );
+		};
+		const input = q( '.ck-hd__q' ), type = async ( v ) => { input.value = v; input.dispatchEvent( new w.Event( 'input', { bubbles: true } ) ); await tick( 260 ); };
+		await type( 'er32' );
+		assert.equal( q( '.ck-hd__sugg mark' ).textContent, 'ER۳۲', 'digits match across scripts' );
+		assert.equal( q( '.ck-hd__sugg a b b' ), null, 'names are text, not html' );
+		key( input, 'ArrowDown' );
+		assert.equal( q( '.ck-hd__sugg [aria-selected=true]' ).id, input.getAttribute( 'aria-activedescendant' ) );
+		await type( 'ER۳۲' );
+		assert.equal( asked.length, 1, 'the same words are asked once' );
+		await type( 'zz<i>' );
+		assert.ok( q( '.ck-hd__none' ) && ! q( '.ck-hd__none i' ) );
+		assert.ok( decodeURIComponent( q( '.ck-hd__none-ask' ).href ).includes( 'zz<i>' ) );
+
+		const hd = q( '.ck-hd' ).ckHeader;
+		q( '.ck-hd' ).remove();
+		w.cnckaranSiteHeader.init();
+		assert.equal( all( '.ck-hd' ).length, 0 );
+		asked = [];
+		key( w.document, 'Escape' );
+		assert.ok( hd.off.length && ! asked.length );
 	},
 };
 

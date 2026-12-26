@@ -1,0 +1,535 @@
+/** هدر سایت. این فایل پایه است؛ site-header.desktop.css و site-header.mobile.css هر دو سوی مرز موبایل المنتور را می‌سازند. */
+
+.ck-hd {
+	--ck-hd-w: 1280px;
+	--ck-hd-side: 24px;
+	--ck-hd-gap: 28px;
+	--ck-hd-bg: #fff;
+	--ck-hd-navy: #0b1c4d;
+	--ck-hd-amber: #ffb21a;
+	--ck-hd-amber-2: #ffc445;
+	--ck-hd-c1: #3560ee;
+	--ck-hd-c2: #2447c6;
+	--ck-hd-c3: #1d3ea8;
+	--ck-hd-on: #fff;
+	--ck-hd-plate: #f1f3f8;
+	--ck-hd-seat: cubic-bezier(0.3, 1.5, 0.5, 1);
+	--ck-hd-say: 5;
+	position: relative;
+	color: var(--ck-ink);
+	line-height: 1.85;
+}
+
+.ck-hd *,
+.ck-hd *::before,
+.ck-hd *::after {
+	box-sizing: border-box;
+}
+
+.ck-hd a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ck-hd a:hover {
+	color: inherit;
+}
+
+.ck-hd :is(ul, li, p) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-hd :is(button, input) {
+	margin: 0;
+	font: inherit;
+	letter-spacing: inherit;
+}
+
+.ck-hd button:is(button, :hover, :focus) {
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	line-height: inherit;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.ck-hd :focus-visible {
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+.ck-hd [hidden] {
+	display: none !important;
+}
+
+.ck-hd img {
+	display: block;
+	max-width: 100%;
+}
+
+.ck-hd .ck-icon {
+	font-size: 20px;
+}
+
+.ck-hd .ck-hd__reel,
+.ck-hd .ck-hd__reel i {
+	font-style: normal;
+}
+
+.ck-hd .ck-hd__reel {
+	display: inline-flex;
+	direction: ltr;
+	vertical-align: top;
+}
+
+.ck-hd .ck-hd__reel > i {
+	display: grid;
+	justify-content: center;
+	height: var(--reel);
+	margin: 0 -3px;
+	padding: 0 3px;
+	overflow: hidden;
+	-webkit-mask: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+	mask: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+}
+
+.ck-hd .ck-hd__reel u {
+	display: block;
+	width: max-content;
+	text-decoration: none;
+	line-height: var(--reel);
+	text-align: center;
+	will-change: translate;
+}
+
+.ck-hd .ck-hd__reel s {
+	display: block;
+	width: max-content;
+	margin: auto;
+	text-decoration: none;
+}
+
+.ck-hd .ck-hd__sr {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* چسبیدن: خودِ قالب هدر می‌چسبد، چون هدر داخلش جایی برای حرکت ندارد؛ نوار بالا بیرون می‌ماند */
+.elementor-location-header:has(.ck-hd--sticky) {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--ck-hd-top, 0px));
+	z-index: 99;
+}
+
+.elementor-location-header:has(.ck-hd) {
+	pointer-events: none;
+}
+
+.elementor-location-header :is(.ck-hd__band, .ck-hd__top, .ck-hd__plate, .ck-hd__depot, .ck-hd__pod, .ck-hd__veil) {
+	pointer-events: auto;
+}
+
+.elementor-editor-active .elementor-location-header:has(.ck-hd) {
+	pointer-events: auto;
+}
+
+.ck-hd .ck-hd__band {
+	position: relative;
+	overflow: hidden;
+	height: var(--ck-hd-band-h);
+	background: linear-gradient(100deg, var(--ck-hd-band-bg, var(--ck-hd-navy)), var(--ck-hd-band-bg-2, #14307f) 50%, var(--ck-hd-band-bg, var(--ck-hd-navy)));
+	color: var(--ck-hd-band-color, #fff);
+}
+
+.ck-hd .ck-hd__says {
+	display: grid;
+	line-height: var(--ck-hd-band-h);
+	text-align: center;
+}
+
+.ck-hd .ck-hd__says li {
+	grid-area: 1 / 1;
+	width: max-content;
+	max-width: 100%;
+	margin: auto;
+}
+
+.ck-hd .ck-hd__says li + li {
+	opacity: 0;
+}
+
+.ck-hd .ck-hd__band-img {
+	position: absolute;
+}
+
+.ck-hd .ck-hd__band-img img {
+	width: 100%;
+	height: auto;
+}
+
+.ck-hd .ck-hd__bar {
+	position: relative;
+	z-index: 1;
+}
+
+.ck-hd .ck-hd__row {
+	display: flex;
+	align-items: center;
+	gap: var(--ck-hd-gap);
+	max-width: calc(var(--ck-hd-w) + 2 * var(--ck-hd-side));
+	margin: 0 auto;
+	padding-inline: var(--ck-hd-side);
+}
+
+.ck-hd .ck-lg {
+	flex: none;
+	--ck-lg-gap: 9px;
+}
+
+.ck-hd .ck-lg .ck-lg__tagline {
+	font-weight: 400;
+	line-height: 1;
+}
+
+/* ---------- جستجو ---------- */
+.ck-hd .ck-hd__search {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+}
+
+.ck-hd input.ck-hd__q {
+	display: block;
+	width: 100%;
+	height: var(--ck-hd-q-h, 52px);
+	padding: 0 16px 0 44px;
+	border: 0;
+	border-radius: var(--ck-hd-q-r, 14px);
+	background: var(--ck-hd-q-bg, var(--ck-soft));
+	outline: none;
+	box-shadow: inset 0 0 0 1px var(--ck-hd-q-ring, var(--ck-line));
+	color: var(--ck-hd-q-color, var(--ck-ink));
+	text-overflow: ellipsis;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+.ck-hd input.ck-hd__q::placeholder {
+	color: var(--ck-hd-q-hint, var(--ck-t3));
+	opacity: 1;
+}
+
+.ck-hd input.ck-hd__q:focus {
+	background: #fff;
+	box-shadow: inset 0 0 0 1.5px var(--ck-hd-q-focus, var(--ck-brand)), 0 0 0 4px color-mix(in srgb, var(--ck-hd-q-focus, var(--ck-brand)) 8%, transparent);
+}
+
+.ck-hd input.ck-hd__q::-webkit-search-cancel-button {
+	display: none;
+}
+
+.ck-hd button.ck-hd__go {
+	position: absolute;
+	inset: 0 auto 0 0;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	color: var(--ck-t2);
+	transition: color 0.15s;
+}
+
+.ck-hd button.ck-hd__go:hover {
+	color: var(--ck-brand);
+}
+
+.ck-hd .ck-hd__kbd,
+.ck-hd button.ck-hd__wipe {
+	display: none;
+}
+
+.ck-hd .ck-hd__q:not(:placeholder-shown) ~ button.ck-hd__wipe {
+	position: absolute;
+	inset: 0 auto 0 42px;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	color: var(--ck-t3);
+}
+
+.ck-hd .ck-hd__q:not(:placeholder-shown) ~ button.ck-hd__wipe:hover {
+	color: var(--ck-ink);
+}
+
+.ck-hd .ck-hd__wipe .ck-icon {
+	font-size: 17px;
+}
+
+.ck-hd .ck-hd__sugg {
+	position: absolute;
+	inset-inline: 0;
+	top: calc(100% + 8px);
+	z-index: 6;
+	overflow: auto;
+	max-height: min(460px, 60vh);
+	padding: 8px;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 0 0 1px var(--ck-line), 0 30px 60px -30px rgb(26 29 33 / 0.4);
+	font-size: 14px;
+}
+
+.ck-hd .ck-hd__sugg:empty {
+	display: none;
+}
+
+.ck-hd .ck-hd__sugg a {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 8px;
+	border-radius: 10px;
+}
+
+.ck-hd .ck-hd__sugg a:is(:hover, [aria-selected=true]) {
+	background: var(--ck-soft);
+}
+
+.ck-hd .ck-hd__sugg img,
+.ck-hd .ck-hd__sugg .is-blank {
+	flex: none;
+	width: 46px;
+	height: 46px;
+	border-radius: 8px;
+	background: var(--ck-soft);
+	object-fit: contain;
+}
+
+.ck-hd .ck-hd__sugg b {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.ck-hd .ck-hd__sugg small {
+	display: block;
+	font-size: 12px;
+	color: var(--ck-t3);
+}
+
+.ck-hd .ck-hd__sugg mark {
+	padding: 0;
+	background: none;
+	color: var(--ck-brand);
+}
+
+.ck-hd .ck-hd__sugg a.is-hint {
+	justify-content: space-between;
+	padding: 10px 12px;
+}
+
+.ck-hd .ck-hd__sugg .is-hint svg {
+	width: 22px;
+	height: 22px;
+	color: var(--ck-brand);
+}
+
+.ck-hd .ck-hd__past {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px 6px;
+	font-size: 12.5px;
+	color: var(--ck-t3);
+}
+
+.ck-hd .ck-hd__past button:is(button, :focus) {
+	overflow: hidden;
+	max-width: 130px;
+	height: 32px;
+	padding: 0 12px;
+	border-radius: 10px;
+	background: var(--ck-soft);
+	font-size: 13px;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--ck-ink);
+}
+
+.ck-hd .ck-hd__past button:hover {
+	padding: 0 12px;
+	background: var(--ck-tint);
+	color: var(--ck-brand);
+}
+
+.ck-hd .ck-hd__none {
+	padding: 16px 8px;
+	font-size: 13.5px;
+	color: var(--ck-t2);
+	text-align: center;
+}
+
+.ck-hd .ck-hd__sugg a.ck-hd__none-ask {
+	display: block;
+	margin-top: 12px;
+	padding: 0;
+	border-radius: 12px;
+	background: var(--ck-brand);
+	font-weight: 800;
+	line-height: 44px;
+	color: #fff;
+}
+
+.ck-hd .ck-hd__sugg a.ck-hd__none-ask:hover {
+	background: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-hd__search.is-busy .ck-hd__go .ck-icon {
+	animation: ck-hd-busy 0.7s linear infinite alternate;
+}
+
+@keyframes ck-hd-busy {
+	to {
+		opacity: 0.25;
+	}
+}
+
+.ck-hd .ck-hd__end {
+	display: flex;
+	flex: none;
+	align-items: center;
+}
+
+/* سهم هر جمله از یک دور، با تعداد جمله‌ها */
+@keyframes ck-hd-say-2 {
+	0% {
+		opacity: 0;
+		translate: 0 16px;
+	}
+
+	3%,
+	47% {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	50%,
+	100% {
+		opacity: 0;
+		translate: 0 -16px;
+	}
+}
+
+@keyframes ck-hd-say-3 {
+	0% {
+		opacity: 0;
+		translate: 0 16px;
+	}
+
+	3%,
+	30% {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	33%,
+	100% {
+		opacity: 0;
+		translate: 0 -16px;
+	}
+}
+
+@keyframes ck-hd-say-4 {
+	0% {
+		opacity: 0;
+		translate: 0 16px;
+	}
+
+	3%,
+	22% {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	25%,
+	100% {
+		opacity: 0;
+		translate: 0 -16px;
+	}
+}
+
+@keyframes ck-hd-say-5 {
+	0% {
+		opacity: 0;
+		translate: 0 16px;
+	}
+
+	3%,
+	17% {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	20%,
+	100% {
+		opacity: 0;
+		translate: 0 -16px;
+	}
+}
+
+@keyframes ck-hd-say-6 {
+	0% {
+		opacity: 0;
+		translate: 0 16px;
+	}
+
+	3%,
+	13% {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	16%,
+	100% {
+		opacity: 0;
+		translate: 0 -16px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ck-hd .ck-hd__says li {
+		animation: var(--say, none) calc(var(--n) * var(--ck-hd-say) * 1s) calc(var(--i) * var(--ck-hd-say) * 1s) infinite backwards;
+	}
+
+	.ck-hd .ck-hd__band:hover li {
+		animation-play-state: paused;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-hd *,
+	.ck-hd *::before,
+	.ck-hd *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+	.ck-hd :is(.is-seated, .ck-hd__cell.is-on) {
+		outline: 2px solid;
+	}
+}

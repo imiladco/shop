@@ -66,6 +66,11 @@
 	stroke: var(--ck-icon-accent, currentColor) !important;
 }
 
+/* بخش توپرِ آیکون‌های دورنگ هدر */
+.ck-icon:not(.is-original-colors) svg .ck-icon-duo[fill][stroke] {
+	fill: var(--ck-icon-duo, #f59e0b) !important;
+}
+
 /* ---------- رنگ‌های طرح ---------- */
 
 .ck-sh,
@@ -79,7 +84,8 @@
 .ck-id,
 .ck-lg,
 .ck-so,
-.ck-ln {
+.ck-ln,
+.ck-hd {
 	--ck-brand: #2447c6;
 	--ck-brand-2: #5b7bf0;
 	--ck-ink: #1a1d21;

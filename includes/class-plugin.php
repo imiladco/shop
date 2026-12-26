@@ -40,6 +40,7 @@ final class Plugin {
 		( new Assets() )->hook();
 		( new Widgets_Manager() )->hook();
 		Widgets\Product_Slider\Rest::hook();
+		Widgets\Site_Header\Search::hook();
 		Widgets\Product_Slider\Listing_Styles::hook();
 		add_action( 'init', [ self::class, 'refresh_css' ], 99 );
 	}

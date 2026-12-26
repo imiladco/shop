@@ -27,7 +27,7 @@ class WP_Query {
 		$this->args = $args;
 		$GLOBALS['wp_queries'][] = $args;
 		if ( null !== ( $GLOBALS['wp_query_posts'] ?? null ) ) {
-			$this->posts = array_slice( $GLOBALS['wp_query_posts'], 0, max( 0, (int) $args['posts_per_page'] ) );
+			$this->posts = array_slice( $GLOBALS['wp_query_posts'], 0, -1 === (int) $args['posts_per_page'] ? null : max( 0, (int) $args['posts_per_page'] ) );
 			return;
 		}
 		$no_stock = false !== strpos( wp_json_encode( $args['tax_query'] ?? [] ), '"terms":["outofstock"],"operator":"NOT IN"' );
@@ -182,7 +182,7 @@ function apply_filters( $hook, $value, ...$args ) {
 
 
 /* ---- بردکرامپ ---- */
-foreach ( [ 'is_front_page', 'is_home', 'is_singular', 'is_category', 'is_tag', 'is_tax', 'is_post_type_archive', 'is_search', 'is_404', 'is_author', 'is_date', 'is_day' ] as $fn ) {
+foreach ( [ 'is_front_page', 'is_home', 'is_singular', 'is_category', 'is_tag', 'is_tax', 'is_post_type_archive', 'is_search', 'is_404', 'is_author', 'is_date', 'is_day', 'is_shop', 'is_product' ] as $fn ) {
 	eval( 'function ' . $fn . '() { return ! empty( $GLOBALS["wp_is"]["' . $fn . '"] ); }' );
 }
 function get_post_status( $id ) { $p = get_post( $id ); return $p ? ( $p->post_status ?? "publish" ) : false; }
@@ -348,3 +348,21 @@ function has_action( $hook, $cb = false ) { foreach ( (array) ( $GLOBALS['wp_act
 function remove_action( $hook, $cb, $prio = 10 ) { $GLOBALS['wp_actions'][ $hook ] = array_values( array_filter( (array) ( $GLOBALS['wp_actions'][ $hook ] ?? [] ), function ( $c ) use ( $cb ) { return $c !== $cb; } ) ); return true; }
 
 function is_admin() { return ! empty( $GLOBALS['wp_is_admin'] ); }
+
+/* ---- هدر سایت ---- */
+class WP_Term {
+	public $term_id, $name, $taxonomy, $slug, $count = 1, $parent = 0;
+	public function __construct( int $id, string $name, string $taxonomy, string $slug ) {
+		[ $this->term_id, $this->name, $this->taxonomy, $this->slug ] = [ $id, $name, $taxonomy, $slug ];
+		$GLOBALS['wp_term_data'][ $id ]                               = $this;
+	}
+}
+/** زیردسته‌ها و محصول‌های هر ترم: $GLOBALS['wp_is']['objects'][ شناسهٔ ترم ] */
+function get_term_children( $id, $tax ) { return array_keys( array_filter( $GLOBALS['wp_term_data'] ?? [], function ( $t ) use ( $id ) { return (int) $t->parent === (int) $id; } ) ); }
+function get_objects_in_term( $ids, $tax ) { return array_merge( [], ...array_map( function ( $id ) { return $GLOBALS['wp_is']['objects'][ $id ] ?? []; }, (array) $ids ) ); }
+class WC_Data_Store {
+	public static function load( $type ) { return new self(); }
+	public function search_products( $term, $type = '', $variations = false, $all = false, $limit = null ) {
+		return array_slice( array_keys( array_filter( $GLOBALS['wc_products'], function ( $p ) use ( $term ) { return false !== mb_stripos( $p->get_name(), $term ); } ) ), 0, $limit );
+	}
+}

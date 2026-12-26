@@ -1,0 +1,795 @@
+/** هدر سایت بالاتر از مرز موبایل. */
+
+.ck-hd {
+	--ck-hd-band-h: 64px;
+	--ck-hd-top-h: 100px;
+	--ck-hd-make: 136px;
+	--ck-hd-tip: 44px;
+	--ck-lg-mark-h: 55px;
+	--ck-lg-word-w: 166px;
+	--ck-lg-tagline-gap: 5px;
+}
+
+.ck-hd .ck-lg .ck-lg__tagline {
+	font-size: 13px;
+}
+
+.ck-hd :is(.ck-hd__veil, .ck-hd__depot, .ck-hd__pod, .ck-hd__used) {
+	display: none;
+}
+
+.ck-hd .ck-hd__says {
+	font-size: 18px;
+	font-weight: 800;
+}
+
+.ck-hd .ck-hd__band-img {
+	translate: calc(var(--mx, 0) * var(--deep, 10px)) calc(var(--my, 0) * 4px);
+}
+
+.ck-hd .ck-hd__band-img.is-1 {
+	top: -26px;
+	right: 7%;
+	width: 104px;
+	rotate: 12deg;
+}
+
+.ck-hd .ck-hd__band-img.is-2 {
+	top: 19px;
+	right: 22%;
+	width: 118px;
+	rotate: -8deg;
+	--deep: -16px;
+}
+
+.ck-hd .ck-hd__band-img.is-3 {
+	top: 20px;
+	left: 20%;
+	width: 138px;
+	--deep: -13px;
+	--from: 60px;
+}
+
+.ck-hd .ck-hd__band-img.is-4 {
+	top: -34px;
+	left: 6%;
+	width: 112px;
+	rotate: 150deg;
+	--deep: 8px;
+}
+
+/* ردیف بالا پس‌زمینه‌ای جدا دارد تا با جمع شدن، ریل پشتش برود */
+.ck-hd .ck-hd__top {
+	position: relative;
+	z-index: 2;
+}
+
+.elementor-location-header .ck-hd__top {
+	pointer-events: none;
+}
+
+.elementor-location-header .ck-hd__row>* {
+	pointer-events: auto;
+}
+
+.elementor-editor-active .elementor-location-header .ck-hd__top {
+	pointer-events: auto;
+}
+
+.ck-hd .ck-hd__bar::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: var(--ck-hd-top-h);
+	background: var(--ck-hd-bg);
+}
+
+.ck-hd .ck-hd__row {
+	height: var(--ck-hd-top-h);
+}
+
+.ck-hd .ck-hd__pages {
+	display: flex;
+	flex: none;
+	gap: var(--ck-hd-pages-gap, 27px);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.ck-hd .ck-hd__pages a {
+	line-height: 44px;
+	white-space: nowrap;
+	color: var(--ck-hd-page, var(--ck-t2));
+	transition: color 0.15s;
+}
+
+.ck-hd .ck-hd__pages a:hover {
+	color: var(--ck-hd-page-hover, var(--ck-brand));
+}
+
+.ck-hd input.ck-hd__q {
+	padding-left: 84px;
+	font-size: 15px;
+}
+
+.ck-hd button.ck-hd__go {
+	width: 52px;
+}
+
+.ck-hd .ck-hd__kbd {
+	position: absolute;
+	top: calc(50% - 12px);
+	left: 50px;
+	display: block;
+	min-width: 24px;
+	padding: 0;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px var(--ck-line-2);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 24px;
+	text-align: center;
+	color: var(--ck-t3);
+	pointer-events: none;
+}
+
+.ck-hd .ck-hd__search:focus-within .ck-hd__kbd,
+.ck-hd .ck-hd__q:not(:placeholder-shown) ~ .ck-hd__kbd {
+	display: none;
+}
+
+.ck-hd .ck-hd__call {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-width: calc(var(--ck-hd-make) + var(--ck-hd-tip));
+	height: var(--ck-hd-call-h, 52px);
+	padding: 0 16px;
+	border-radius: var(--ck-hd-call-r, 14px);
+	background: var(--ck-hd-call-bg, var(--ck-hd-navy));
+	font-size: 15px;
+	font-weight: 800;
+	white-space: nowrap;
+	color: var(--ck-hd-call-color, #fff);
+	transition: background-color 0.2s;
+}
+
+.ck-hd a.ck-hd__call:hover {
+	background: var(--ck-hd-call-bg-hover, var(--ck-brand));
+	color: var(--ck-hd-call-color, #fff);
+}
+
+.ck-hd .ck-hd__call:active {
+	translate: 0 1px;
+}
+
+/* ---------- ریل: صفحهٔ خاکستری، قطعهٔ آبی که روی خانه‌ها می‌نشیند و قطعهٔ نارنجی ---------- */
+.ck-hd .ck-hd__rail {
+	position: relative;
+	z-index: 1;
+	max-width: calc(var(--ck-hd-w) + 2 * var(--ck-hd-side));
+	margin: 0 auto;
+	padding-inline: var(--ck-hd-side);
+}
+
+.ck-hd .ck-hd__plate {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	height: 68px;
+}
+
+.ck-hd .ck-hd__plate::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	left: calc(var(--ck-hd-make) + 5px);
+	border-radius: 9px 20px 20px 9px;
+	background: var(--ck-hd-plate);
+	transition: opacity 0.2s;
+}
+
+.ck-hd .is-plain .ck-hd__plate::before {
+	left: 0;
+	border-radius: 20px;
+}
+
+.ck-hd .ck-hd__stations {
+	display: flex;
+	flex: 1;
+	justify-content: space-between;
+	gap: 5px;
+	min-width: 0;
+}
+
+.ck-hd .ck-hd__stations li {
+	min-width: 0;
+}
+
+.ck-hd .ck-hd__stations li:last-child {
+	margin-inline-end: calc(var(--ck-hd-tip) + 9px);
+}
+
+.ck-hd .is-plain .ck-hd__stations li:last-child {
+	margin-inline-end: 0;
+}
+
+.ck-hd .ck-hd__st {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 68px;
+	padding: 0 8px;
+	font-size: 15px;
+	font-weight: 700;
+	white-space: nowrap;
+	color: var(--ck-hd-st, var(--ck-ink));
+	transition: color 0.2s;
+}
+
+.ck-hd a.ck-hd__st:hover {
+	color: var(--ck-hd-st, var(--ck-ink));
+}
+
+.ck-hd .ck-hd__st > span:not(.ck-icon) {
+	overflow: hidden;
+	min-width: 0;
+	line-height: 30px;
+	text-overflow: ellipsis;
+}
+
+.ck-hd .ck-hd__st.ck-hd__all {
+	min-width: 152px;
+	padding-inline: 20px 14px;
+	font-weight: 800;
+}
+
+.ck-hd .ck-hd__item-icon {
+	--ck-icon-stroke: 1.5;
+	font-size: var(--ck-hd-st-icon, 28px);
+	color: var(--ck-hd-navy);
+	transition: color 0.2s, scale 0.45s var(--ck-hd-seat);
+}
+
+.ck-hd a.ck-hd__st.is-seated,
+.ck-hd .is-seated .ck-hd__item-icon {
+	color: var(--ck-hd-on);
+}
+
+.ck-hd .is-seated .ck-hd__item-icon {
+	scale: 1.08;
+}
+
+.ck-hd .ck-hd__st:focus-visible {
+	outline-offset: -5px;
+	border-radius: 14px;
+}
+
+.ck-hd .ck-hd__st.is-seated:focus-visible {
+	outline-color: #fff;
+}
+
+.ck-hd .ck-hd__chev.ck-icon {
+	margin-inline-start: 2px;
+	font-size: 16px;
+	transition: rotate 0.3s var(--ck-ease);
+}
+
+.ck-hd [aria-expanded=true] > .ck-hd__chev {
+	rotate: 180deg;
+}
+
+/* نام‌ها بلند باشند، اول ردیف فشرده می‌شود بعد بلندترین‌ها سه‌نقطه می‌گیرند */
+.ck-hd .is-tight .ck-hd__st {
+	gap: 6px;
+	padding-inline: 6px;
+	font-size: 14px;
+}
+
+.ck-hd .is-tight .ck-hd__item-icon {
+	font-size: 24px;
+}
+
+.ck-hd .ck-hd__puck {
+	position: absolute;
+	top: 0;
+	left: 0;
+	overflow: visible;
+	width: 100%;
+	height: 68px;
+	pointer-events: none;
+}
+
+.ck-hd .ck-hd__puck path:not(:last-of-type) {
+	fill: var(--ck-hd-bg);
+}
+
+.ck-hd .ck-hd__puck path:nth-of-type(2) {
+	stroke: var(--ck-hd-bg);
+	stroke-width: 10;
+	stroke-linejoin: round;
+}
+
+.ck-hd .ck-hd__puck .is-1 {
+	stop-color: var(--ck-hd-c1);
+}
+
+.ck-hd .ck-hd__puck .is-2 {
+	stop-color: var(--ck-hd-c2);
+}
+
+.ck-hd .ck-hd__puck .is-3 {
+	stop-color: var(--ck-hd-c3);
+}
+
+.ck-hd .ck-hd__make {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--ck-hd-make);
+	height: 68px;
+	border-radius: 20px;
+	font-size: 17px;
+	font-weight: 800;
+	white-space: nowrap;
+	color: var(--ck-hd-navy);
+	transition: translate 0.5s var(--ck-hd-seat);
+}
+
+.ck-hd a.ck-hd__make:hover {
+	color: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-hd__make:focus-visible {
+	outline-color: var(--ck-hd-navy);
+	outline-offset: -5px;
+	border-radius: 20px;
+}
+
+.ck-hd .ck-hd__key {
+	position: absolute;
+	top: 0;
+	left: 0;
+	overflow: visible;
+	width: 100%;
+	height: 100%;
+}
+
+.ck-hd .ck-hd__key path {
+	fill: var(--ck-hd-amber);
+	transition: fill 0.15s;
+}
+
+.ck-hd .ck-hd__key path:first-child {
+	fill: var(--ck-hd-bg);
+	stroke: var(--ck-hd-bg);
+	stroke-width: 10;
+	stroke-linejoin: round;
+}
+
+.ck-hd .ck-hd__make:hover .ck-hd__key path:last-child {
+	fill: var(--ck-hd-amber-2);
+}
+
+.ck-hd .ck-hd__make > span {
+	position: relative;
+}
+
+.ck-hd .ck-hd__make > .ck-hd__make-icon {
+	position: absolute;
+	top: 21px;
+	right: calc(12px - var(--ck-hd-tip));
+	font-size: 26px;
+}
+
+.ck-hd .ck-hd__make:active > span:not(.ck-icon) {
+	translate: 0 1px;
+}
+
+/* پیش از رسیدن اسکریپت، شکل‌ها ساده‌اند */
+.ck-hd:not(.is-live) .ck-hd__make {
+	background: var(--ck-hd-amber);
+}
+
+.ck-hd:not(.is-live) .ck-hd__st.ck-hd__all {
+	border-radius: 20px;
+	background: var(--ck-hd-c2);
+	color: var(--ck-hd-on);
+}
+
+/* ---------- پنل انبار ---------- */
+.ck-hd .ck-hd__store {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: repeat(3, 186px) 232px;
+	grid-template-rows: repeat(var(--rows), 104px);
+	width: 806px;
+	padding: 8px;
+	color: var(--ck-hd-on);
+	visibility: hidden;
+	pointer-events: auto;
+}
+
+.ck-hd .ck-hd__store.is-open {
+	visibility: visible;
+}
+
+.ck-hd .ck-hd__store::before {
+	content: "";
+	position: absolute;
+	inset: -10px 0 auto;
+	height: 10px;
+}
+
+.ck-hd .ck-hd__cell {
+	position: relative;
+	padding: 6px 14px 0;
+	transition: color 0.15s;
+}
+
+.ck-hd a.ck-hd__cell:hover {
+	color: var(--ck-hd-on);
+}
+
+.ck-hd .ck-hd__cell:focus-visible {
+	outline-offset: -5px;
+	border-radius: 14px;
+}
+
+.ck-hd .ck-hd__cell:active>* {
+	translate: 0 1px;
+}
+
+.ck-hd .ck-hd__cell b {
+	--reel: 38px;
+	display: block;
+	font-size: 34px;
+	font-weight: 900;
+	line-height: 38px;
+}
+
+.ck-hd .ck-hd__cell > span {
+	display: block;
+	overflow: hidden;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 26px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ck-hd .ck-hd__cell b.ck-hd__zero {
+	overflow: hidden;
+	font-size: 18px;
+	font-weight: 800;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ck-hd .ck-hd__zero + span {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.ck-hd .ck-hd__gauge {
+	display: flex;
+	gap: 3px;
+	width: calc(var(--full) * 100%);
+	height: 6px;
+	margin-top: 8px;
+	transform-origin: right;
+}
+
+.ck-hd .ck-hd__gauge i {
+	flex: var(--k);
+	min-width: 6px;
+	border-radius: 3px;
+	background: currentColor;
+}
+
+.ck-hd .ck-hd__gauge .is-old,
+.ck-hd .ck-hd__sum .is-old::before {
+	background: var(--ck-hd-amber);
+}
+
+.ck-hd a.ck-hd__cell.is-on {
+	color: var(--ck-hd-pin-color, var(--ck-brand));
+}
+
+.ck-hd .ck-hd__pin {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 186px;
+	height: 104px;
+	border-radius: 20px;
+	background: var(--ck-hd-pin, #fff);
+	opacity: 0;
+	translate: var(--px) var(--py);
+}
+
+.ck-hd .ck-hd__pin.is-in {
+	opacity: 1;
+}
+
+.ck-hd .ck-hd__sum {
+	grid-area: 1 / 4 / -1 / 5;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	overflow: hidden;
+	margin-inline-start: 8px;
+	padding: 16px 20px;
+	border-radius: 20px;
+	background: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-hd__sum img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 42% 50%;
+	transition: scale 0.6s var(--ck-ease);
+}
+
+.ck-hd .ck-hd__sum::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(rgb(11 28 77 / 0.1), rgb(11 28 77 / 0.55) 45%, rgb(11 28 77 / 0.95));
+}
+
+.ck-hd .ck-hd__sum > :not(img) {
+	position: relative;
+	z-index: 1;
+}
+
+.ck-hd .ck-hd__sum b {
+	--reel: 62px;
+	font-size: 58px;
+	line-height: 62px;
+}
+
+.ck-hd .ck-hd__sum.is-few b {
+	font-size: 28px;
+	line-height: 40px;
+}
+
+.ck-hd .ck-hd__sum > span {
+	font-size: 16px;
+	font-weight: 800;
+}
+
+.ck-hd .ck-hd__sum small {
+	display: flex;
+	gap: 18px;
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px solid rgb(255 255 255 / 0.25);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.ck-hd .ck-hd__sum em {
+	--reel: 24px;
+	display: flex;
+	align-items: center;
+	font-style: normal;
+}
+
+.ck-hd .ck-hd__sum em > i {
+	margin-inline: 7px 5px;
+	font-style: normal;
+}
+
+.ck-hd .ck-hd__sum em::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	border-radius: 3px;
+	background: #fff;
+}
+
+/* ---------- جمع‌وجور: ریل می‌رود و قطعهٔ آبی آیکون نوار بالا می‌شود ---------- */
+.ck-hd button.ck-hd__recall:is(button, :hover, :focus) {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	overflow: hidden;
+	width: 0;
+	height: 52px;
+	margin-inline-end: calc(-1 * var(--ck-hd-gap));
+	border-radius: 14px;
+	color: var(--ck-hd-on);
+	opacity: 0;
+	visibility: hidden;
+	transition: width 0.35s var(--ck-ease), margin 0.35s var(--ck-ease), opacity 0.2s, visibility 0.35s;
+}
+
+.ck-hd.is-tuck button.ck-hd__recall:is(button, :hover, :focus) {
+	width: 80px;
+	margin-inline-end: 0;
+	opacity: 1;
+	visibility: visible;
+}
+
+.ck-hd .ck-hd__recall .ck-icon:first-child {
+	font-size: 24px;
+}
+
+.ck-hd .ck-hd__recall:focus-visible {
+	outline-color: #fff;
+	outline-offset: -5px;
+}
+
+.ck-hd .ck-hd__plate > :is(.ck-hd__all, .ck-hd__stations, .ck-hd__make) {
+	transition: translate 0.35s var(--ck-ease), opacity 0.2s, visibility 0.35s, color 0.2s;
+}
+
+.ck-hd.is-tuck .ck-hd__plate > :is(.ck-hd__all, .ck-hd__stations, .ck-hd__make) {
+	translate: 0 -26px;
+	opacity: 0;
+	visibility: hidden;
+}
+
+.ck-hd.is-tuck .ck-hd__plate {
+	pointer-events: none;
+}
+
+.ck-hd.is-tuck .ck-hd__plate::before,
+.ck-hd.is-tuck .ck-hd__rail::before {
+	opacity: 0;
+}
+
+.ck-hd.is-tuck .ck-hd__bar::before {
+	box-shadow: 0 1px 0 var(--ck-line), 0 10px 30px -24px rgb(26 29 33 / 0.4);
+}
+
+.ck-hd .ck-hd__rail::before {
+	content: "";
+	position: absolute;
+	inset: 0 calc(50% - 50vw) -14px;
+	background: var(--ck-hd-bg);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s;
+}
+
+.ck-hd.is-float .ck-hd__rail::before {
+	box-shadow: 0 1px 0 var(--ck-line), 0 10px 30px -24px rgb(26 29 33 / 0.4);
+}
+
+.ck-hd.is-float:not(.is-tuck) .ck-hd__rail::before {
+	opacity: 1;
+}
+
+/* تا پنل باز است صفحهٔ پشتش محو می‌شود */
+.ck-hd .ck-hd__bar::after {
+	content: "";
+	position: absolute;
+	inset: calc(var(--ck-hd-top-h) + 76px) 0 auto;
+	z-index: -1;
+	height: 100vh;
+	background: rgb(255 255 255 / 0.7);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.28s;
+}
+
+.ck-hd.is-tuck .ck-hd__bar::after {
+	top: calc(var(--ck-hd-top-h) + 1px);
+}
+
+.ck-hd:has(.ck-hd__store.is-open) .ck-hd__bar::after {
+	opacity: 1;
+}
+
+@media (max-width: 1240px) {
+	.ck-hd {
+		--ck-hd-gap: 18px;
+	}
+
+	.ck-hd .ck-hd__pages {
+		font-size: 14px;
+		gap: var(--ck-hd-pages-gap, 20px);
+	}
+}
+
+@media (max-width: 1100px) {
+	.ck-hd {
+		--ck-hd-make: 126px;
+		--ck-hd-tip: 36px;
+	}
+
+	.ck-hd .ck-hd__pages,
+	.ck-hd .ck-hd__stations .ck-icon {
+		display: none;
+	}
+
+	.ck-hd .ck-hd__st {
+		padding-inline: 5px;
+		font-size: 13px;
+	}
+
+	.ck-hd .ck-hd__st.ck-hd__all {
+		min-width: 118px;
+		padding-inline: 12px;
+	}
+
+	.ck-hd .ck-hd__make {
+		font-size: 15px;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ck-hd .ck-hd__plate > .ck-hd__make:hover {
+		translate: -5px 0;
+		transition: translate 0.5s var(--ck-hd-seat);
+	}
+
+	.ck-hd .ck-hd__make-icon {
+		transition: rotate 0.6s var(--ck-hd-seat);
+	}
+
+	.ck-hd .ck-hd__make:hover .ck-hd__make-icon {
+		rotate: -24deg;
+	}
+
+	.ck-hd .ck-hd__call-icon {
+		transition: translate 0.4s var(--ck-hd-seat);
+	}
+
+	.ck-hd .ck-hd__call:hover .ck-hd__call-icon {
+		translate: 0 -2px;
+	}
+
+	.ck-hd .ck-hd__band-img {
+		animation: ck-hd-arrive 1s var(--ck-ease) backwards;
+		transition: translate 0.5s var(--ck-ease);
+	}
+
+	.ck-hd .ck-hd__pin.is-in {
+		transition: translate 0.38s var(--ck-hd-seat);
+	}
+
+	.ck-hd .ck-hd__sum:hover img {
+		scale: 1.05;
+	}
+
+	.ck-hd .is-open .ck-hd__gauge {
+		animation: ck-hd-measure 0.7s calc(0.16s + var(--i) * 55ms) var(--ck-ease) backwards;
+	}
+}
+
+@keyframes ck-hd-arrive {
+	from {
+		opacity: 0;
+		translate: 0 var(--from, -60px);
+	}
+}
+
+@keyframes ck-hd-measure {
+	from {
+		transform: scaleX(0);
+	}
+}

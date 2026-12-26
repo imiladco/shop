@@ -17,6 +17,7 @@ final class Widgets_Manager {
 
 	/** کلاس ویجت => وابستگی‌های اختیاری لازم */
 	private const WIDGETS = [
+		Widgets\Site_Header\Site_Header::class       => [ 'woocommerce' ],
 		Widgets\Section_Header\Section_Header::class => [ 'woocommerce' ],
 		Widgets\Product_Slider\Product_Slider::class => [ 'woocommerce' ],
 		Widgets\Icon_Header\Icon_Header::class       => [],
