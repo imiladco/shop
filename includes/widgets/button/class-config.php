@@ -16,6 +16,8 @@ final class Config {
 	public const GHOST = 'ghost';
 	/** آبی برند روی زمینهٔ روشن */
 	public const BRAND = 'brand';
+	/** سفید با خط دور، روی زمینهٔ روشن */
+	public const OUTLINE = 'outline';
 
 	/** @var string */
 	public $look = self::SOLID;
@@ -40,7 +42,7 @@ final class Config {
 
 	public static function from_settings( array $s ): self {
 		$c              = new self();
-		$c->look        = in_array( $s['look'] ?? '', [ self::GHOST, self::BRAND ], true ) ? $s['look'] : self::SOLID;
+		$c->look        = in_array( $s['look'] ?? '', [ self::GHOST, self::BRAND, self::OUTLINE ], true ) ? $s['look'] : self::SOLID;
 		$c->text        = is_scalar( $s['text'] ?? '' ) ? trim( (string) ( $s['text'] ?? '' ) ) : '';
 		$c->link        = is_array( $s['link'] ?? null ) ? $s['link'] : [];
 		$c->icon_type   = Icons::type( $s['icon_type'] ?? 'none' );

@@ -24,7 +24,7 @@ final class Config {
 	public $delay = 7000;
 
 	/** @var bool */
-	public $pause_hover = true;
+	public $pause_hover = false;
 
 	/** @var bool */
 	public $swipe = true;
@@ -73,7 +73,7 @@ final class Config {
 		$delay          = $s['autoplay_delay'] ?? 7;
 		$delay          = is_array( $delay ) ? ( $delay['size'] ?? 7 ) : $delay;
 		$c->delay       = (int) round( 1000 * min( 30, max( 2, is_numeric( $delay ) ? (float) $delay : 7 ) ) );
-		$c->pause_hover = self::on( $s['pause_hover'] ?? 'yes' );
+		$c->pause_hover = self::on( $s['pause_hover'] ?? '' );
 		$c->swipe       = self::on( $s['swipe'] ?? 'yes' );
 		$c->parallax    = self::on( $s['parallax'] ?? 'yes' );
 		$c->drift       = self::on( $s['drift'] ?? 'yes' );

@@ -106,7 +106,7 @@
 .ck-ln .ck-ln__icon {
 	color: var(--ck-brand);
 	font-size: var(--ck-ln-icon);
-	transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), color 0.2s;
+	transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), rotate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1), color 0.2s;
 }
 
 .ck-ln .ck-ln__image {
@@ -137,13 +137,19 @@
 		height: 2px;
 		border-radius: 2px;
 		background-color: var(--ck-ln-mark);
-		scale: 0 1;
+		scale: var(--ck-ln-dash, 0) 1;
 		transform-origin: 100% 50%;
 		transition: scale 0.3s var(--ck-ease);
 	}
 
-	.ck-ln.has-title-icon a.ck-ln__link:hover::before {
-		scale: 1;
+	.ck-ln a.ck-ln__link:hover {
+		--ck-ln-dash: 1;
+	}
+
+	/* دو قطعهٔ گرد می‌چرخند */
+	.ck-ln a.ck-ln__link:hover .ck-i-part-collet,
+	.ck-ln a.ck-ln__link:hover .ck-i-part-base {
+		rotate: 90deg;
 	}
 }
 

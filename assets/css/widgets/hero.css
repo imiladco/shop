@@ -439,11 +439,11 @@
 	border-radius: 2px;
 	background-color: var(--ck-he-line, rgb(255 255 255 / 0.5));
 	overflow: hidden;
-	transition: opacity 0.2s;
+	transition: background-color 0.2s;
 }
 
 .ck-he__dot:not([aria-current]):hover i {
-	opacity: 0.75;
+	background-color: var(--ck-he-line-hover, rgb(255 255 255 / 0.75));
 }
 
 .ck-he__dot i::before {

@@ -24,6 +24,6 @@
 /* تنگ کردن فاصله‌ها فقط وقتی لازم است که دو دکمه باید در عرض گوشی جا شوند */
 @media (min-width: 480px) {
 	.ck-so--pills .ck-so__link {
-		padding-inline: 16px;
+		padding-inline: 16px 20px;
 	}
 }

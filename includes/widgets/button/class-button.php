@@ -44,6 +44,7 @@ class Button extends Widget_Base {
 				Config::SOLID => esc_html__( 'سفید (روی زمینهٔ تیره)', 'cnckaran-core' ),
 				Config::GHOST => esc_html__( 'شیشه‌ای (روی زمینهٔ تیره)', 'cnckaran-core' ),
 				Config::BRAND => esc_html__( 'آبی (روی زمینهٔ روشن)', 'cnckaran-core' ),
+				Config::OUTLINE => esc_html__( 'سفید با خط دور (روی زمینهٔ روشن)', 'cnckaran-core' ),
 			],
 		] );
 		$this->add_control( 'text', [ 'label' => esc_html__( 'متن', 'cnckaran-core' ), 'type' => Controls_Manager::TEXT, 'default' => esc_html__( 'مشاهدهٔ قطعات', 'cnckaran-core' ), 'label_block' => true, 'dynamic' => [ 'active' => true ] ] );

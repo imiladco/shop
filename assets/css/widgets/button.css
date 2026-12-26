@@ -28,7 +28,7 @@
 	line-height: 1.5;
 	text-decoration: none;
 	white-space: nowrap;
-	transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+	transition: background-color 0.2s, box-shadow 0.2s, color 0.2s, transform 0.3s var(--ck-ease);
 }
 
 .ck-bt a.ck-bt__box:hover {
@@ -54,10 +54,38 @@
 }
 
 .ck-bt--brand a.ck-bt__box:hover {
-	background-color: color-mix(in srgb, var(--ck-brand) 86%, #000);
+	background-color: color-mix(in srgb, var(--ck-brand) 82%, #000);
 }
 
-.ck-bt .ck-bt__icon {
+.ck-bt--outline .ck-bt__box {
+	--ck-bt-ring: var(--ck-line-2);
+
+	color: var(--ck-ink);
+}
+
+.ck-bt--outline a.ck-bt__box:hover {
+	--ck-bt-ring: var(--ck-ink);
+
+	background-color: #fff;
+}
+
+/* دکمه‌های روی زمینهٔ روشن یک اندازه کوچک‌ترند */
+:is(.ck-bt--brand, .ck-bt--outline) .ck-bt__box {
+	min-height: var(--ck-bt-h, 48px);
+	border-radius: 10px;
+	box-shadow: inset 0 0 0 1px var(--ck-bt-ring);
+	font-size: var(--ck-bt-fs, 14.5px);
+}
+
+:is(.ck-bt--brand, .ck-bt--outline) .ck-bt__icon {
+	font-size: 18px;
+}
+
+.ck-bt a.ck-bt__box:active {
+	transform: translateY(1px);
+}
+
+.ck-bt__icon {
 	font-size: 20px;
 	transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

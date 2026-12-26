@@ -44,4 +44,46 @@
 			window.location.href = link.href;
 		} );
 	} );
+
+	/* ---------- ورود یکی‌یکی: یک بار، فقط اگر پایین‌تر از دید باشد ---------- */
+
+	function enter( root ) {
+		var calm = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce), (max-width: 960px)' ).matches;
+		if ( calm || ! window.IntersectionObserver ) {
+			return;
+		}
+		var rows = Array.from( ( root || document ).querySelectorAll( '[data-ck-enter]' ) );
+		rows.forEach( function ( el ) {
+			var widget = el.closest( '.elementor-widget' ) || el, step = 0;
+			if ( el.ckReady ) {
+				return;
+			}
+			el.ckReady = true;
+			if ( widget.getBoundingClientRect().top < window.innerHeight ) {
+				return;
+			}
+			for ( var prev = widget.previousElementSibling; prev; prev = prev.previousElementSibling ) {
+				step += prev.querySelector( '[data-ck-enter]' ) ? 1 : 0;
+			}
+			el.style.setProperty( '--i', step );
+			el.classList.add( 'is-waiting' );
+			new window.IntersectionObserver( function ( entries, io ) {
+				if ( entries[ 0 ].isIntersecting ) {
+					el.classList.remove( 'is-waiting' );
+					el.classList.add( 'is-seated' );
+					io.disconnect();
+				}
+			}, { threshold: 0.35 } ).observe( widget );
+		} );
+	}
+
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', function () {
+			enter();
+		} );
+	} else {
+		enter();
+	}
+
+	window.cnckaranIconHeader = { init: enter };
 }() );

@@ -31,6 +31,7 @@ final class Renderer {
 			return self::box( $c, $icons['icon'], $link_attrs );
 		}
 
+		$enter = $c->entrance ? ' data-ck-enter' : '';
 		if ( Config::HEADLINE === $c->look ) {
 			$title = '';
 			if ( '' !== $c->kicker ) {
@@ -40,12 +41,12 @@ final class Renderer {
 				$title .= '<span class="ck-sh__main">' . esc_html( $c->title ) . '</span>';
 			}
 
-			return '<div class="ck-sh ck-sh--headline"><div class="ck-sh__head">' . $icons['icon']
+			return '<div class="ck-sh ck-sh--headline"' . $enter . '><div class="ck-sh__head">' . $icons['icon']
 				. ( '' !== $title ? '<' . $c->title_tag . ' class="ck-sh__title">' . $title . '</' . $c->title_tag . '>' : '' )
 				. self::desc( $c ) . '</div></div>';
 		}
 
-		return '<div class="ck-sh ck-sh--section"><div class="ck-sh__head">'
+		return '<div class="ck-sh ck-sh--section"' . $enter . '><div class="ck-sh__head">'
 			. Header_Renderer::heading( $c, $icons['icon'] ) . Header_Renderer::link( $c, $icons['link_icon'], $link_attrs )
 			. '</div></div>';
 	}

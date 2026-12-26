@@ -38,6 +38,9 @@ final class Config extends Base_Config {
 	/** @var bool */
 	public $copy_tel = true;
 
+	/** @var bool */
+	public $entrance = false;
+
 	public static function from_settings( array $s ): self {
 		$c = new self();
 		self::fill_header( $c, $s );
@@ -46,6 +49,8 @@ final class Config extends Base_Config {
 		$c->kicker   = self::text( $s['kicker'] ?? '' );
 		$c->box_link = is_array( $s['box_link'] ?? null ) && '' !== self::text( $s['box_link']['url'] ?? '' ) ? $s['box_link'] : [];
 		$c->copy_tel = self::on( $s['copy_tel'] ?? 'yes' );
+
+		$c->entrance = ! $c->is_box() && self::on( $s['entrance'] ?? '' );
 
 		return $c;
 	}

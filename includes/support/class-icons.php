@@ -22,19 +22,19 @@ final class Icons {
 	public const DESIGN = 'design';
 	public const CUSTOM = 'custom';
 
-	private const SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">';
+	private const SVG_OPEN = '<svg class="ck-line" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">';
 
 	private const PATHS = [
 		'globe'         => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
-		'cog'           => '<path d="M10.3 4.3c.4-1.7 3-1.7 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-1 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.4 1.8 3 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.8-.4-1.8-3 0-3.4a1.7 1.7 0 0 0 1-2.5c-.9-1.6.9-3.4 2.4-2.4a1.7 1.7 0 0 0 2.6-1.1z"/><circle cx="12" cy="12" r="3"/>',
+		'cog'           => '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
 		'chevron-left' => '<path d="M15 6l-6 6l6 6"/>',
 		'chevron-right' => '<path d="M9 6l6 6l-6 6"/>',
-		'box'          => '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/>',
-		'shield-check' => '<path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1-8.5 15a12 12 0 0 1-8.5-15a12 12 0 0 0 8.5-3"/><path class="ck-icon-accent" d="M9 12l2 2l4-4"/>',
-		'truck'        => '<path d="M6.2 17.5H4a1 1 0 0 1-1-1V7.5a2 2 0 0 1 2-2h8.8a2 2 0 0 1 1.8 1.1l2.1 4.4l2.4.9a1.4 1.4 0 0 1 .9 1.3v3.3a1 1 0 0 1-1 1h-3.2M9.4 17.5H14"/><path d="M14 5.7V10a1 1 0 0 0 1 1h2.7"/><path class="ck-icon-accent" d="M6.2 17.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M14 17.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0"/>',
+		'box'          => '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+		'shield-check' => '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+		'truck'        => '<path d="M2 5h12v11H2z"/><path d="M14 9h4l4 4v3h-8"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
 		'plus'         => '<path d="M12 5v14"/><path d="M5 12h14"/>',
 		'check'        => '<path d="M5 12l5 5l10 -10"/>',
-		'flame'        => '<path d="M12 12c2-2.96 0-7-1-8 0 3.038-1.773 4.741-3 6-1.226 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.532-1.056-3.94-2-5-1.786 3-2.791 3-4 2z"/>',
+		'flame'        => '<path d="M12 22c4 0 7-2.8 7-6.8 0-3.1-1.7-5.2-3.4-7.1-.4 1.6-1.3 2.7-2.6 3.2.4-3.4-1-6.6-4-9.3-.3 3.6-2.2 5.7-3.7 7.6C4.2 11.3 5 13 5 15.2 5 19.2 8 22 12 22z"/><path d="M12 22c-1.7 0-3-1.2-3-2.9 0-1.8 1.5-2.6 2-4.6 1.6 1 4 2.4 4 4.6 0 1.7-1.3 2.9-3 2.9z"/>',
 		'arrow-left' => '<path d="M19 12H5M11 6l-6 6 6 6"/>',
 		'pause' => '<path d="M9 5v14M15 5v14"/>',
 		'play' => '<path d="M8 5v14l11-7z"/>',

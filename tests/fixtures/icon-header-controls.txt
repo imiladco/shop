@@ -10,6 +10,7 @@ copy_tel
 icon_type
 icon_design
 icon
+entrance
 section_link
 show_link
 link_text
@@ -51,6 +52,8 @@ section_style_icon
 icon_look
 icon_size
 icon_box
+icon_box_height
+icon_stroke
 icon_color
 icon_bg
 icon_radius

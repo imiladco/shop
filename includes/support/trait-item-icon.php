@@ -48,6 +48,11 @@ trait Item_Icon {
 		$type = Icons::type( $item[ $prefix . '_type' ] ?? 'none' );
 		$icon = is_array( $item[ $prefix ] ?? null ) ? $item[ $prefix ] : [];
 
-		return Icons::wrap( Icons::inner( $type, $icon, (string) ( $item[ $prefix . '_design' ] ?? '' ) ), $class, $original );
+		$design = (string) ( $item[ $prefix . '_design' ] ?? '' );
+		if ( Icons::DESIGN === $type && '' !== $design ) {
+			$class .= ' ck-i-' . sanitize_html_class( $design ); // حرکت هاور هر آیکون با خودش فرق دارد
+		}
+
+		return Icons::wrap( Icons::inner( $type, $icon, $design ), $class, $original );
 	}
 }

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**  .ck-bt.ck-bt--{solid|ghost|brand} > (a|span).ck-bt__box > متن · .ck-bt__icon  */
+/**  .ck-bt.ck-bt--{solid|ghost|brand|outline} > (a|span).ck-bt__box > متن · .ck-bt__icon  */
 final class Renderer {
 
 	/** @param array<string,string> $link خالی = دکمه‌ای که به جایی نمی‌رود، پس لینک هم نیست */

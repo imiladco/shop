@@ -88,6 +88,14 @@ trait Look_Controls {
 
 		$this->add_icon_controls( 'icon', '', [], Icons::options() );
 
+		$this->add_control( 'entrance', [
+			'label'       => esc_html__( 'جا افتادن هنگام دیده شدن', 'cnckaran-core' ),
+			'type'        => Controls_Manager::SWITCHER,
+			'default'     => '',
+			'description' => esc_html__( 'فقط کامپیوتر و یک بار. چند سربرگ زیر هم، یکی‌یکی می‌آیند.', 'cnckaran-core' ),
+			'condition'   => [ 'look' => [ Config::SECTION, Config::HEADLINE ] ],
+		] );
+
 		$this->end_controls_section();
 
 		$this->register_link_section( [ 'tabs' => false, 'short' => '', 'condition' => [ 'look' => Config::SECTION ] ] );

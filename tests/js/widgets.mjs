@@ -80,7 +80,7 @@ const tests = {
 		assert.equal( on( '.ck-he__slide' ), 1 );
 		assert.equal( on( '.ck-he__img' ), 0, 'the blue slide keeps the first photo behind it' );
 		assert.ok( t.q( '.ck-he__stage' ).classList.contains( 'is-full' ) );
-		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-held' ), 'a click stops the autoplay' );
+		assert.ok( ! t.q( '.ck-he' ).classList.contains( 'is-held' ), 'turning a page by hand keeps the autoplay' );
 		assert.equal( t.q( '.ck-he__slides' ).getAttribute( 'aria-live' ), 'polite' );
 		t.q( '[data-turn="1"]' ).click();
 		assert.equal( on( '.ck-he__img' ), 1 );
@@ -99,6 +99,8 @@ const tests = {
 		assert.ok( ! t.q( '.ck-he' ).classList.contains( 'is-held' ) );
 		t.q( '.ck-he__pager' ).dispatchEvent( new t.w.KeyboardEvent( 'keydown', { key: 'ArrowRight' } ) );
 		assert.equal( t.q( '.ck-he' ).ckHero.at, 0 );
+		t.q( '[data-play]' ).click();
+		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-held' ), 'only the pause button stops it' );
 		t.q( '[data-play]' ).click();
 		assert.ok( ! t.q( '.ck-he' ).classList.contains( 'is-held' ) );
 

@@ -342,8 +342,9 @@
 		if ( ! this.pager ) {
 			return;
 		}
+		// ورق زدن فقط زمان را از نو می‌شمارد؛ توقف کارِ دکمهٔ توقف است
 		var go = function ( n ) {
-			self.hold( true );
+			self.box.setAttribute( 'aria-live', 'polite' );
 			self.show( n );
 		};
 
@@ -389,6 +390,7 @@
 			} );
 		}
 		this.clock.addEventListener( 'animationend', function () {
+			self.box.setAttribute( 'aria-live', 'off' );
 			self.show( self.at + 1 );
 		} );
 		this.restartClock();

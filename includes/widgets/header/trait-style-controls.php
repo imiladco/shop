@@ -89,6 +89,8 @@ trait Style_Controls {
 		] );
 		$this->kit_size( 'icon_size', esc_html__( 'اندازهٔ آیکون', 'cnckaran-core' ), $icon, 'font-size: {{SIZE}}{{UNIT}};', [ 6, 80 ], [ 'size_units' => [ 'px', 'em' ] ] );
 		$this->kit_size( 'icon_box', esc_html__( 'اندازهٔ قاب', 'cnckaran-core' ), $icon, 'width: {{SIZE}}px; height: {{SIZE}}px;', [ 10, 120 ], [ 'size_units' => [ 'px' ] ] );
+		$this->kit_size( 'icon_box_height', esc_html__( 'ارتفاع قاب (اگر مربع نیست)', 'cnckaran-core' ), $icon, 'height: {{SIZE}}px;', [ 10, 240 ], [ 'size_units' => [ 'px' ] ] );
+		$this->kit_number( 'icon_stroke', esc_html__( 'ضخامت خط آیکون طرح', 'cnckaran-core' ), $icon, '--ck-icon-stroke: {{SIZE}};', [ 1, 3, 0.1 ] );
 		$this->kit_color( 'icon_color', esc_html__( 'رنگ آیکون', 'cnckaran-core' ), $icon, 'color: {{VALUE}};', [ 'icons_original_colors!' => 'yes' ] );
 		$this->kit_background( 'icon_bg', $icon );
 		$this->kit_radius( 'icon_radius', $icon );

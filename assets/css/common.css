@@ -18,6 +18,11 @@
 	height: 1em;
 }
 
+/* آیکون‌های خطی طرح؛ SVG آپلودی ضخامت خودش را دارد */
+.ck-icon svg.ck-line {
+	stroke-width: var(--ck-icon-stroke, 1.7);
+}
+
 .ck-icon i {
 	font-size: 1em;
 	line-height: 1;

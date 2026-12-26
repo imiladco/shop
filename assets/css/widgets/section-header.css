@@ -50,6 +50,10 @@
 	font-size: 22px;
 }
 
+:is(.ck-sh-icon-amber, .ck-sh-icon-soft) .ck-sh__icon {
+	--ck-icon-stroke: 2;
+}
+
 .ck-sh-icon-amber .ck-sh__icon {
 	background-image: linear-gradient(150deg, #ffb547, #f2780c);
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -403,8 +407,8 @@
 
 .ck-sh .ck-sh__cond-item:hover,
 .ck-sh .ck-sh__cond-item:focus {
-	background-color: var(--ck-soft);
-	color: var(--ck-ink);
+	background-color: transparent;
+	color: var(--ck-t2);
 }
 
 .ck-sh .ck-sh__cond-item[aria-pressed="true"],

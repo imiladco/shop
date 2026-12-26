@@ -75,8 +75,8 @@ trait Content_Controls {
 	}
 
 	private function register_motion_section(): void {
-		$switch = function ( string $id, string $label, string $note = '', array $condition = [] ): void {
-			$this->add_control( $id, [ 'label' => $label, 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'description' => $note, 'condition' => $condition ] );
+		$switch = function ( string $id, string $label, string $note = '', array $condition = [], string $default = 'yes' ): void {
+			$this->add_control( $id, [ 'label' => $label, 'type' => Controls_Manager::SWITCHER, 'default' => $default, 'description' => $note, 'condition' => $condition ] );
 		};
 		$auto   = [ 'autoplay' => 'yes' ];
 
@@ -89,7 +89,7 @@ trait Content_Controls {
 			'default'   => [ 'unit' => 'px', 'size' => 7 ],
 			'condition' => $auto,
 		] );
-		$switch( 'pause_hover', esc_html__( 'مکث وقتی ماوس روی آن است', 'cnckaran-core' ), '', $auto );
+		$switch( 'pause_hover', esc_html__( 'مکث وقتی ماوس روی آن است', 'cnckaran-core' ), esc_html__( 'هیرو بیشتر صفحه را می‌گیرد؛ با این گزینه تا ماوس روی آن باشد اسلاید عوض نمی‌شود.', 'cnckaran-core' ), $auto, '' );
 		$switch( 'swipe', esc_html__( 'کشیدن با انگشت', 'cnckaran-core' ) );
 		$switch( 'entrance', esc_html__( 'جا افتادن قطعه هنگام ورود', 'cnckaran-core' ) );
 		$switch( 'parallax', esc_html__( 'عمق عکس و نور دنبال ماوس', 'cnckaran-core' ) );

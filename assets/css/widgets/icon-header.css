@@ -69,6 +69,10 @@
 	scale: 0.97;
 }
 
+.ck-sh:is(.ck-sh--dial, .ck-sh--dial-lg) a.ck-sh__head:active {
+	background-color: #263e86;
+}
+
 .ck-sh.ck-sh--box a.ck-sh__head:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 3px;
@@ -182,6 +186,25 @@
 	20% { rotate: -14deg; }
 	45% { rotate: 11deg; }
 	70% { rotate: -6deg; }
+}
+
+/* ---------- ورود ---------- */
+
+.ck-sh.is-waiting > .ck-sh__head {
+	opacity: 0;
+}
+
+.ck-sh.is-seated > .ck-sh__head {
+	animation: ck-sh-seat 0.75s calc(var(--i, 0) * 110ms) both, ck-sh-show 0.3s calc(var(--i, 0) * 110ms) both;
+}
+
+@keyframes ck-sh-seat {
+	from { transform: translateX(-44px); animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1); }
+	62% { transform: translateX(4px); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+}
+
+@keyframes ck-sh-show {
+	from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

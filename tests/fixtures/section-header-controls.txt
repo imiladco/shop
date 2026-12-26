@@ -44,6 +44,8 @@ section_style_icon
 icon_look
 icon_size
 icon_box
+icon_box_height
+icon_stroke
 icon_color
 icon_bg
 icon_radius
