@@ -1,8 +1,6 @@
 <?php
 namespace Cnckaran_Core\Widgets\Hero;
 
-use Cnckaran_Core\Support\Icons;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -13,14 +11,8 @@ final class Config {
 	/** زبانهٔ دم‌چلچله‌ای، صفحهٔ کامل آبی، هشت‌ضلعی لوگو، فلنج سوراخ‌دار */
 	public const FORMS = [ 'dovetail', 'plate', 'octagon', 'flange' ];
 
-	/** @var array<int,array{form:string,line1:string,line2:string,heading:string,text:string,list:bool,image:int,image_url:string,position:string,buttons:array}> */
+	/** @var array<int,array{form:string,title:string,image:int,image_url:string,position:string}> محتوای هر اسلاید کانتینر هم‌شماره است */
 	public $slides = [];
-
-	/** @var array<int,array{title:string,text:string,raw:array}> */
-	public $list = [];
-
-	/** @var string تگ عنوان اسلاید اول؛ بقیه h2 */
-	public $title_tag = 'h1';
 
 	/** @var string */
 	public $image_size = 'full';
@@ -59,12 +51,6 @@ final class Config {
 	public $play_button = true;
 
 	/** @var string */
-	public $button_icon_type = Icons::DESIGN;
-
-	/** @var array */
-	public $button_icon = [];
-
-	/** @var string */
 	public $label = '';
 
 	/** @var bool */
@@ -81,14 +67,7 @@ final class Config {
 				$c->slides[] = self::slide( $row );
 			}
 		}
-		foreach ( (array) ( $s['list'] ?? [] ) as $row ) {
-			$title = is_array( $row ) ? self::text( $row['list_title'] ?? '' ) : '';
-			if ( '' !== $title ) {
-				$c->list[] = [ 'title' => $title, 'text' => self::text( $row['list_text'] ?? '' ), 'raw' => $row ];
-			}
-		}
 
-		$c->title_tag   = in_array( $s['title_tag'] ?? '', [ 'h1', 'h2', 'h3', 'div' ], true ) ? $s['title_tag'] : 'h1';
 		$c->image_size  = sanitize_key( (string) ( $s['image_size'] ?? '' ) ) ?: 'full';
 		$c->autoplay    = self::on( $s['autoplay'] ?? 'yes' );
 		$delay          = $s['autoplay_delay'] ?? 7;
@@ -105,9 +84,6 @@ final class Config {
 		$c->play_button = self::on( $s['show_play'] ?? 'yes' );
 		$c->label       = self::text( $s['aria_label'] ?? '' );
 
-		$c->button_icon_type = Icons::type( $s['button_icon_type'] ?? '' );
-		$c->button_icon      = is_array( $s['button_icon'] ?? null ) ? $s['button_icon'] : [];
-
 		$c->skeleton         = self::on( $s['skeleton'] ?? 'yes' );
 		$c->skeleton_preview = self::on( $s['skeleton_preview'] ?? '' );
 
@@ -118,25 +94,12 @@ final class Config {
 		$image = is_array( $row['image'] ?? null ) ? $row['image'] : [];
 		$url   = (string) ( $image['url'] ?? '' );
 
-		$buttons = [];
-		foreach ( [ 'primary', 'secondary' ] as $kind ) {
-			$text = self::text( $row[ $kind . '_text' ] ?? '' );
-			if ( '' !== $text ) {
-				$buttons[ $kind ] = [ 'text' => $text, 'link' => is_array( $row[ $kind . '_link' ] ?? null ) ? $row[ $kind . '_link' ] : [] ];
-			}
-		}
-
 		return [
 			'form'      => in_array( $row['form'] ?? '', self::FORMS, true ) ? $row['form'] : 'dovetail',
-			'line1'     => self::text( $row['line_1'] ?? '' ),
-			'line2'     => self::text( $row['line_2'] ?? '' ),
-			'heading'   => self::text( $row['heading'] ?? '' ),
-			'text'      => self::text( $row['text'] ?? '' ),
-			'list'      => self::on( $row['show_list'] ?? '' ),
+			'title'     => self::text( $row['slide_title'] ?? '' ),
 			'image'     => absint( $image['id'] ?? 0 ),
 			'image_url' => false === strpos( $url, 'placeholder.png' ) ? $url : '',
 			'position'  => self::percent( $row['focus_x'] ?? '' ) . ' ' . self::percent( $row['focus_y'] ?? '' ),
-			'buttons'   => $buttons,
 		];
 	}
 

@@ -1,0 +1,78 @@
+/**
+ * دکمه. ویجت‌های دربرگیرنده (مثل هیرو) اندازه را با --ck-bt-h، --ck-bt-px و
+ * --ck-bt-fs عوض می‌کنند.
+ */
+
+.ck-bt {
+	display: flex;
+}
+
+.ck-bt .ck-bt__box {
+	--ck-bt-ring: transparent;
+
+	display: inline-flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-height: var(--ck-bt-h, 54px);
+	padding: 4px var(--ck-bt-px, 20px);
+	border: 0;
+	border-radius: 14px;
+	background-color: #fff;
+	box-shadow: inset 0 0 0 1.5px var(--ck-bt-ring);
+	color: #0b1c4d;
+	font-size: var(--ck-bt-fs, 16px);
+	font-weight: 800;
+	line-height: 1.5;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.ck-bt a.ck-bt__box:hover {
+	background-color: #e9eeff;
+}
+
+.ck-bt--ghost .ck-bt__box {
+	--ck-bt-ring: rgb(255 255 255 / 0.55);
+
+	background-color: rgb(255 255 255 / 0.12);
+	color: #fff;
+}
+
+.ck-bt--ghost a.ck-bt__box:hover {
+	--ck-bt-ring: #fff;
+
+	background-color: rgb(255 255 255 / 0.22);
+}
+
+.ck-bt--brand .ck-bt__box {
+	background-color: var(--ck-brand);
+	color: #fff;
+}
+
+.ck-bt--brand a.ck-bt__box:hover {
+	background-color: color-mix(in srgb, var(--ck-brand) 86%, #000);
+}
+
+.ck-bt .ck-bt__icon {
+	font-size: 20px;
+	transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ck-bt a.ck-bt__box:hover .ck-bt__icon {
+	transform: translateX(-3px);
+}
+
+.ck-bt a.ck-bt__box:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-bt * {
+		transition: none !important;
+	}
+}

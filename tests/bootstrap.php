@@ -101,7 +101,7 @@ function check_widget_controls( string $class, string $fixture, array $config_fi
 		if ( in_array( $type, [ 'control', 'responsive', 'group' ], true ) ) { T::eq( 1, $open, "{$name} outside section" ); }
 		if ( null !== $name ) { T::false( isset( $names[ $name ] ), "duplicate {$name}" ); $names[ $name ] = true; }
 		if ( in_array( $type, [ 'control', 'responsive', 'group', 'section' ], true ) ) { $list[] = $name; }
-		if ( 'repeater' === ( $args['type'] ?? '' ) ) {
+		if ( in_array( $args['type'] ?? '', [ 'repeater', 'nested-elements-repeater' ], true ) ) {
 			foreach ( array_keys( $args['fields'] ) as $field ) {
 				$names[ $field ] = true;
 				$list[]          = $name . '.' . $field;

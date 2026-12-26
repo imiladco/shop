@@ -35,7 +35,6 @@
 	--ck-he-line-h: 3px;
 	--ck-he-pager-w: 300px;
 	--ck-he-bottom: 36px;
-	--ck-he-list-line: rgb(255 255 255 / 0.18);
 	/* تیره، تا متن سفید روی اسکلتون هم خوانا باشد */
 	--ck-sk-base: #1d2a57;
 	--ck-sk-shine: #2f4080;
@@ -215,11 +214,15 @@
 	transition: none;
 }
 
-/* ---------- عنوان ---------- */
+/* ---------- اسلاید: هرکدام یک کانتینر المنتور به اندازهٔ کل قاب ---------- */
 
+.ck-he__slides,
 .ck-he__slide {
 	position: absolute;
 	inset: 0;
+}
+
+.ck-he__slide {
 	opacity: 0;
 	visibility: hidden;
 	transition: opacity 0.2s, visibility 0s 0.3s;
@@ -231,166 +234,131 @@
 	transition: opacity 0.3s 0.3s, visibility 0s;
 }
 
-.ck-he .ck-he__title {
-	position: absolute;
-	/* عنوانی که کوچک شده وسط قطعه می‌ماند */
-	top: calc((47 + 90 * (1 - var(--fit, 1))) * var(--u));
+/*
+ * وزن (0,2,1) عمدی است: قوی‌تر از CSS خود المنتور (.e-con.e-flex) و ضعیف‌تر
+ * از تنظیم‌های کانتینر در پنل، تا هر چه کاربر آنجا بگذارد برنده باشد.
+ */
+:where(.ck-he__slide) > :not(i).e-con.e-flex {
+	--width: 100%;
+	--height: 100%;
+	--padding-top: var(--pad);
+	--padding-right: var(--pad);
+	--padding-bottom: var(--pad);
+	--padding-left: var(--pad);
+	max-width: none;
+}
+
+/* ویجت‌های خود المنتور رنگ متن قالب را می‌گیرند که روی قطعه و عکس خوانده نمی‌شود */
+.ck-he__slide :is(.elementor-widget-text-editor, .elementor-widget-heading .elementor-heading-title) {
+	color: inherit;
+}
+
+:where(.ck-he__slide) :not(i).e-con:is(.ck-he-part, .ck-he-side, .ck-he-foot, .ck-he-buttons) {
+	--padding-top: 0px;
+	--padding-right: 0px;
+	--padding-bottom: 0px;
+	--padding-left: 0px;
+	--flex-wrap: nowrap;
+}
+
+/* ---------- روی قطعه: عنوان وسط ارتفاع قطعه؛ عنوان کوچک‌شده هم وسط می‌ماند ---------- */
+
+:where(.ck-he__slide) :not(i).e-con.ck-he-part {
+	--position: absolute;
+	--width: calc(372 * var(--u));
+	--height: calc(279 * var(--u));
+	--justify-content: center;
+	--align-items: flex-start;
+	--row-gap: calc(12 * var(--u));
+	top: 0;
 	right: var(--pad);
-	margin: 0;
-	padding: 0;
-	color: #fff;
-	font-size: calc(var(--ck-he-title) * var(--u) * var(--fit, 1));
-	font-weight: 900;
-	line-height: 1.28;
+}
+
+:where(.ck-he__slide[data-form="octagon"]) :not(i).e-con.ck-he-part {
+	--width: calc(460 * var(--u));
+}
+
+:where(.ck-he__slide[data-form="flange"]) :not(i).e-con.ck-he-part {
+	--width: calc(440 * var(--u));
+}
+
+:where(.ck-he__slide[data-form="plate"]) :not(i).e-con.ck-he-part {
+	--width: calc(50% - var(--pad));
+}
+
+.ck-he .ck-ht {
+	/* زبانهٔ قطعه از کانتینر پهن‌تر است؛ سطر نباید به عرض کانتینر بریده شود */
+	width: max-content;
 	white-space: nowrap;
 }
 
-.ck-he .ck-he__title.is-single {
-	top: calc((96 + 54 * (1 - var(--fit, 1))) * var(--u));
+.ck-he .ck-ht.is-single {
+	margin-top: calc(21 * var(--u));
 }
 
-.ck-he .ck-he__line {
-	display: block;
+.ck-he .ck-ht__line {
 	clip-path: inset(-30% -5% 130%);
 	translate: 0 50%;
 	transition: clip-path 0s 0.3s, translate 0s 0.3s;
 }
 
-.ck-he .ck-he__line > span {
-	display: inline-block;
-}
-
-.ck-he .ck-he__title:not(.is-single) .ck-he__line:first-child {
-	height: 1.314em;
-	font-size: calc(1em * var(--ck-he-line1));
-}
-
-.ck-he .is-on .ck-he__line {
+.ck-he .is-on .ck-ht__line {
 	clip-path: inset(-30% -5%);
 	translate: 0 0;
 	transition: clip-path 0.8s var(--soft) 0.35s, translate 0.8s var(--soft) 0.35s;
 }
 
-.ck-he .is-on .ck-he__line + .ck-he__line {
+.ck-he .is-on .ck-ht__line + .ck-ht__line {
 	transition-delay: 0.45s;
 }
 
-/* ---------- متن پایین و دکمه‌ها ---------- */
+/* ---------- پایین قاب: متن و دکمه‌ها ---------- */
 
-.ck-he__dock {
-	position: absolute;
-	inset: auto 36px var(--ck-he-bottom);
-	inset-inline-start: var(--pad);
-	display: grid;
-	grid-template-columns: max(calc(440 * var(--u) - 2 * var(--pad)), 320px) auto;
-	align-items: end;
-	justify-content: space-between;
-	pointer-events: none;
+:where(.ck-he__slide) :not(i).e-con.ck-he-foot {
+	--position: absolute;
+	--width: max(calc(440 * var(--u) - 2 * var(--pad)), 320px);
+	--row-gap: var(--ck-he-say-gap, 16px);
+	--column-gap: var(--ck-he-say-gap, 16px);
+	--ck-headline: 25px;
+	--ck-headline-weight: 800;
+	--ck-headline-lh: 1.6;
+	--ck-headline-gap: 0;
+	--ck-headline-kicker: 0.7em;
+	--ck-headline-desc: 15.5px;
+	--ck-headline-desc-lh: 28px;
+	right: var(--pad);
+	bottom: var(--ck-he-bottom);
 }
 
-.ck-he__say {
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	gap: 16px;
-	grid-area: 1 / 1;
-	visibility: hidden;
-	transition: visibility 0s 0.2s;
+:where(.ck-he__slide) :not(i).e-con.ck-he-buttons {
+	--align-items: stretch;
+	--row-gap: var(--ck-he-btn-gap, 8px);
+	--column-gap: var(--ck-he-btn-gap, 8px);
 }
 
-.ck-he__say > * {
+.ck-he .ck-sh--headline .ck-sh__title {
+	color: inherit;
+	text-wrap: balance;
+}
+
+.ck-he .ck-sh--headline .ck-sh__desc {
+	color: color-mix(in srgb, currentColor 82%, transparent);
+}
+
+.ck-he .ck-he-foot > .elementor-element {
 	opacity: 0;
 	translate: 0 14px;
 	transition: opacity 0.2s, translate 0s 0.2s;
 }
 
-.ck-he__say.is-on {
-	visibility: visible;
-	pointer-events: auto;
-	transition: none;
-}
-
-.ck-he__say.is-on > * {
+.ck-he .is-on .ck-he-foot > .elementor-element {
 	opacity: 1;
 	translate: 0 0;
 	transition: opacity 0.5s 0.42s, translate 0.7s var(--soft) 0.42s;
 }
 
-.ck-he__say.is-on .ck-he__buttons {
+.ck-he .is-on .ck-he-foot > .elementor-element ~ .elementor-element {
 	transition-delay: 0.52s;
-}
-
-.ck-he .ck-he__heading {
-	display: block;
-	color: #fff;
-	font-size: 25px;
-	font-weight: 800;
-	line-height: 1.6;
-	text-wrap: balance;
-}
-
-.ck-he .ck-he__text {
-	margin: 0;
-	color: rgb(255 255 255 / 0.82);
-	font-size: 15.5px;
-	line-height: 28px;
-}
-
-.ck-he__buttons {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-
-.ck-he .ck-he__button {
-	--ck-he-ring: transparent;
-
-	display: inline-flex;
-	flex: 1;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	box-sizing: border-box;
-	min-height: 54px;
-	padding: 4px 20px;
-	border: 0;
-	border-radius: 14px;
-	background-color: #fff;
-	box-shadow: inset 0 0 0 1.5px var(--ck-he-ring);
-	color: #0b1c4d;
-	font-size: 16px;
-	font-weight: 800;
-	line-height: 1.5;
-	text-decoration: none;
-	white-space: nowrap;
-	transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
-}
-
-.ck-he a.ck-he__button:hover {
-	background-color: #e9eeff;
-}
-
-.ck-he .ck-he__button.ck-he__button--secondary {
-	--ck-he-ring: rgb(255 255 255 / 0.55);
-
-	flex: none;
-	background-color: rgb(255 255 255 / 0.12);
-	color: #fff;
-}
-
-.ck-he a.ck-he__button.ck-he__button--secondary:hover {
-	--ck-he-ring: #fff;
-
-	background-color: rgb(255 255 255 / 0.22);
-}
-
-.ck-he .ck-he__button-icon {
-	font-size: 20px;
-	transition: transform 0.3s var(--soft);
-}
-
-.ck-he a.ck-he__button:hover .ck-he__button-icon {
-	transform: translateX(-3px);
 }
 
 .ck-he :is(a, button):focus-visible {
@@ -398,29 +366,31 @@
 	outline-offset: 2px;
 }
 
-/* ---------- فهرست راه‌ها ---------- */
+/* ---------- ستون کناری: فهرست راه‌ها یا هر ویجت دیگر ---------- */
 
-.ck-he .ck-he__list {
-	position: absolute;
+:where(.ck-he__slide) :not(i).e-con.ck-he-side {
+	--position: absolute;
+	--width: var(--ck-he-list-w, min(50%, 560px));
+	--height: auto;
+	--ck-wy-row: 0px;
+	--ck-wy-hover: #fff;
+	--ck-wy-hover-ink: #2447c6;
 	top: 44px;
 	bottom: 124px;
 	left: 48px;
-	display: grid;
-	grid-auto-rows: 1fr;
-	width: var(--ck-he-list-w, min(50%, 560px));
-	margin: 0;
-	padding: 0;
-	list-style: none;
 }
 
-.ck-he .ck-he__list li {
-	margin: 0;
+.ck-he .ck-he-side > .elementor-widget-cnckaran-ways {
+	flex: 1;
+}
+
+.ck-he .ck-wy__item {
 	opacity: 0;
 	translate: 0 16px;
 	transition: opacity 0.2s, translate 0s 0.3s;
 }
 
-.ck-he .is-on .ck-he__list li {
+.ck-he .is-on .ck-wy__item {
 	--d: calc(0.45s + var(--i) * 0.08s);
 
 	opacity: 1;
@@ -428,71 +398,19 @@
 	transition: opacity 0.5s var(--d), translate 0.7s var(--soft) var(--d);
 }
 
-.ck-he .ck-he__list li + li {
-	border-top: 1px solid var(--ck-he-list-line);
-}
-
-.ck-he .ck-he__way {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) 20px;
-	align-items: center;
-	gap: 20px;
-	height: 100%;
-	border-radius: 12px;
-	color: #fff;
-	text-decoration: none;
-}
-
-.ck-he .ck-he__way-icon {
-	width: var(--ck-he-chip, 60px);
-	height: var(--ck-he-chip, 60px);
-	border-radius: 18px;
-	background-color: rgb(255 255 255 / 0.14);
-	font-size: 28px;
-	transition: background-color 0.25s, color 0.25s;
-}
-
-.ck-he .ck-he__way-title {
-	display: block;
-	font-size: 20px;
-	font-weight: 800;
-	line-height: 1.7;
-}
-
-.ck-he .ck-he__way-text {
-	display: block;
-	color: rgb(255 255 255 / 0.82);
-	font-size: 14.5px;
-	line-height: 26px;
-}
-
-.ck-he .ck-he__way-arrow {
-	font-size: 20px;
-	opacity: 0.6;
-	transition: translate 0.3s var(--soft), opacity 0.25s;
-}
-
-.ck-he a.ck-he__way:hover .ck-he__way-icon {
-	background-color: #fff;
-	color: #2447c6;
-}
-
-.ck-he a.ck-he__way:hover .ck-he__way-arrow {
-	opacity: 1;
-	translate: -4px;
-}
-
 /* ---------- کنترل‌ها ---------- */
 
 .ck-he__pager {
-	position: relative;
+	position: absolute;
+	bottom: var(--ck-he-bottom);
+	left: 36px;
+	z-index: 1;
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
 	gap: 8px;
 	width: var(--ck-he-pager-w);
 	height: 54px;
-	pointer-events: auto;
 }
 
 .ck-he .ck-he__dot,
@@ -558,7 +476,7 @@
 	animation: none;
 }
 
-.ck-he:is(.is-away, :has(:is(.ck-he__slide, .ck-he__say) :focus-visible)) :is(.ck-he__clock, .ck-he__dot i::before) {
+.ck-he:is(.is-away, :has(.ck-he__slide :focus-visible)) :is(.ck-he__clock, .ck-he__dot i::before) {
 	animation-play-state: paused;
 }
 
@@ -645,7 +563,7 @@
 	to { translate: calc(72 * var(--u)) 0; }
 }
 
-.ck-he--enter :is(.ck-he__seat, .ck-he__title) {
+.ck-he--enter :is(.ck-he__seat, .ck-he-part) {
 	animation: ck-he-seat 1.05s 0.15s both;
 }
 
@@ -653,18 +571,18 @@
 	animation: ck-he-knock 1.05s 0.15s both;
 }
 
-.ck-he--enter .ck-he__dock {
+.ck-he--enter :is(.ck-he-foot, .ck-he__pager) {
 	animation: ck-he-dock 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both;
 }
 
 @supports (animation-timeline: view()) {
-	.ck-he--leave .ck-he__stage:not(.is-full) :is(.ck-he__seat, .ck-he__title) {
+	.ck-he--leave .ck-he__stage:not(.is-full) :is(.ck-he__seat, .ck-he-part) {
 		animation: ck-he-seat 1.05s 0.15s both, ck-he-leave linear both;
 		animation-timeline: auto, --ck-hero;
 		animation-range: normal, exit 12% exit 85%;
 	}
 
-	.ck-he--leave:not(.ck-he--enter) .ck-he__stage:not(.is-full) :is(.ck-he__seat, .ck-he__title) {
+	.ck-he--leave:not(.ck-he--enter) .ck-he__stage:not(.is-full) :is(.ck-he__seat, .ck-he-part) {
 		animation-name: none, ck-he-leave;
 	}
 }
@@ -690,71 +608,56 @@
 		display: none;
 	}
 
-	.ck-he__dock {
-		inset: auto auto 14px;
-		inset-inline-start: 28px;
-		grid-template-columns: minmax(0, 1fr);
-		width: 300px;
+	.ck-he__stage {
+		--tail: 14px;
+		--ck-bt-h: 50px;
+		--ck-bt-px: 16px;
+		--ck-bt-fs: 14.5px;
+		--ck-wy-cols: auto minmax(0, 1fr);
+		--ck-wy-gap: 14px;
+		--ck-wy-chip: 46px;
+		--ck-wy-chip-r: 14px;
+		--ck-wy-icon: 22px;
+		--ck-wy-arrow: none;
+		--ck-wy-title: 16px;
+		--ck-wy-title-lh: 28px;
+		--ck-wy-text: 13px;
+		--ck-wy-text-lh: 22px;
 	}
 
-	.ck-he .ck-he__heading {
-		font-size: 20px;
-		line-height: 34px;
+	/* کنترل‌ها زیر متن می‌روند؛ --tail جایشان را نگه می‌دارد */
+	.ck-he--paged .ck-he__stage {
+		--tail: 70px;
 	}
 
-	.ck-he .ck-he__text {
-		font-size: 14px;
-		line-height: 25px;
-	}
-
-	.ck-he .ck-he__button {
-		min-height: 50px;
-		padding-inline: 16px;
-		font-size: 14.5px;
+	:where(.ck-he__slide) :not(i).e-con.ck-he-foot {
+		--width: 300px;
+		--ck-headline: 20px;
+		--ck-headline-lh: 34px;
+		--ck-headline-desc: 14px;
+		--ck-headline-desc-lh: 25px;
+		right: 28px;
+		bottom: var(--tail);
 	}
 
 	.ck-he__pager {
+		right: 28px;
+		bottom: 14px;
+		left: auto;
 		gap: 6px;
-		width: auto;
+		width: 300px;
 		height: 44px;
-		margin-top: 12px;
 	}
 
 	.ck-he__dot i {
 		background-color: var(--ck-he-line, rgb(255 255 255 / 0.3));
 	}
 
-	.ck-he .ck-he__list {
+	:where(.ck-he__slide) :not(i).e-con.ck-he-side {
+		--width: var(--ck-he-list-w, 40%);
 		top: 24px;
 		bottom: 24px;
 		left: 28px;
-		width: var(--ck-he-list-w, 40%);
-	}
-
-	.ck-he .ck-he__way {
-		grid-template-columns: auto minmax(0, 1fr);
-		gap: 14px;
-	}
-
-	.ck-he .ck-he__way-icon {
-		width: var(--ck-he-chip, 46px);
-		height: var(--ck-he-chip, 46px);
-		border-radius: 14px;
-		font-size: 22px;
-	}
-
-	.ck-he .ck-he__way-arrow {
-		display: none;
-	}
-
-	.ck-he .ck-he__way-title {
-		font-size: 16px;
-		line-height: 28px;
-	}
-
-	.ck-he .ck-he__way-text {
-		font-size: 13px;
-		line-height: 22px;
 	}
 }
 
@@ -764,7 +667,17 @@
 	.ck-he__stage {
 		--u: calc(min(1px, 100cqw / 715) * var(--ck-he-scale));
 
+		--tail: 0px;
+		--ck-bt-fs: 15px;
+		--ck-wy-chip: 44px;
+		--ck-wy-title: 15.5px;
+		--ck-wy-title-lh: 25px;
+
 		height: var(--ck-he-h, clamp(420px, 100svh - 250px, min(570px, 100vw + 200px)));
+	}
+
+	.ck-he--paged .ck-he__stage {
+		--tail: 52px;
 	}
 
 	.ck-he__veil {
@@ -776,65 +689,45 @@
 		mask: linear-gradient(to top, #000 50%, transparent);
 	}
 
-	.ck-he__dock {
-		inset: auto 20px 0;
-		width: auto;
+	:where(.ck-he__slide) :not(i).e-con.ck-he-foot {
+		--width: calc(100% - 2 * var(--rim));
+		--row-gap: var(--ck-he-say-gap, 14px);
+		--ck-headline-desc-lh: 24px;
+		right: var(--rim);
 	}
 
-	.ck-he__say {
-		gap: 14px;
-	}
-
-	.ck-he .ck-he__text {
-		line-height: 24px;
-	}
-
-	.ck-he .ck-he__button {
-		font-size: 15px;
+	.ck-he__stage {
+		--rim: 20px;
 	}
 
 	.ck-he__pager {
-		margin-top: 8px;
-	}
-
-	.ck-he .ck-he__list {
-		inset: calc(250 * var(--u)) 20px 186px;
+		right: var(--rim);
+		bottom: 0;
+		left: var(--rim);
 		width: auto;
 	}
 
-	.ck-he .ck-he__way-icon {
-		width: var(--ck-he-chip, 44px);
-		height: var(--ck-he-chip, 44px);
-	}
-
-	.ck-he .ck-he__way-title {
-		font-size: 15.5px;
-		line-height: 25px;
+	:where(.ck-he__slide) :not(i).e-con.ck-he-side {
+		--width: auto;
+		inset: calc(250 * var(--u)) 20px calc(134px + var(--tail));
 	}
 }
 
 @container ck-he (max-width: 320px) {
-	.ck-he__dock {
-		inset-inline: 14px;
-	}
-
-	.ck-he .ck-he__button {
-		padding-inline: 12px;
-		font-size: 14px;
+	.ck-he__stage {
+		--rim: 14px;
+		--ck-bt-px: 12px;
+		--ck-bt-fs: 14px;
 	}
 }
 
 @media (max-height: 730px) {
 	@container ck-he (max-width: 608px) {
-		.ck-he .ck-he__way-icon {
-			width: var(--ck-he-chip, 28px);
-			height: var(--ck-he-chip, 28px);
-			border-radius: 8px;
-			font-size: 16px;
-		}
-
-		.ck-he .ck-he__way-text {
-			display: none;
+		.ck-he__stage {
+			--ck-wy-chip: 28px;
+			--ck-wy-chip-r: 8px;
+			--ck-wy-icon: 16px;
+			--ck-wy-text-show: none;
 		}
 	}
 }

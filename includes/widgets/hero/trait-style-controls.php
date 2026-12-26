@@ -8,7 +8,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** کنترل‌های استایل هیرو. پیش‌فرض‌های طرح در assets/css/widgets/hero.css. */
+/**
+ * کنترل‌های استایل هیرو. پیش‌فرض‌های طرح در assets/css/widgets/hero.css.
+ *
+ * عنوان، متن، دکمه و فهرست حالا ویجت‌های جدای داخل اسلایدند؛ کنترل‌های اینجا
+ * برای همهٔ اسلایدها یک‌جاست. :where وزن انتخابگر را پایین نگه می‌دارد تا
+ * استایل خود هر ویجت روی این‌ها برنده باشد.
+ */
 trait Style_Controls {
 
 	private function register_style_controls(): void {
@@ -89,45 +95,45 @@ trait Style_Controls {
 		$this->kit_number( 'title_ratio', esc_html__( 'نسبت سطر اول به دوم', 'cnckaran-core' ), $root, '--ck-he-line1: {{SIZE}};', [ 0.4, 1, 0.05 ] );
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'title_typography',
-			'selector' => $root . ' .ck-he__title',
+			'selector' => '{{WRAPPER}} :where(.ck-he) .ck-ht',
 			'exclude'  => [ 'font_size' ],
 		] );
-		$this->kit_color( 'title_color', esc_html__( 'رنگ', 'cnckaran-core' ), $root . ' .ck-he__title' );
-		$this->kit_color( 'title_color_1', esc_html__( 'رنگ سطر اول', 'cnckaran-core' ), $root . ' .ck-he__title:not(.is-single) .ck-he__line:first-child' );
+		$this->kit_color( 'title_color', esc_html__( 'رنگ', 'cnckaran-core' ), '{{WRAPPER}} :where(.ck-he) .ck-ht' );
+		$this->kit_color( 'title_color_1', esc_html__( 'رنگ سطر اول', 'cnckaran-core' ), '{{WRAPPER}} :where(.ck-he .ck-ht:not(.is-single)) .ck-ht__line:first-child' );
 		$this->end_controls_section();
 	}
 
 	private function register_dock_style( string $root ): void {
 		$this->style_section( 'section_style_dock', esc_html__( 'متن پایین', 'cnckaran-core' ) );
-		$this->kit_typography( 'heading_typography', $root . ' .ck-he__heading' );
-		$this->kit_color( 'heading_color', esc_html__( 'رنگ تیتر', 'cnckaran-core' ), $root . ' .ck-he__heading' );
+		$this->kit_typography( 'heading_typography', '{{WRAPPER}} :where(.ck-he-foot .ck-sh__title):not(i)' );
+		$this->kit_color( 'heading_color', esc_html__( 'رنگ تیتر', 'cnckaran-core' ), '{{WRAPPER}} :where(.ck-he-foot .ck-sh__title):not(i)' );
 		$this->kit_heading( 'heading_dock_text', esc_html__( 'توضیح', 'cnckaran-core' ) );
-		$this->kit_typography( 'text_typography', $root . ' .ck-he__text' );
-		$this->kit_color( 'text_color', esc_html__( 'رنگ توضیح', 'cnckaran-core' ), $root . ' .ck-he__text' );
-		$this->kit_size( 'dock_gap', esc_html__( 'فاصلهٔ متن تا دکمه‌ها', 'cnckaran-core' ), $root . ' .ck-he__say', 'gap: {{SIZE}}px;', [ 0, 50 ], [ 'size_units' => [ 'px' ] ] );
+		$this->kit_typography( 'text_typography', '{{WRAPPER}} :where(.ck-he-foot .ck-sh__desc):not(i)' );
+		$this->kit_color( 'text_color', esc_html__( 'رنگ توضیح', 'cnckaran-core' ), '{{WRAPPER}} :where(.ck-he-foot .ck-sh__desc):not(i)' );
+		$this->kit_size( 'dock_gap', esc_html__( 'فاصلهٔ متن تا دکمه‌ها', 'cnckaran-core' ), $root, '--ck-he-say-gap: {{SIZE}}px;', [ 0, 50 ], [ 'size_units' => [ 'px' ] ] );
 		$this->kit_size( 'dock_bottom', esc_html__( 'فاصله از پایین قاب', 'cnckaran-core' ), $root, '--ck-he-bottom: {{SIZE}}px;', [ 0, 100 ], [ 'size_units' => [ 'px' ] ] );
 		$this->end_controls_section();
 	}
 
 	private function register_hero_button_style( string $root ): void {
-		$button = $root . ' .ck-he__button';
+		$button = '{{WRAPPER}} :where(.ck-he) .ck-bt__box';
 
 		$this->style_section( 'section_style_button', esc_html__( 'دکمه‌ها', 'cnckaran-core' ) );
 		$this->kit_typography( 'button_typography', $button );
 		$this->kit_size( 'button_height', esc_html__( 'ارتفاع', 'cnckaran-core' ), $button, 'min-height: {{SIZE}}px;', [ 30, 90 ], [ 'size_units' => [ 'px' ] ] );
 		$this->kit_padding( 'button_padding', esc_html__( 'فاصلهٔ داخلی', 'cnckaran-core' ), $button );
 		$this->kit_radius( 'button_radius', $button );
-		$this->kit_size( 'buttons_gap', esc_html__( 'فاصلهٔ دو دکمه', 'cnckaran-core' ), $root . ' .ck-he__buttons', 'gap: {{SIZE}}px;', [ 0, 40 ], [ 'size_units' => [ 'px' ] ] );
-		$this->kit_size( 'button_icon_size', esc_html__( 'اندازهٔ آیکون', 'cnckaran-core' ), $root . ' .ck-he__button-icon', 'font-size: {{SIZE}}px;', [ 8, 50 ], [ 'size_units' => [ 'px' ] ] );
+		$this->kit_size( 'buttons_gap', esc_html__( 'فاصلهٔ دو دکمه', 'cnckaran-core' ), $root, '--ck-he-btn-gap: {{SIZE}}px;', [ 0, 40 ], [ 'size_units' => [ 'px' ] ] );
+		$this->kit_size( 'button_icon_size', esc_html__( 'اندازهٔ آیکون', 'cnckaran-core' ), '{{WRAPPER}} :where(.ck-he) .ck-bt__icon', 'font-size: {{SIZE}}px;', [ 8, 50 ], [ 'size_units' => [ 'px' ] ] );
 
-		foreach ( [ 'primary' => esc_html__( 'دکمهٔ اصلی', 'cnckaran-core' ), 'secondary' => esc_html__( 'دکمهٔ دوم', 'cnckaran-core' ) ] as $kind => $label ) {
-			$one = $root . ' .ck-he__button--' . $kind;
+		foreach ( [ 'primary' => [ 'solid', esc_html__( 'دکمهٔ سفید', 'cnckaran-core' ) ], 'secondary' => [ 'ghost', esc_html__( 'دکمهٔ شیشه‌ای', 'cnckaran-core' ) ] ] as $kind => [ $look, $label ] ) {
+			$one = '{{WRAPPER}} :where(.ck-he .ck-bt--' . $look . ') .ck-bt__box';
 			$this->kit_heading( 'heading_' . $kind, $label );
 			$build = function ( string $selector ) use ( $kind ): callable {
 				return function ( string $suffix ) use ( $selector, $kind ) {
 					$this->kit_color( $kind . '_color' . $suffix, esc_html__( 'رنگ متن', 'cnckaran-core' ), $selector );
 					$this->kit_background( $kind . '_bg' . $suffix, $selector );
-					$this->kit_color( $kind . '_ring' . $suffix, esc_html__( 'رنگ خط دور', 'cnckaran-core' ), $selector, '--ck-he-ring: {{VALUE}};' );
+					$this->kit_color( $kind . '_ring' . $suffix, esc_html__( 'رنگ خط دور', 'cnckaran-core' ), $selector, '--ck-bt-ring: {{VALUE}};' );
 				};
 			};
 			$this->kit_states( $kind . '_tabs', [
@@ -139,31 +145,9 @@ trait Style_Controls {
 	}
 
 	private function register_list_style( string $root ): void {
-		$way  = $root . ' .ck-he__way';
-		$icon = $root . ' .ck-he__way-icon';
-
 		$this->style_section( 'section_style_list', esc_html__( 'فهرست راه‌ها', 'cnckaran-core' ) );
-		$this->kit_size( 'list_width', esc_html__( 'عرض فهرست (دسکتاپ و تبلت)', 'cnckaran-core' ), $root, '--ck-he-list-w: {{SIZE}}{{UNIT}};', [ 200, 800 ] );
-		$this->kit_color( 'list_line', esc_html__( 'خط بین سطرها', 'cnckaran-core' ), $root, '--ck-he-list-line: {{VALUE}};' );
-		$this->kit_typography( 'list_title_typography', $root . ' .ck-he__way-title' );
-		$this->kit_color( 'list_title_color', esc_html__( 'رنگ عنوان', 'cnckaran-core' ), $root . ' .ck-he__way-title' );
-		$this->kit_typography( 'list_text_typography', $root . ' .ck-he__way-text' );
-		$this->kit_color( 'list_text_color', esc_html__( 'رنگ توضیح', 'cnckaran-core' ), $root . ' .ck-he__way-text' );
-		$this->kit_color( 'list_arrow_color', esc_html__( 'رنگ فلش', 'cnckaran-core' ), $root . ' .ck-he__way-arrow' );
-		$this->kit_heading( 'heading_list_icon', esc_html__( 'آیکون', 'cnckaran-core' ) );
-		$this->kit_size( 'list_icon_box', esc_html__( 'اندازهٔ قاب', 'cnckaran-core' ), $root, '--ck-he-chip: {{SIZE}}px;', [ 20, 120 ], [ 'size_units' => [ 'px' ] ] );
-		$this->kit_size( 'list_icon_size', esc_html__( 'اندازهٔ آیکون', 'cnckaran-core' ), $icon, 'font-size: {{SIZE}}px;', [ 8, 80 ], [ 'size_units' => [ 'px' ] ] );
-		$this->kit_radius( 'list_icon_radius', $icon );
-		$this->kit_states( 'list_icon_tabs', [
-			'normal' => [ esc_html__( 'عادی', 'cnckaran-core' ), function () use ( $icon ) {
-				$this->kit_color( 'list_icon_color', esc_html__( 'رنگ آیکون', 'cnckaran-core' ), $icon );
-				$this->kit_color( 'list_icon_bg', esc_html__( 'پس‌زمینه', 'cnckaran-core' ), $icon, 'background-color: {{VALUE}};' );
-			} ],
-			'hover'  => [ esc_html__( 'هاور', 'cnckaran-core' ), function () use ( $way ) {
-				$this->kit_color( 'list_icon_color_hover', esc_html__( 'رنگ آیکون', 'cnckaran-core' ), $way . ':hover .ck-he__way-icon' );
-				$this->kit_color( 'list_icon_bg_hover', esc_html__( 'پس‌زمینه', 'cnckaran-core' ), $way . ':hover .ck-he__way-icon', 'background-color: {{VALUE}};' );
-			} ],
-		] );
+		$this->kit_size( 'list_width', esc_html__( 'عرض ستون کناری (دسکتاپ و تبلت)', 'cnckaran-core' ), $root, '--ck-he-list-w: {{SIZE}}{{UNIT}};', [ 200, 800 ] );
+		$this->list_look( '{{WRAPPER}} :where(.ck-he)', $root );
 		$this->end_controls_section();
 	}
 

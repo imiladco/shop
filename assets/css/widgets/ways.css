@@ -1,0 +1,87 @@
+/**
+ * فهرست راه‌ها. همهٔ رنگ‌ها از رنگ متن اطراف ساخته می‌شوند، پس روی آبی سفید و
+ * روی زمینهٔ روشن تیره است. اندازه‌ها را هیرو با متغیرهای --ck-wy-* کوچک می‌کند.
+ */
+
+.ck-wy.ck-wy {
+	display: grid;
+	grid-auto-rows: 1fr;
+	box-sizing: border-box;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-wy .ck-wy__item {
+	margin: 0;
+}
+
+.ck-wy .ck-wy__item + .ck-wy__item {
+	border-top: 1px solid var(--ck-wy-line, color-mix(in srgb, currentColor 18%, transparent));
+}
+
+.ck-wy .ck-wy__way {
+	display: grid;
+	grid-template-columns: var(--ck-wy-cols, auto minmax(0, 1fr) 20px);
+	align-items: center;
+	gap: var(--ck-wy-gap, 20px);
+	box-sizing: border-box;
+	height: 100%;
+	min-height: var(--ck-wy-row, 92px);
+	border-radius: 12px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.ck-wy .ck-wy__icon {
+	box-sizing: border-box;
+	width: var(--ck-wy-chip, 60px);
+	height: var(--ck-wy-chip, 60px);
+	border-radius: var(--ck-wy-chip-r, 18px);
+	background-color: color-mix(in srgb, currentColor 14%, transparent);
+	font-size: var(--ck-wy-icon, 28px);
+	transition: background-color 0.25s, color 0.25s;
+}
+
+.ck-wy .ck-wy__title {
+	display: block;
+	font-size: var(--ck-wy-title, 20px);
+	font-weight: 800;
+	line-height: var(--ck-wy-title-lh, 1.7);
+}
+
+.ck-wy .ck-wy__text {
+	display: var(--ck-wy-text-show, block);
+	color: color-mix(in srgb, currentColor 82%, transparent);
+	font-size: var(--ck-wy-text, 14.5px);
+	line-height: var(--ck-wy-text-lh, 26px);
+}
+
+.ck-wy .ck-wy__arrow {
+	display: var(--ck-wy-arrow, inline-flex);
+	font-size: 20px;
+	opacity: 0.6;
+	transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+
+.ck-wy a.ck-wy__way:hover .ck-wy__icon {
+	background-color: var(--ck-wy-hover, var(--ck-brand));
+	color: var(--ck-wy-hover-ink, #fff);
+}
+
+.ck-wy a.ck-wy__way:hover .ck-wy__arrow {
+	opacity: 1;
+	translate: -4px;
+}
+
+.ck-wy a.ck-wy__way:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-wy * {
+		transition: none !important;
+	}
+}

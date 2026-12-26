@@ -34,7 +34,9 @@ function page( html, scripts, { width = 1200, height = 560, reduced = false, sma
 }
 
 const HERO = [ 'shape', 'widgets/hero' ];
-const PHOTOS = { slides: [ { form: 'dovetail', image: { id: 1, url: 'x' }, line_1: 'یک', line_2: 'دو' }, { form: 'plate', line_1: 'سه', line_2: 'چهار' }, { form: 'flange', image: { id: 2, url: 'x' }, line_2: 'پنج' } ] };
+const PHOTOS = { slides: [ { form: 'dovetail', image: { id: 1, url: 'x' } }, { form: 'plate' }, { form: 'flange', image: { id: 2, url: 'x' } } ] };
+const TITLE = '<div class="e-con"><div class="e-con ck-he-part"><h2 class="ck-ht"><span class="ck-ht__line"><span>یک</span></span> <span class="ck-ht__line"><span>دو</span></span></h2></div><div class="e-con ck-he-foot">متن</div></div>';
+const hero = ( settings, count = settings.slides.length ) => widget( 'Hero\\Hero', settings, Array( count ).fill( TITLE ) );
 
 const tests = {
 	'shape: a square with sharp corners, grown by 5'() {
@@ -46,24 +48,24 @@ const tests = {
 	},
 
 	'hero: cuts the part, the photo and every slide shape'() {
-		const t = page( widget( 'Hero\\Hero', PHOTOS ), HERO, { reduced: true } );
+		const t = page( hero( PHOTOS ), HERO, { reduced: true } );
 		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-ready' ) );
-		const hero = t.q( '.ck-he' ).ckHero;
+		const it = t.q( '.ck-he' ).ckHero;
 		const commands = new Set();
 		for ( let i = 0; i < 3; i++ ) {
-			hero.show( i );
-			const clip = t.q( '.ck-he__seat' ).style.clipPath || hero.seat.getAttribute( 'style' ) || '';
+			it.show( i );
+			const clip = t.q( '.ck-he__seat' ).style.clipPath || it.seat.getAttribute( 'style' ) || '';
 			assert.ok( ! /NaN/.test( clip ) );
 		}
 		[ 'dovetail', 'flange', 'octagon' ].forEach( ( form ) => {
 			let path = '';
 			const clip = t.w.cnckaranShape.clip;
 			t.w.cnckaranShape.clip = ( pts, holes ) => { path = clip( pts, holes ); return path; };
-			hero.form = form;
+			it.form = form;
 			t.q( '.ck-he__stage' ).dataset.form = form;
 			const seen = [];
 			t.w.cnckaranShape.clip = ( pts, holes ) => { seen.push( clip( pts, holes ).replace( /[^MLCZ]/g, '' ) ); return ''; };
-			hero.draw();
+			it.draw();
 			t.w.cnckaranShape.clip = clip;
 			commands.add( seen[ 1 ] );
 		} );
@@ -71,7 +73,7 @@ const tests = {
 	},
 
 	async 'hero: paging, photo kept by a slide without one, wrap around'() {
-		const t = page( widget( 'Hero\\Hero', PHOTOS ), HERO );
+		const t = page( hero( PHOTOS ), HERO );
 		const on = ( s ) => t.all( s ).findIndex( ( e ) => e.classList.contains( 'is-on' ) );
 		assert.equal( t.q( '.ck-he' ).classList.contains( 'is-held' ), false );
 		t.q( '[data-turn="1"]' ).click();
@@ -79,7 +81,7 @@ const tests = {
 		assert.equal( on( '.ck-he__img' ), 0, 'the blue slide keeps the first photo behind it' );
 		assert.ok( t.q( '.ck-he__stage' ).classList.contains( 'is-full' ) );
 		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-held' ), 'a click stops the autoplay' );
-		assert.equal( t.q( '.ck-he__dock' ).getAttribute( 'aria-live' ), 'polite' );
+		assert.equal( t.q( '.ck-he__slides' ).getAttribute( 'aria-live' ), 'polite' );
 		t.q( '[data-turn="1"]' ).click();
 		assert.equal( on( '.ck-he__img' ), 1 );
 		t.q( '[data-turn="1"]' ).click(); // فلنج → زبانه: از صفحهٔ کامل رد می‌شود
@@ -91,7 +93,7 @@ const tests = {
 	},
 
 	'hero: the clock turns the page, keyboard follows RTL, reduced motion waits'() {
-		const t = page( widget( 'Hero\\Hero', PHOTOS ), HERO );
+		const t = page( hero( PHOTOS ), HERO );
 		t.q( '.ck-he__clock' ).dispatchEvent( new t.w.Event( 'animationend' ) );
 		assert.equal( t.q( '.ck-he' ).ckHero.at, 1 );
 		assert.ok( ! t.q( '.ck-he' ).classList.contains( 'is-held' ) );
@@ -100,14 +102,22 @@ const tests = {
 		t.q( '[data-play]' ).click();
 		assert.ok( ! t.q( '.ck-he' ).classList.contains( 'is-held' ) );
 
-		const calm = page( widget( 'Hero\\Hero', PHOTOS ), HERO, { reduced: true } );
+		const calm = page( hero( PHOTOS ), HERO, { reduced: true } );
 		assert.ok( calm.q( '.ck-he' ).classList.contains( 'is-held' ) );
 		assert.equal( calm.q( '[data-play]' ).getAttribute( 'aria-label' ), 'پخش خودکار' );
 	},
 
 	'hero: one slide and no pager still draws'() {
-		const t = page( widget( 'Hero\\Hero', { slides: [ { form: 'octagon', line_2: 'تنها' } ] } ), HERO );
+		const t = page( hero( { slides: [ { form: 'octagon' } ] } ), HERO );
 		assert.ok( t.q( '.ck-he' ).classList.contains( 'is-ready' ) );
+	},
+
+	'hero: titles inside the containers are fitted, empty slides are fine'() {
+		const t = page( hero( PHOTOS, 2 ), HERO, { width: 1150 } );
+		const wide = t.all( '.ck-ht' ).map( ( e ) => e.style.getPropertyValue( '--fit' ) );
+		assert.deepEqual( wide, [ '1.000', '1.000' ] );
+		const small = page( hero( PHOTOS ), HERO, { width: 300 } ); // متن ۲۰۰ پیکسلی در قطعهٔ کوچک
+		assert.deepEqual( small.all( '.ck-ht' ).map( ( e ) => Number( e.style.getPropertyValue( '--fit' ) ) < 1 ), [ true, false, true ], 'the full blue slide has room to spare' );
 	},
 
 	'joint: tool paths, spark and the wrapped widget'() {

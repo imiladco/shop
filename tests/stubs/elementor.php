@@ -130,8 +130,16 @@ namespace Elementor\Modules\NestedElements\Base;
 /** ویجت تودرتو: فرزندان (کانتینرها) را تست با children می‌دهد */
 abstract class Widget_Nested_Base extends \Elementor\Widget_Base {
 	public $children = [];
+	public $data = [];
+	public function __construct( $data = [], $args = null ) { $this->data = $data; }
+	protected function get_initial_config() { return [ 'defaults' => [ 'elements' => $this->get_default_children_elements(), 'repeater_title_setting' => $this->get_default_repeater_title_setting_key() ] ]; }
+	public function config_public() { return $this->get_initial_config(); }
 	public function get_children() { return $this->children; }
 	public function print_child( $index ) {
 		if ( isset( $this->children[ $index ] ) ) { $this->children[ $index ]->print_element(); }
 	}
 }
+
+namespace Elementor\Modules\NestedElements\Controls;
+
+class Control_Nested_Repeater { const CONTROL_TYPE = 'nested-elements-repeater'; }

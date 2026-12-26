@@ -1,0 +1,10 @@
+section_title
+line_1
+line_2
+title_tag
+section_style_title
+size
+ratio
+typography
+color
+color_1

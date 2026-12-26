@@ -1,0 +1,26 @@
+/**
+ * عنوان هیرو. --u و --fit را هیرو می‌دهد (پیکسل طرح و کوچک‌سازی عنوان بلند)؛
+ * بیرون از هیرو اندازه از عرض صفحه می‌آید.
+ */
+
+.ck-ht.ck-ht {
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font-size: calc(var(--ck-he-title, 84) * var(--u, clamp(0.4px, 100vw / 1350, 0.85px)) * var(--fit, 1));
+	font-weight: 900;
+	line-height: 1.28;
+}
+
+.ck-ht .ck-ht__line {
+	display: block;
+}
+
+.ck-ht .ck-ht__line > span {
+	display: inline-block;
+}
+
+.ck-ht:not(.is-single) .ck-ht__line:first-child {
+	min-height: 1.314em;
+	font-size: calc(1em * var(--ck-he-line1, 0.7));
+}

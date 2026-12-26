@@ -14,7 +14,6 @@
 	var S = window.cnckaranShape;
 	var CORNER = 1150; // عرض طرح
 	var SMALL = 608;
-	var MEDIUM = 868;
 
 	function media( query ) {
 		return !! ( window.matchMedia && window.matchMedia( query ).matches );
@@ -89,14 +88,13 @@
 		this.seat = el.querySelector( '.ck-he__seat' );
 		this.face = this.seat.firstElementChild;
 		this.trim = el.querySelectorAll( '.ck-he__trim i' );
-		this.dock = el.querySelector( '.ck-he__dock' );
+		this.box = el.querySelector( '.ck-he__slides' );
 		this.probe = el.querySelector( '.ck-he__probe' );
 		this.pager = el.querySelector( '.ck-he__pager' );
 		this.clock = el.querySelector( '.ck-he__clock' );
 		this.play = el.querySelector( '[data-play]' );
 		this.dots = Array.from( el.querySelectorAll( '[data-to]' ) );
-		this.slides = Array.from( el.querySelectorAll( '.ck-he__slide' ) );
-		this.says = Array.from( el.querySelectorAll( '.ck-he__say' ) );
+		this.slides = Array.from( this.box.children );
 		this.images = Array.from( el.querySelectorAll( '.ck-he__img' ) );
 		try {
 			this.cfg = JSON.parse( el.getAttribute( 'data-ck-he' ) );
@@ -146,11 +144,11 @@
 
 		var radius = this.number( this.probe, 'width', 28 ), space = this.number( this.probe, 'height', 10 );
 		var scale = this.number( this.probe && this.probe.firstElementChild, 'width', 100 ) / 100;
-		var small = W <= SMALL, medium = W <= MEDIUM;
+		var small = W <= SMALL;
 		var k = Math.min(
 			Math.min( 1, small ? W / 715 : W / CORNER + 0.1 ) * scale,
 			( W - 12 ) / 625,
-			Math.max( 0.2, ( H - this.dock.offsetHeight - ( small ? 16 : medium ? 34 : 56 ) ) / 350 )
+			Math.max( 0.2, ( H - this.footSpace( H ) - ( small ? 16 : 20 ) ) / 350 )
 		);
 		var gap = space / 2 * ( 1 + k ), R = Math.max( Math.min( 18, radius ), radius * k );
 		var plate = this.stage.dataset.form === 'plate';
@@ -178,26 +176,35 @@
 		this.fitTitles( W, k, small );
 	};
 
+	/** بلندترین «متن و دکمه‌ها» از پایین قاب؛ قطعه نباید رویش بیفتد */
+	Hero.prototype.footSpace = function ( H ) {
+		var space = 0;
+		this.box.querySelectorAll( '.ck-he-foot' ).forEach( function ( foot ) {
+			if ( foot.offsetHeight && getComputedStyle( foot ).position === 'absolute' ) {
+				space = Math.max( space, H - foot.offsetTop );
+			}
+		} );
+		return Math.min( space, H * 0.7 );
+	};
+
 	/** عنوانی که از قطعه بیرون می‌زند کوچک می‌شود؛ عنوان کوتاه دست نمی‌خورد */
 	Hero.prototype.fitTitles = function ( W, k, small ) {
 		this.slides.forEach( function ( slide ) {
-			var title = slide.querySelector( '.ck-he__title' );
-			if ( ! title ) {
-				return;
-			}
-			title.style.setProperty( '--fit', 1 );
 			var full = W / k - 96;
-			var room = ROOM[ slide.dataset.form ] || [ slide.querySelector( '.ck-he__list' ) && ! small ? full / 2 : full ];
-			var lines = title.querySelectorAll( '.ck-he__line' );
-			var fit = 1;
-			lines.forEach( function ( line, i ) {
-				var width = line.firstElementChild.offsetWidth / k;
-				var space = 1 === lines.length || room.length < 2 ? room[ room.length - 1 ] : room[ i ];
-				if ( width > space ) {
-					fit = Math.min( fit, space / width );
-				}
+			var room = ROOM[ slide.dataset.form ] || [ slide.querySelector( '.ck-he-side' ) && ! small ? full / 2 : full ];
+			slide.querySelectorAll( '.ck-ht' ).forEach( function ( title ) {
+				title.style.setProperty( '--fit', 1 );
+				var lines = title.querySelectorAll( '.ck-ht__line' );
+				var fit = 1;
+				lines.forEach( function ( line, i ) {
+					var width = line.firstElementChild.offsetWidth / k;
+					var space = 1 === lines.length || room.length < 2 ? room[ room.length - 1 ] : room[ i ];
+					if ( width > space ) {
+						fit = Math.min( fit, space / width );
+					}
+				} );
+				title.style.setProperty( '--fit', Math.max( 0.3, fit ).toFixed( 3 ) );
 			} );
-			title.style.setProperty( '--fit', Math.max( 0.3, fit ).toFixed( 3 ) );
 		} );
 	};
 
@@ -228,14 +235,25 @@
 			}
 			self.redraw();
 		} );
-		[ this.stage, this.dock, this.probe, this.probe && this.probe.firstElementChild ].forEach( function ( node ) {
+		[ this.stage, this.probe, this.probe && this.probe.firstElementChild ].forEach( function ( node ) {
 			if ( node ) {
 				self.sizes.observe( node );
 			}
 		} );
+		this.watchContent();
 		if ( document.fonts && document.fonts.ready ) {
 			document.fonts.ready.then( function () {
 				self.redraw();
+			} );
+		}
+	};
+
+	/** متن پایین هر اسلاید؛ ویرایشگر با هر تغییر محتوا دوباره صدایش می‌زند و عنوان‌ها را هم می‌خواهد */
+	Hero.prototype.watchContent = function ( titles ) {
+		var sizes = this.sizes;
+		if ( sizes ) {
+			this.box.querySelectorAll( '.ck-he-foot' + ( titles ? ', .ck-ht__line > span' : '' ) ).forEach( function ( node ) {
+				sizes.observe( node );
 			} );
 		}
 	};
@@ -272,7 +290,7 @@
 				dot.removeAttribute( 'aria-current' );
 			}
 		} );
-		this.slides.concat( this.says ).forEach( function ( node ) {
+		this.slides.forEach( function ( node ) {
 			node.classList.remove( 'is-on' );
 		} );
 		this.restartClock();
@@ -299,7 +317,6 @@
 			} );
 		}
 		this.slides[ this.at ].classList.add( 'is-on' );
-		this.says[ this.at ].classList.add( 'is-on' );
 	};
 
 	/* ---------- پخش ---------- */
@@ -314,7 +331,7 @@
 
 	Hero.prototype.hold = function ( held ) {
 		this.el.classList.toggle( 'is-held', held );
-		this.dock.setAttribute( 'aria-live', held ? 'polite' : 'off' );
+		this.box.setAttribute( 'aria-live', held ? 'polite' : 'off' );
 		if ( this.play ) {
 			this.play.setAttribute( 'aria-label', this.play.getAttribute( held ? 'data-start' : 'data-stop' ) );
 		}
@@ -431,6 +448,30 @@
 				super.onInit( ...args );
 				this.hero = init( this.$element[ 0 ] )[ 0 ];
 				this.open();
+				this.follow();
+			}
+			/** کانتینر و ویجت‌های داخل اسلاید بعد از خود هیرو می‌رسند و جدا عوض می‌شوند */
+			follow() {
+				var hero = this.hero, wait = 0;
+				if ( ! hero || ! window.MutationObserver ) {
+					return;
+				}
+				this.watch = new window.MutationObserver( function () {
+					clearTimeout( wait );
+					wait = setTimeout( function () {
+						if ( hero.el.isConnected ) {
+							hero.watchContent( true );
+							hero.redraw();
+						}
+					}, 60 );
+				} );
+				this.watch.observe( hero.box, { childList: true, subtree: true } );
+			}
+			onDestroy() {
+				if ( this.watch ) {
+					this.watch.disconnect();
+				}
+				super.onDestroy();
 			}
 			onEditSettingsChange( name ) {
 				if ( 'activeItemIndex' === name ) {

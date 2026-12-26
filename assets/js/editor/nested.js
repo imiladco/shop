@@ -1,12 +1,15 @@
 /**
- * ویرایشگر المنتور: ثبت «سکشن دوتکه» و «سکشن برند» به‌عنوان عنصر تودرتو،
- * تا کانتینرهایشان ساخته شوند و هرکدام داخل اسلات هم‌شماره بنشینند.
+ * ویرایشگر المنتور: ثبت هیرو، «سکشن دوتکه» و «سکشن برند» به‌عنوان عنصر
+ * تودرتو، تا کانتینرهایشان ساخته شوند و هرکدام داخل اسلات هم‌شماره بنشینند.
+ *
+ * اسلایدهای هیرو کم و زیاد و جابه‌جا هم می‌شوند؛ آن کار را خود المنتور روی
+ * کانتینرها انجام می‌دهد و settle() فقط جایشان را روی صفحه درست می‌کند.
  */
 ( function () {
 	'use strict';
 
 	/** نام ویجت => کلاس جای کانتینرها */
-	var TYPES = { 'cnckaran-joint': '.ck-jo__slot', 'cnckaran-identity': '.ck-id__slot' };
+	var TYPES = { 'cnckaran-hero': '.ck-he__slide', 'cnckaran-joint': '.ck-jo__slot', 'cnckaran-identity': '.ck-id__slot' };
 
 	var done = false;
 
@@ -42,6 +45,52 @@
 						}
 					} );
 					$body.append( buffer );
+				}
+
+				/** «افزودن اسلاید» کانتینر خالی می‌فرستد؛ با محتوای آماده شروع شود */
+				addElement( data, options ) {
+					var blank = this.model.config.defaults.ck_blank;
+					if ( blank && data && ! ( data instanceof window.Backbone.Model ) && ! data.settings && ! data.elements ) {
+						data = Object.assign( fresh( blank ), data );
+						data.settings._title = data._title || data.settings._title;
+					}
+					return super.addElement( data, options );
+				}
+
+				onAddChild( ...args ) {
+					if ( super.onAddChild ) {
+						super.onAddChild( ...args );
+					}
+					this.settle();
+				}
+
+				onRemoveChild( ...args ) {
+					if ( super.onRemoveChild ) {
+						super.onRemoveChild( ...args );
+					}
+					this.settle();
+				}
+
+				/** هر کانتینر در اسلات هم‌شمارهٔ مدلش؛ ترتیب نماها هم همان، چون المنتور با شماره پیدایشان می‌کند */
+				settle() {
+					if ( this.isBuffering || ! this.collection || this.isDestroyed ) {
+						return;
+					}
+					var slots = this.$el.find( slot ), views = {}, children = this.children;
+					this.collection.each( function ( model, i ) {
+						var view = children.findByModel( model );
+						if ( ! view ) {
+							return;
+						}
+						view._index = i;
+						views[ view.cid ] = view;
+						if ( slots[ i ] && view.el.parentNode !== slots[ i ] ) {
+							slots[ i ].appendChild( view.el );
+						}
+					} );
+					if ( Object.keys( views ).length === children.length ) {
+						children._views = views;
+					}
 				}
 			} : null;
 

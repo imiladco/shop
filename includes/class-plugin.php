@@ -41,6 +41,19 @@ final class Plugin {
 		( new Widgets_Manager() )->hook();
 		Widgets\Product_Slider\Rest::hook();
 		Widgets\Product_Slider\Listing_Styles::hook();
+		add_action( 'init', [ self::class, 'refresh_css' ], 99 );
+	}
+
+	/** CSS ساختهٔ المنتور انتخابگرهای ویجت‌ها را در خود دارد؛ با هر نسخهٔ تازه یک بار از نو ساخته شود */
+	public static function refresh_css(): void {
+		if ( CNCKARAN_CORE_VERSION === get_option( 'cnckaran_core_version' ) ) {
+			return;
+		}
+		update_option( 'cnckaran_core_version', CNCKARAN_CORE_VERSION );
+		$files = \Elementor\Plugin::$instance->files_manager ?? null;
+		if ( $files && method_exists( $files, 'clear_cache' ) ) {
+			$files->clear_cache();
+		}
 	}
 
 	public function load_textdomain(): void {
