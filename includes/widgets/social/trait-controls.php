@@ -1,6 +1,7 @@
 <?php
 namespace Cnckaran_Core\Widgets\Social;
 
+use Cnckaran_Core\Site\Bind;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
 
@@ -25,6 +26,12 @@ trait Controls {
 				Config::ICONS => esc_html__( 'فقط آیکون', 'cnckaran-core' ),
 			],
 		] );
+
+		$this->add_control( 'source', Bind::control( [
+			'chats' => esc_html__( 'تنظیمات سایت: راه‌های گفتگو', 'cnckaran-core' ),
+			'pages' => esc_html__( 'تنظیمات سایت: کانال‌ها و صفحه‌ها', 'cnckaran-core' ),
+		] ) );
+		$manual = Bind::manual();
 
 		$item = new Repeater();
 		$item->add_control( 'network', [
@@ -58,6 +65,7 @@ trait Controls {
 			'label'       => esc_html__( 'فهرست', 'cnckaran-core' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $item->get_controls(),
+			'condition'   => $manual,
 			'title_field' => '{{{ item_text || network }}}',
 			'default'     => [ [ 'network' => 'whatsapp' ], [ 'network' => 'telegram' ], [ 'network' => 'rubika' ], [ 'network' => 'bale' ] ],
 		] );
@@ -65,6 +73,7 @@ trait Controls {
 			'label'       => esc_html__( 'پیام آمادهٔ واتساپ', 'cnckaran-core' ),
 			'type'        => Controls_Manager::TEXT,
 			'label_block' => true,
+			'condition'   => $manual,
 			'description' => esc_html__( 'فقط وقتی برای واتساپ شماره نوشته‌اید، نه لینک کامل.', 'cnckaran-core' ),
 		] );
 		$this->add_control( 'new_tab', [

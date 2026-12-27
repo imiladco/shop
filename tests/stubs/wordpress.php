@@ -60,6 +60,10 @@ function get_the_ID() { return $GLOBALS['wp_the_id']; }
 function get_queried_object() { return $GLOBALS['wp_queried']; }
 function esc_url( $url, $protocols = null ) { return preg_match( '#^(https?:)?//|^/|^\?|^\#|^(tel|mailto|sms|geo):#', (string) $url ) ? esc_attr( $url ) : ''; }
 function sanitize_key( $k ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) ); }
+function sanitize_text_field( $v ) { return trim( preg_replace( '/\s+/', ' ', strip_tags( (string) $v ) ) ); }
+function sanitize_textarea_field( $v ) { return trim( strip_tags( (string) $v ) ); }
+function get_site_icon_url( $size = 512 ) { return ""; }
+function sanitize_email( $v ) { return filter_var( $v, FILTER_VALIDATE_EMAIL ) ? $v : ''; }
 function sanitize_html_class( $class ) { return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $class ); }
 function wc_get_page_permalink( $p ) { return 'https://shop.test/shop/'; }
 function get_option( $name, $default = false ) { return $GLOBALS['wp_options'][ $name ] ?? $default; }
@@ -256,6 +260,7 @@ function wp_strip_all_tags( $text ) { return trim( strip_tags( (string) $text ) 
 function number_format_i18n( $n ) { return (string) $n; }
 
 function wp_reset_test_state(): void {
+	\Cnckaran_Core\Site\Store::flush();
 	$GLOBALS['wp_post_types'] = [];
 	$GLOBALS['wp_is'] = [];
 	$GLOBALS['wp_users'] = [];
@@ -313,7 +318,7 @@ function wp_reset_test_state(): void {
 	$GLOBALS['wp_term_data'] = [];
 	$GLOBALS['wp_term_meta'] = [];
 }
-function esc_url_raw( $u ) { return (string) $u; }
+function esc_url_raw( $u, $protocols = null ) { return $protocols && ! preg_match( '~^(' . implode( '|', $protocols ) . '):~i', (string) $u ) ? '' : (string) $u; }
 function maybe_unserialize( $v ) { return is_string( $v ) && false !== ( $u = @unserialize( $v ) ) ? $u : $v; }
 function wp_kses_post( $h ) { return strip_tags( (string) $h, '<p><br><strong><b><em><i><a><ul><ol><li><span>' ); }
 function get_comments_number( $p = 0 ) { $id = is_object( $p ) ? $p->ID : (int) $p; return count( array_filter( $GLOBALS['wp_comments'] ?? [], function ( $c ) use ( $id ) { return (int) $c->comment_post_ID === $id && '1' === (string) $c->comment_approved; } ) ); }

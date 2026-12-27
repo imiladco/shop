@@ -3,6 +3,7 @@ namespace Cnckaran_Core\Widgets\Site_Header;
 
 use Cnckaran_Core\Support\Icons;
 use Cnckaran_Core\Support\Terms;
+use Cnckaran_Core\Site\Bind;
 use Cnckaran_Core\Widgets\Social\Networks;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
@@ -193,7 +194,8 @@ trait Content_Controls {
 
 	private function contact_controls(): void {
 		$this->start_controls_section( 'section_contact', [ 'label' => esc_html__( 'راه‌های تماس', 'cnckaran-core' ) ] );
-		$this->text_control( 'whatsapp', esc_html__( 'شمارهٔ واتساپ', 'cnckaran-core' ), '', [ 'description' => esc_html__( 'پنجرهٔ استعلام، فرم تماس و راهنمای جستجو پیامشان را به این شماره می‌فرستند. خالی = هر سه پنهان.', 'cnckaran-core' ) ] );
+		$this->add_control( 'source', Bind::control( [ 'site' => esc_html__( 'تنظیمات سایت', 'cnckaran-core' ) ] ) );
+		$this->text_control( 'whatsapp', esc_html__( 'شمارهٔ واتساپ', 'cnckaran-core' ), '', [ 'condition' => Bind::manual(), 'description' => esc_html__( 'پنجرهٔ استعلام، فرم تماس و راهنمای جستجو پیامشان را به این شماره می‌فرستند. خالی = هر سه پنهان.', 'cnckaran-core' ) ] );
 		$this->switch_control( 'show_call_form', esc_html__( 'فرم «ما زنگ می‌زنیم»', 'cnckaran-core' ) );
 		$this->text_control( 'call_title', esc_html__( 'عنوان فرم', 'cnckaran-core' ), esc_html__( 'شماره بگذارید، ما زنگ می‌زنیم', 'cnckaran-core' ), [ 'condition' => [ 'show_call_form' => 'yes' ] ] );
 
@@ -204,6 +206,7 @@ trait Content_Controls {
 			'label'       => esc_html__( 'شماره‌ها', 'cnckaran-core' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $row->get_controls(),
+			'condition'   => Bind::manual(),
 			'title_field' => '{{{ phone_text }}}',
 			'default'     => [ [ 'phone_text' => '۰۲۱ ۰۰۰۰ ۰۰۰۱' ], [ 'phone_text' => '۰۲۱ ۰۰۰۰ ۰۰۰۲' ], [ 'phone_text' => '۰۹۱۲ ۰۰۰ ۰۰۰۰' ] ],
 		] );
@@ -215,6 +218,7 @@ trait Content_Controls {
 			'label'       => esc_html__( 'پیام‌رسان‌ها', 'cnckaran-core' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $row->get_controls(),
+			'condition'   => Bind::manual(),
 			'title_field' => '{{{ network }}}',
 			'default'     => [ [ 'network' => 'whatsapp' ], [ 'network' => 'telegram' ], [ 'network' => 'rubika' ], [ 'network' => 'bale' ] ],
 		] );

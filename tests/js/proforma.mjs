@@ -41,12 +41,10 @@ const tests = {
 		click( list );
 		assert.equal( list.href, 'https://wa.me/98?text=x' );
 	},
-	'without a number the quote dialog gets the same item, once'() {
-		const { a, size, click } = page( 'href="#quote" data-want="کولت ER32"', 2 );
-		size.value = '6';
+	'without WhatsApp the call link is left alone'() {
+		const { a, click } = page( 'href="tel:02166327131"' );
 		click( a );
-		click( a );
-		assert.equal( a.dataset.want, 'کولت ER32 ۶ میلی‌متر، ۲ عدد' );
+		assert.equal( a.href, 'tel:02166327131' );
 	},
 };
 

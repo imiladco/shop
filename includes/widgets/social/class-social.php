@@ -1,6 +1,7 @@
 <?php
 namespace Cnckaran_Core\Widgets\Social;
 
+use Cnckaran_Core\Site\Bind;
 use Cnckaran_Core\Support\Icons;
 use Cnckaran_Core\Widgets\Widget_Base;
 
@@ -44,7 +45,7 @@ class Social extends Widget_Base {
 
 	protected function render(): void {
 		$this->guard( function () {
-			$c     = Config::from_settings( $this->get_settings_for_display() );
+			$c     = Config::from_settings( Bind::social( $this->get_settings_for_display() ) );
 			$edit  = $this->is_edit_mode();
 			$icons = [];
 			$empty = 0;

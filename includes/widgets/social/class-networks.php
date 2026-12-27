@@ -44,6 +44,10 @@ final class Networks {
 		return self::LIST[ $key ][0] ?? '';
 	}
 
+	public static function pattern( string $key ): string {
+		return self::LIST[ $key ][1] ?? '';
+	}
+
 	/** @param string $message پیام آمادهٔ واتساپ */
 	public static function url( string $key, string $value, string $message = '' ): string {
 		$value = trim( $value );

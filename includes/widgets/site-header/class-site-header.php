@@ -1,6 +1,8 @@
 <?php
 namespace Cnckaran_Core\Widgets\Site_Header;
 
+use Cnckaran_Core\Site\Bind;
+use Cnckaran_Core\Site\Store;
 use Cnckaran_Core\Support\Responsive;
 use Cnckaran_Core\Widgets\Logo;
 use Cnckaran_Core\Widgets\Widget_Base;
@@ -55,7 +57,7 @@ class Site_Header extends Widget_Base {
 
 	protected function render(): void {
 		$this->guard( function () {
-			$s     = $this->get_settings_for_display();
+			$s     = Bind::header( $this->get_settings_for_display() );
 			$c     = Config::from_settings( $s );
 			$tally = Stock::tally( array_values( array_filter( array_column( $c->items, 'category' ) ) ), $c->new_term, $c->used_term );
 			$parts = [
@@ -172,6 +174,7 @@ class Site_Header extends Widget_Base {
 			'few'     => $c->few,
 			'search'  => Search::url(),
 			'chat'    => $c->whatsapp,
+			'says'    => [ 'quote' => Store::message( 'quote' ), 'craft' => Store::message( 'craft' ) ],
 			'ask'     => (string) ( $parts['buttons']['call']['attrs']['href'] ?? '' ),
 			'makes'   => $c->makes,
 			'samples' => $c->samples,

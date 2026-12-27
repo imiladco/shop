@@ -1,0 +1,991 @@
+/* صفحهٔ «تنظیمات سایت» در پیشخوان */
+.wrap.cks-wrap {
+	margin: 0 0 0 20px;
+}
+
+.cks {
+	--blue: #2447c6;
+	--navy: #0b1c4d;
+	--amber: #ffb21a;
+	--tint: #eef2ff;
+	--line: #e3e7f0;
+	--ink: #1a1d21;
+	--soft: #646c78;
+
+	max-width: 1280px;
+	padding: 24px 0 80px;
+	color: var(--ink);
+	font-family: cks, inherit;
+	font-size: 14px;
+	line-height: 1.7;
+}
+
+.cks *,
+.cks *::before {
+	box-sizing: border-box;
+}
+
+.cks :is(button, input, textarea, h1, h2, h3) {
+	font-family: inherit;
+}
+
+.cks :is(h1, h2, h3, p, ul, li) {
+	margin: 0;
+	padding: 0;
+}
+
+.cks [hidden] {
+	display: none !important;
+}
+
+.cks svg {
+	display: block;
+	width: 1em;
+	height: 1em;
+}
+
+.cks button {
+	cursor: pointer;
+}
+
+.cks :is(button, a, input, textarea):focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+}
+
+/* --- بالا ------------------------------------------------------------------ */
+
+.cks-top {
+	position: sticky;
+	top: 32px;
+	z-index: 20;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	padding: 18px 24px;
+	border-radius: 20px;
+	background: linear-gradient(250deg, #1b3a9e, var(--navy));
+	color: #fff;
+}
+
+.cks-top h1 {
+	color: inherit;
+	font-size: 22px;
+	font-weight: 900;
+	line-height: 1.5;
+}
+
+.cks-top p {
+	color: #c3cff7;
+	font-size: 13px;
+}
+
+.cks-save {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.cks-state {
+	color: #a9e5c3;
+	font-size: 13px;
+}
+
+.cks-state.is-dirty {
+	color: #ffd27a;
+}
+
+.cks-save .cks-reset {
+	color: #fff;
+}
+
+.cks-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: 13px;
+	background: var(--blue);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 800;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.2s, transform 0.2s, opacity 0.2s;
+}
+
+.cks-btn:hover {
+	background: #1b38a3;
+	color: #fff;
+}
+
+.cks-btn:active {
+	transform: scale(0.97);
+}
+
+.cks-btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.cks-save .cks-btn {
+	background: var(--amber);
+	color: var(--navy);
+}
+
+.cks-btn--soft {
+	background: var(--tint);
+	color: var(--blue);
+}
+
+.cks-btn--soft:hover {
+	background: #dfe6ff;
+	color: var(--blue);
+}
+
+.cks-reset {
+	padding: 4px 6px;
+	border: 0;
+	background: none;
+	color: var(--blue);
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+/* --- چسباندن هوشمند -------------------------------------------------------- */
+
+.cks-paste {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 16px 0;
+	padding: 10px 18px 10px 10px;
+	border: 1.5px dashed #b9c6f3;
+	border-radius: 20px;
+	background: #fff;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cks-paste:focus-within {
+	border-color: var(--blue);
+	border-style: solid;
+	box-shadow: 0 0 0 4px var(--tint);
+}
+
+.cks-paste i {
+	color: var(--amber);
+	font-size: 26px;
+}
+
+.cks-paste input,
+.cks-paste input:focus {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	font-size: 15px;
+}
+
+/* --- چیدمان ---------------------------------------------------------------- */
+
+.cks-body {
+	display: grid;
+	grid-template-columns: 208px minmax(0, 1fr) 320px;
+	align-items: start;
+	gap: 16px;
+}
+
+.cks-nav {
+	position: sticky;
+	top: 136px;
+	display: grid;
+	gap: 4px;
+}
+
+.cks-nav button {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 14px;
+	background: none;
+	color: var(--soft);
+	font-size: 14px;
+	font-weight: 700;
+	text-align: start;
+	transition: background 0.2s, color 0.2s;
+}
+
+.cks-nav i {
+	flex: none;
+	font-size: 21px;
+}
+
+.cks-nav button:hover {
+	background: #fff;
+	color: var(--ink);
+}
+
+.cks-nav [aria-current] {
+	background: #fff;
+	color: var(--blue);
+	box-shadow: 0 6px 18px -12px rgb(11 28 77 / 40%);
+}
+
+.cks-main-col {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+
+.cks-card {
+	display: grid;
+	gap: 14px;
+	padding: 22px;
+	border-radius: 20px;
+	background: #fff;
+	animation: cks-in 0.3s ease-out;
+}
+
+@keyframes cks-in {
+	from { opacity: 0; transform: translateY(6px); }
+}
+
+.cks-card h2 {
+	font-size: 17px;
+	font-weight: 900;
+}
+
+.cks-card header p,
+.cks small {
+	color: var(--soft);
+	font-size: 13px;
+}
+
+.cks-two {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 14px;
+}
+
+.cks-field {
+	display: grid;
+	align-content: start;
+	gap: 6px;
+}
+
+.cks-field > span {
+	font-weight: 700;
+}
+
+.cks :is(.cks-field, .cks-rows, .cks-hours) :is(input:not([type="checkbox"]), textarea) {
+	width: 100%;
+	min-height: 44px;
+	margin: 0;
+	padding: 8px 14px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: #fafbfe;
+	box-shadow: none;
+	color: var(--ink);
+	font-size: 14px;
+	line-height: 1.8;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.cks :is(.cks-field, .cks-rows, .cks-hours) :is(input:not([type="checkbox"]), textarea):focus {
+	border-color: var(--blue);
+	background: #fff;
+}
+
+.cks input.is-bad:not(:focus) {
+	border-color: #e0793a !important;
+	background: #fff6ef !important;
+}
+
+.cks [dir="ltr"] {
+	text-align: left;
+}
+
+/* --- ردیف‌ها ---------------------------------------------------------------- */
+
+.cks-rows {
+	display: grid;
+	gap: 8px;
+	list-style: none;
+}
+
+.cks-rows li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: #fff;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cks-rows li:hover {
+	border-color: #c8d3f6;
+}
+
+.cks-rows li.is-over {
+	border-color: var(--blue);
+	box-shadow: 0 0 0 3px var(--tint);
+}
+
+.cks-rows li.is-off > :is(input, .cks-badge, .cks-kind) {
+	opacity: 0.45;
+}
+
+.cks-rows li > input {
+	flex: 1 1 130px;
+	min-width: 0;
+}
+
+.cks-rows li > input.cks-main {
+	flex: 1.5 1 160px;
+	font-weight: 700;
+}
+
+.cks-grip,
+.cks-del {
+	flex: none;
+	padding: 6px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: #a9b0bd;
+	font-size: 18px;
+}
+
+.cks .cks-grip {
+	padding-inline: 2px;
+	cursor: grab;
+	touch-action: none;
+}
+
+.cks-del:hover {
+	background: #fdeeee;
+	color: #b3261e;
+}
+
+.cks-badge {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: var(--tint);
+	color: var(--blue);
+	font-size: 22px;
+}
+
+.cks-kind {
+	flex: none;
+	min-width: 40px;
+	color: var(--soft);
+	font-size: 12px;
+}
+
+.cks-wa {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0 10px;
+	border: 1px dashed #bcc4d2;
+	border-radius: 99px;
+	background: none;
+	color: var(--soft);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.cks-wa.is-on {
+	border: 1px solid transparent;
+	background: #e6f7ed;
+	color: #17703f;
+}
+
+.cks-wa svg {
+	font-size: 16px;
+}
+
+.cks-go {
+	flex: none;
+	padding: 6px;
+	color: var(--blue);
+	font-size: 18px;
+}
+
+.cks-switch {
+	position: relative;
+	flex: none;
+	width: 42px;
+	height: 24px;
+}
+
+.cks-switch input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.cks-switch i {
+	position: absolute;
+	inset: 0;
+	border-radius: 99px;
+	background: #ccd2dd;
+	pointer-events: none;
+	transition: background 0.2s;
+}
+
+.cks-switch i::before {
+	content: "";
+	position: absolute;
+	inset-block: 3px;
+	inset-inline-start: 3px;
+	width: 18px;
+	border-radius: 50%;
+	background: #fff;
+	transition: inset-inline-start 0.2s;
+}
+
+.cks-switch :checked + i {
+	background: var(--blue);
+}
+
+.cks-switch :checked + i::before {
+	inset-inline-start: 21px;
+}
+
+.cks-switch :focus-visible + i {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+}
+
+.cks-line {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.cks-empty {
+	padding: 18px;
+	border-radius: 14px;
+	background: #fafbfe;
+	color: var(--soft);
+	text-align: center;
+}
+
+.cks-more {
+	min-height: 44px;
+	border: 1.5px dashed #b9c6f3;
+	border-radius: 14px;
+	background: none;
+	color: var(--blue);
+	font-weight: 800;
+}
+
+.cks-more:hover {
+	background: var(--tint);
+}
+
+.cks-add {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	color: var(--soft);
+}
+
+.cks-add button {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border: 1px solid var(--line);
+	border-radius: 11px;
+	background: #fff;
+	color: var(--blue);
+	font-size: 19px;
+	transition: transform 0.2s, background 0.2s;
+}
+
+.cks-add button:hover {
+	background: var(--tint);
+	transform: translateY(-2px);
+}
+
+.cks-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.cks-chip {
+	min-height: 32px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--tint);
+	color: var(--blue);
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+.cks-chip:hover {
+	background: #dfe6ff;
+}
+
+.cks-hours {
+	display: grid;
+	gap: 4px;
+}
+
+.cks-hours > div {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 48px;
+}
+
+.cks-hours b {
+	width: 76px;
+}
+
+.cks-hours .is-off {
+	color: #9aa2af;
+}
+
+.cks .cks-hours input[type="time"] {
+	width: 118px;
+	direction: ltr;
+}
+
+/* --- اتصال ------------------------------------------------------------------ */
+
+.cks-uses {
+	display: grid;
+	gap: 8px;
+	list-style: none;
+}
+
+.cks-uses li {
+	display: flex;
+	gap: 10px;
+}
+
+.cks-uses i {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 7px;
+	background: #e6f7ed;
+	color: #17703f;
+}
+
+.cks-found {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 14px;
+	border-radius: 14px;
+	background: #fff7e6;
+}
+
+.cks-found p {
+	flex-basis: 100%;
+}
+
+.cks-post > a {
+	color: var(--ink);
+	font-weight: 800;
+}
+
+.cks-post ul {
+	margin-top: 6px;
+	border-radius: 14px;
+	background: #fafbfe;
+	list-style: none;
+}
+
+.cks-post li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 14px;
+	border-bottom: 1px solid #fff;
+}
+
+.cks-post li span {
+	width: 150px;
+}
+
+.cks-post code {
+	flex: 1;
+	overflow: hidden;
+	background: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cks-post em {
+	color: #a05a12;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+}
+
+.cks-post em.is-ok {
+	color: #17703f;
+}
+
+.cks-acts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.cks-load {
+	height: 90px;
+	border-radius: 14px;
+	background: linear-gradient(90deg, #f3f5fb 30%, #fafbfe 50%, #f3f5fb 70%) 0 / 300% 100%;
+	animation: cks-load 1.2s linear infinite;
+}
+
+@keyframes cks-load {
+	from { background-position: 100% 0; }
+	to { background-position: -50% 0; }
+}
+
+/* --- پیش‌نمایش --------------------------------------------------------------- */
+
+.cks-side {
+	position: sticky;
+	top: 136px;
+	display: grid;
+	gap: 16px;
+}
+
+.cks-phone {
+	overflow: hidden;
+	border: 6px solid #12161f;
+	border-radius: 32px;
+	background: #efe7dd;
+}
+
+.cks-phone header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px 10px;
+	background: #075e54;
+	color: #fff;
+}
+
+.cks-phone header > span {
+	font-size: 30px;
+}
+
+.cks-phone header b,
+.cks-phone header small {
+	display: block;
+	color: #fff;
+	text-align: start;
+	line-height: 1.5;
+}
+
+.cks-talk {
+	min-height: 300px;
+	padding: 16px 12px;
+}
+
+.cks-talk p {
+	padding: 10px 12px 6px;
+	border-radius: 14px 4px 14px 14px;
+	background: #dcf8c6;
+	font-size: 13px;
+	line-height: 1.9;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.cks-talk time {
+	display: block;
+	color: #6b8f5e;
+	font-size: 11px;
+	text-align: end;
+}
+
+.cks-look {
+	display: grid;
+	gap: 12px;
+	padding: 20px;
+	border-radius: 20px;
+	background: linear-gradient(160deg, #1b3a9e, var(--navy) 60%);
+	color: #fff;
+}
+
+.cks .cks-look small {
+	color: #c3cff7;
+}
+
+.cks-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+	gap: 8px;
+}
+
+.cks-tiles span,
+.cks-tels span,
+.cks-pills span {
+	display: grid;
+	justify-items: center;
+	gap: 4px;
+	padding: 10px 6px;
+	border-radius: 13px;
+	background: rgb(255 255 255 / 12%);
+	font-size: 12.5px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.cks-tiles i {
+	font-size: 26px;
+}
+
+.cks-tels {
+	display: grid;
+	gap: 6px;
+}
+
+.cks .cks-tels span {
+	background: none;
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+	font-size: 16px;
+	font-weight: 800;
+	text-align: center;
+}
+
+.cks-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.cks-pills span {
+	display: flex;
+	align-items: center;
+	padding: 8px 12px;
+	background: #fff;
+	color: var(--ink);
+}
+
+.cks-pills i {
+	color: var(--blue);
+	font-size: 18px;
+}
+
+.cks-health {
+	padding: 18px;
+	border-radius: 20px;
+	background: #fff;
+}
+
+.cks-health h3 {
+	margin-bottom: 8px;
+	font-size: 15px;
+	font-weight: 900;
+}
+
+.cks-health ul {
+	display: grid;
+	gap: 4px;
+	list-style: none;
+}
+
+.cks-health button {
+	display: flex;
+	gap: 10px;
+	width: 100%;
+	padding: 8px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--soft);
+	font-size: 13px;
+	line-height: 1.7;
+	text-align: start;
+}
+
+.cks-health button:hover {
+	background: #fafbfe;
+}
+
+.cks-health i {
+	flex: none;
+	margin-top: 1px;
+	color: #9aa8d8;
+	font-size: 19px;
+}
+
+.cks-health .is-hot button {
+	color: var(--ink);
+	font-weight: 700;
+}
+
+.cks-health .is-hot i {
+	color: #e08a00;
+}
+
+.cks-toast {
+	position: fixed;
+	bottom: 28px;
+	left: 50%;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	max-width: calc(100vw - 32px);
+	padding: 12px 20px;
+	border-radius: 14px;
+	background: #12161f;
+	color: #fff;
+	font-weight: 700;
+	transform: translateX(-50%);
+	animation: cks-toast 0.3s ease-out;
+}
+
+@keyframes cks-toast {
+	from { opacity: 0; transform: translate(-50%, 12px); }
+}
+
+.cks-toast button {
+	border: 0;
+	background: none;
+	color: var(--amber);
+	font-weight: 800;
+}
+
+/* --- نمایشگر کوچک‌تر --------------------------------------------------------- */
+
+@media (max-width: 1240px) {
+	.cks-body {
+		grid-template-columns: minmax(0, 1fr) 290px;
+	}
+
+	.cks-nav {
+		position: static;
+		display: flex;
+		grid-column: 1 / -1;
+		overflow-x: auto;
+	}
+
+	.cks-nav button {
+		flex: none;
+	}
+}
+
+@media (max-width: 960px) {
+	.cks-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cks-side {
+		position: static;
+	}
+}
+
+@media (max-width: 782px) {
+	.wrap.cks-wrap {
+		margin: 0 0 0 10px;
+	}
+
+	.cks-top {
+		top: 0;
+		padding: 14px 16px;
+	}
+
+	.cks-top p {
+		display: none;
+	}
+
+	.cks-card {
+		padding: 16px;
+	}
+
+	.cks-rows li {
+		flex-wrap: wrap;
+	}
+
+	.cks-rows li > .cks-kind {
+		display: none;
+	}
+
+	.cks-post li {
+		flex-wrap: wrap;
+		gap: 0 12px;
+	}
+
+	.cks-post li span {
+		flex: 1;
+	}
+
+	.cks-post code {
+		flex-basis: 100%;
+		order: 1;
+	}
+
+	.cks-rows li > input {
+		order: 1;
+		flex-basis: 40%;
+	}
+
+	.cks-rows li > .cks-badge {
+		margin-inline-end: auto;
+	}
+
+	.cks-paste {
+		flex-wrap: wrap;
+	}
+
+	.cks-paste .cks-btn {
+		width: 100%;
+	}
+
+	.cks-hours > div {
+		flex-wrap: wrap;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cks *,
+	.cks-toast {
+		animation: none !important;
+		transition: none !important;
+	}
+}

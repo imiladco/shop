@@ -39,3 +39,4 @@ jobs:
           node tests/js/header.mjs
           node tests/js/widgets.mjs
           node tests/js/proforma.mjs
+          node tests/js/site.mjs

@@ -159,7 +159,7 @@
 		}
 
 		letter( phone ) {
-			return [ 'سلام، سفارش ساخت قطعه دارم.', this.text.value.trim(), this.files.length && 'نقشه یا عکس را هم می‌فرستم.', phone && `تماس: ${ this.fa( phone ) }` ].filter( Boolean ).join( '\n' );
+			return [ this.hd.data.says.craft, this.text.value.trim(), this.files.length && 'نقشه یا عکس را هم می‌فرستم.', phone && `تماس: ${ this.fa( phone ) }` ].filter( Boolean ).join( '\n' );
 		}
 
 		submit() {

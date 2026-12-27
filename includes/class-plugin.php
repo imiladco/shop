@@ -39,6 +39,7 @@ final class Plugin {
 
 		( new Assets() )->hook();
 		( new Widgets_Manager() )->hook();
+		Site\Page::hook();
 		Products\Proforma::hook();
 		Widgets\Product_Slider\Rest::hook();
 		Widgets\Site_Header\Search::hook();

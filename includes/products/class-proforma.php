@@ -1,7 +1,7 @@
 <?php
 namespace Cnckaran_Core\Products;
 
-use Cnckaran_Core\Widgets\Social\Networks;
+use Cnckaran_Core\Site\Store;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -12,17 +12,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * دکمه یک پیوند واتساپ با پیام آماده است: نام و کد محصول، گزینه‌های
  * انتخاب‌شده، تعداد و لینک کوتاه. گزینه و تعداد را مشتری در صفحه انتخاب
- * می‌کند، پس proforma.js همان لحظهٔ کلیک آن‌ها را در پیام می‌گذارد. تا وقتی
- * شمارهٔ واتساپ ثبت نشده، دکمه پنجرهٔ استعلام سربرگ را با همین قطعه باز می‌کند.
+ * می‌کند، پس proforma.js همان لحظهٔ کلیک آن‌ها را در پیام می‌گذارد.
  *
- * تنظیمات: ووکامرس ← پیکربندی ← محصولات ← پیش‌فاکتور. با خاموش‌کردنش سبد
- * خرید همان‌طور که بود برمی‌گردد.
+ * شماره، متن دکمه و متن پیام در «تنظیمات سایت» است؛ با خاموش‌کردنش سبد خرید
+ * همان‌طور که بود برمی‌گردد.
  */
 final class Proforma {
 
 	public const HANDLE = 'cnckaran-proforma';
-
-	private const SECTION = 'cnckaran_proforma';
 
 	/** جای‌نگهدارهایی که فقط مرورگر مقدارشان را می‌داند */
 	private const OPTIONS  = '[متغیرهای انتخابی]';
@@ -32,8 +29,6 @@ final class Proforma {
 	private const TEMPLATES = [ 'single-product/add-to-cart/simple.php', 'single-product/add-to-cart/variation-add-to-cart-button.php' ];
 
 	public static function hook(): void {
-		add_filter( 'woocommerce_get_sections_products', [ self::class, 'section' ] );
-		add_filter( 'woocommerce_get_settings_products', [ self::class, 'settings' ], 10, 2 );
 		// قیمت «از …» به سبد خرید ربطی ندارد
 		add_filter( 'woocommerce_variable_price_html', [ self::class, 'lowest_price' ], 20, 2 );
 
@@ -47,11 +42,11 @@ final class Proforma {
 	}
 
 	public static function on(): bool {
-		return 'no' !== get_option( 'cnckaran_proforma', 'yes' );
+		return Store::all()['proforma']['on'];
 	}
 
 	public static function label(): string {
-		return self::option( 'cnckaran_proforma_label', __( 'درخواست پیش‌فاکتور', 'cnckaran-core' ) );
+		return Store::all()['proforma']['label'];
 	}
 
 	/** در فهرست‌ها فقط محصول سادهٔ قیمت‌دار؛ متغیر اول باید در صفحهٔ خودش انتخاب شود */
@@ -59,23 +54,24 @@ final class Proforma {
 		return self::on() && $product->is_type( 'simple' ) && $product->is_purchasable() && 'buy' === Card::mode( $product );
 	}
 
-	/** ویژگی‌های پیوند درخواست، بدون class؛ آمادهٔ چاپ */
+	/** ویژگی‌های پیوند درخواست، بدون class؛ آمادهٔ چاپ. بی‌واتساپ، تماس تلفنی */
 	public static function attributes( \WC_Product $product ): string {
-		$template = self::fill( self::option( 'cnckaran_proforma_message', self::message() ), [
+		$proforma = Store::all()['proforma'];
+		$template = self::fill( $proforma['message'], [
 			'[نام محصول]'  => html_entity_decode( (string) $product->get_name(), ENT_QUOTES, 'UTF-8' ),
 			'[کد محصول]'   => (string) $product->get_sku(),
 			'[لینک محصول]' => (string) wp_get_shortlink( $product->get_id() ),
 		] );
-		$phone    = Networks::phone( self::option( 'cnckaran_proforma_phone' ), true );
+		$url      = Store::chat_url( self::fill( $template, [ self::OPTIONS => '', self::QUANTITY => '' ] ), $proforma['phone'] );
 
-		if ( '' === $phone ) {
-			return ' href="#quote" data-want="' . esc_attr( $product->get_name() ) . '"';
+		if ( '' === $url ) {
+			$phones = Store::rows( 'phones' );
+
+			return ' href="' . esc_attr( $phones ? Store::url( $phones[0] ) : (string) $product->get_permalink() ) . '" rel="nofollow"';
 		}
 
-		$text = self::fill( $template, [ self::OPTIONS => '', self::QUANTITY => '' ] );
-
 		// esc_url خط‌های تازهٔ پیام (‎%0A‎) را حذف می‌کند؛ اینجا همه‌چیز یا رقم است یا کدگذاری‌شده
-		return ' href="' . esc_attr( 'https://wa.me/' . $phone . '?text=' . rawurlencode( $text ) ) . '" target="_blank" rel="noopener nofollow" data-text="' . esc_attr( $template ) . '"';
+		return ' href="' . esc_attr( $url ) . '" target="_blank" rel="noopener nofollow" data-text="' . esc_attr( $template ) . '"';
 	}
 
 	/** خطی که جای‌نگهدارش مقدار ندارد کامل حذف می‌شود؛ همتای fill در proforma.js */
@@ -91,10 +87,6 @@ final class Proforma {
 		}
 
 		return implode( "\n", $lines );
-	}
-
-	private static function message(): string {
-		return __( "سلام وقت بخیر\n\nدرخواست دریافت پیش‌فاکتور برای محصول زیر را دارم. لطفاً قیمت نهایی و شرایط را بفرستید.\n\n[نام محصول]\nکد: [کد محصول]\n[متغیرهای انتخابی]\nتعداد: [تعداد]\n[لینک محصول]", 'cnckaran-core' );
 	}
 
 	/* ---------- فهرست‌ها ---------- */
@@ -145,64 +137,5 @@ final class Proforma {
 
 	public static function enqueue(): void {
 		wp_enqueue_script( self::HANDLE, CNCKARAN_CORE_URL . 'assets/js/proforma.js', [], CNCKARAN_CORE_VERSION, [ 'in_footer' => true, 'strategy' => 'defer' ] );
-	}
-
-	/* ---------- تنظیمات ---------- */
-
-	public static function section( $sections ) {
-		return (array) $sections + [ self::SECTION => __( 'پیش‌فاکتور', 'cnckaran-core' ) ];
-	}
-
-	public static function settings( $settings, $section = '' ) {
-		if ( self::SECTION !== $section ) {
-			return $settings;
-		}
-
-		return [
-			[
-				'type'  => 'title',
-				'id'    => self::SECTION . '_start',
-				'title' => __( 'درخواست پیش‌فاکتور', 'cnckaran-core' ),
-				'desc'  => __( 'دکمهٔ «افزودن به سبد خرید» جای خود را به دکمه‌ای می‌دهد که مشخصات محصول را در واتساپ برای شما می‌فرستد.', 'cnckaran-core' ),
-			],
-			[
-				'type'    => 'checkbox',
-				'id'      => 'cnckaran_proforma',
-				'title'   => __( 'به‌جای سبد خرید', 'cnckaran-core' ),
-				'desc'    => __( 'دکمهٔ درخواست پیش‌فاکتور نشان داده شود', 'cnckaran-core' ),
-				'default' => 'yes',
-			],
-			[
-				'type'        => 'text',
-				'id'          => 'cnckaran_proforma_phone',
-				'title'       => __( 'شمارهٔ واتساپ', 'cnckaran-core' ),
-				'desc'        => __( 'تا وقتی خالی است، دکمه پنجرهٔ استعلام قیمت سربرگ را باز می‌کند.', 'cnckaran-core' ),
-				'placeholder' => '09…',
-				'css'         => 'direction:ltr',
-				'default'     => '',
-			],
-			[
-				'type'    => 'text',
-				'id'      => 'cnckaran_proforma_label',
-				'title'   => __( 'متن دکمه', 'cnckaran-core' ),
-				'default' => __( 'درخواست پیش‌فاکتور', 'cnckaran-core' ),
-			],
-			[
-				'type'    => 'textarea',
-				'id'      => 'cnckaran_proforma_message',
-				'title'   => __( 'متن پیام', 'cnckaran-core' ),
-				'desc'    => __( 'جای‌نگهدارها: [نام محصول] [کد محصول] [متغیرهای انتخابی] [تعداد] [لینک محصول]. خطی که مقدارش خالی باشد در پیام نمی‌آید.', 'cnckaran-core' ),
-				'css'     => 'width:100%;max-width:560px;height:220px',
-				'default' => self::message(),
-			],
-			[ 'type' => 'sectionend', 'id' => self::SECTION . '_end' ],
-		];
-	}
-
-	private static function option( string $id, string $default = '' ): string {
-		$value = get_option( $id, '' );
-		$value = is_string( $value ) ? trim( $value ) : '';
-
-		return '' !== $value ? $value : $default;
 	}
 }

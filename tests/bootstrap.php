@@ -128,7 +128,7 @@ function check_widget_controls( string $class, string $fixture, array $config_fi
 	foreach ( $config_files as $path ) {
 		preg_match_all( "/\\$(?:s|row|item)\['([a-z_0-9]+)'\]/", (string) file_get_contents( CNCKARAN_CORE_PATH . 'includes/widgets/' . $path ), $m );
 		foreach ( array_unique( $m[1] ) as $key ) {
-			T::true( isset( $names[ $key ] ) || in_array( $key, [ 'raw', 'text', 'url', 'network', 'name', 'note', 'image', 'image_url', 'scale', 'link', 'label', 'value', 'count', 'current', 'category' ], true ), "{$path} reads unknown setting {$key}" );
+			T::true( isset( $names[ $key ] ) || in_array( $key, [ 'raw', 'text', 'url', 'network', 'network_text', 'name', 'note', 'image', 'image_url', 'scale', 'link', 'label', 'value', 'count', 'current', 'category' ], true ), "{$path} reads unknown setting {$key}" );
 		}
 	}
 }

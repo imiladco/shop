@@ -61,6 +61,7 @@ dock_quote
 dock_tel
 dock_help
 section_contact
+source
 whatsapp
 show_call_form
 call_title

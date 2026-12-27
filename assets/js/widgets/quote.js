@@ -371,7 +371,7 @@
 		letter( phone ) {
 			const { items, fa } = this, kind = this.form.querySelector( '.ck-q__kind :checked' ).value;
 			return [
-				items.length ? 'سلام، قیمت این قطعه‌ها را می‌خواهم:' : 'سلام، برای استعلام قیمت با من تماس بگیرید.',
+				items.length ? this.hd.data.says.quote : 'سلام، برای استعلام قیمت با من تماس بگیرید.',
 				...items.map( ( it, i ) => `${ fa( i + 1 ) }. ${ [ it.name || 'قطعهٔ داخل عکس', `${ fa( it.n ) } عدد`, it.kind, it.make ].filter( Boolean ).join( '، ' ) }` ),
 				this.machine() && `دستگاه: ${ this.machine() }`,
 				items.length && kind && `نو یا استوک: ${ kind }`,

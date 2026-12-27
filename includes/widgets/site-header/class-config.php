@@ -164,7 +164,7 @@ final class Config {
 			$key = Networks::key( $row['network'] ?? '' );
 			$url = Networks::url( $key, self::text( $row['network_value'] ?? '' ) );
 			if ( Networks::CUSTOM !== $key ) {
-				$c->networks[] = [ 'key' => $key, 'text' => Networks::label( $key ), 'url' => '' === $url && 'whatsapp' === $key ? $c->whatsapp : $url ];
+				$c->networks[] = [ 'key' => $key, 'text' => self::text( $row['network_text'] ?? '' ) ?: Networks::label( $key ), 'url' => '' === $url && 'whatsapp' === $key ? $c->whatsapp : $url ];
 			}
 		}
 
