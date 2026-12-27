@@ -1,73 +1,48 @@
 /**
  * پنجرهٔ استعلام: لیستی از قطعه‌ها که نوشته، انتخاب، عکاسی یا از کارت محصول
  * فرستاده می‌شوند. لیست می‌تواند خالی بماند؛ آن‌وقت فقط شماره می‌رود.
- * پیام آماده در واتساپ باز می‌شود. هدر آن را می‌سازد و ابزارهایش را می‌دهد:
- *   window.cnckaranQuote( hd, dialog, kit ) → { open, shut, close, isOpen, stop }
+ * پیام آماده در واتساپ باز می‌شود. پوستهٔ پنجره در pair.js است؛ هدر آن را می‌سازد
+ * و ابزارهایش را می‌دهد:  window.cnckaranQuote( hd, dialog, kit )
  */
 ( function () {
 	'use strict';
 
-	const S = window.cnckaranShape;
+	const Pair = window.cnckaranPair;
 	const KEY = 'ck-quote';
-	const WORDS = [ 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده' ];
-	const COUNT = `(?:\\d{1,4}|${ WORDS.join( '|' ) })\\s*(?:عدد|تا(?!\\s*\\d)|دانه|دونه)|[x×]\\s*\\d{1,4}|\\d{1,4}\\s*[x×]`;
 	const KINDS = { نو: 'نو|آکبند', استوک: 'استوک|کارکرده|دست ?دوم' };
 	const SPRING = 'cubic-bezier(.3,1.35,.5,1)', SOFT = 'cubic-bezier(.2,.8,.2,1)';
 
-	class Quote {
+	class Quote extends Pair {
 		constructor( hd, dlg, kit ) {
+			super( hd, dlg, kit );
 			const q = ( s ) => dlg.querySelector( s );
-			Object.assign( this, kit, { hd, dlg, kit } );
-			this.form = q( '.ck-q__form' );
+			this.stop = 'quote';
+			this.cy = 132;
+			this.says = { files: 'عکس‌ها را هم همان‌جا بفرستید.', failed: 'لیست کپی نشد؛ در واتساپ خودش آماده است.', whatsapp: 'لیست در واتساپ آماده است؛ فقط ارسال را بزنید.', copied: 'لیست کپی شد؛ در گفتگو بچسبانید.', manual: 'متن آماده است. عکس‌ها را هم در همان گفتگو بفرستید.' };
 			this.text = this.form.elements.part;
-			this.pic = q( '.ck-q__pic' );
-			this.part = q( '.ck-q__part' );
-			this.inner = q( '.ck-q__in' );
 			this.list = q( '.ck-q__list ul' );
 			this.pick = q( '.ck-q__pick' );
 			this.ink = q( '.ck-q__ink' );
 			this.hint = q( '.ck-q__hint' );
 			this.make = q( '.ck-q__make' );
-			this.send = q( '.ck-hd__send' );
-			this.done = q( '.ck-q__done' );
-			this.ways = q( '.ck-q__ways' );
-			this.say = q( '.ck-q__say' );
 			this.pin = q( '.ck-q__pin' );
 			this.photo = q( '.ck-q__pic > img' );
 			this.ours = this.photo ? this.photo.getAttribute( 'src' ) : '';
 			this.badges = [ ...hd.el.querySelectorAll( '.ck-hd__badge' ) ];
-			this.icons = {};
-			q( '.ck-q__icons' ).content.querySelectorAll( '[data-icon]' ).forEach( ( e ) => {
-				this.icons[ e.dataset.icon ] = e.innerHTML;
-			} );
 			this.makes = hd.data.makes.map( ( [ id, names ] ) => [ id, [ id, ...names ].map( ( n ) => n.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' ).replace( /[\s\u200c]+/g, ' ?' ) ).sort( ( a, b ) => b.length - a.length ).join( '|' ) ] );
 			this.found = new Map();
 			this.uid = 0;
 			this.items = this.recall();
-			this.phone = kit.phone( hd, this.form.elements.phone, () => this.advise() );
 			this.listenWords();
 			this.listenList();
-			this.listenWays();
-			this.listenDialog();
+			this.opens( '.ck-card__ask, [data-want], a[href="#quote"]', '.ck-hd__call', ( a ) => {
+				const it = a.matches( '.ck-card__ask' ) ? Quote.card( a ) : a.dataset.want ? this.read( a.dataset.want ) : null;
+				this.open( it && it.name ? it : null );
+			} );
 			this.draw();
 		}
 
-		get isOpen() {
-			return this.dlg.open;
-		}
-
-		/** پشت ناو موبایل، یا روی همهٔ صفحه؟ */
-		get modal() {
-			return this.hd.wide || ! this.hd.dock;
-		}
-
 		/* ---------- خواندن نوشته ---------- */
-
-		/** واژه‌ای کامل، نه تکه‌ای از واژهٔ دیگر */
-		static find( text, pattern ) {
-			const m = text.match( new RegExp( `(^|\\s)(${ pattern })(?!\\S)`, 'i' ) );
-			return m ? { at: m.index + m[ 1 ].length, text: m[ 2 ], groups: m.slice( 3 ) } : null;
-		}
 
 		/**
 		 * تعداد، نو یا استوک، و دستگاه را از جمله بیرون می‌کشد؛ بقیه نام قطعه است.
@@ -76,20 +51,19 @@
 		read( text ) {
 			const t = this.en( text ).replace( /\u200c/g, ' ' ), marks = [], it = { n: 1 };
 			const take = ( m ) => !! m && ! marks.some( ( [ a, b ] ) => m.at < b && m.at + m.text.length > a ) && !! marks.push( [ m.at, m.at + m.text.length ] );
-			const n = Quote.find( t, COUNT );
-			if ( take( n ) ) {
-				const digits = n.text.match( /\d+/ ), word = WORDS.filter( ( w ) => n.text.indexOf( w ) === 0 ).pop();
-				it.n = Math.max( 1, digits ? +digits[ 0 ] : WORDS.indexOf( word ) + 1 );
+			const count = Pair.count( t );
+			if ( take( count ) ) {
+				it.n = count.n;
 			}
 			Object.keys( KINDS ).forEach( ( kind ) => {
-				if ( take( Quote.find( t, KINDS[ kind ] ) ) && ! it.kind ) {
+				if ( take( Pair.find( t, KINDS[ kind ] ) ) && ! it.kind ) {
 					it.kind = kind;
 				}
 			} );
 			this.makes.some( ( [ id, names ] ) => {
 				// بعد از «برای»، مدل هم با برند می‌آید
-				const full = Quote.find( t, `(?:برای|دستگاه)\\s+(?:دستگاه\\s+)?(?:${ names })((?:\\s+[a-z]{0,5}-?\\d[\\w-]*)?)` );
-				const hit = take( full || Quote.find( t, names ) );
+				const full = Pair.find( t, `(?:برای|دستگاه)\\s+(?:دستگاه\\s+)?(?:${ names })((?:\\s+[a-z]{0,5}-?\\d[\\w-]*)?)` );
+				const hit = take( full || Pair.find( t, names ) );
 				if ( hit ) {
 					it.brand = id;
 					it.make = id + ( full ? full.groups[ 0 ].toUpperCase() : '' );
@@ -193,7 +167,7 @@
 				list.querySelectorAll( '[data-id]' ).forEach( ( li ) => this.arrive( li, +li.dataset.id, was, fresh, draft ) );
 			}
 			this.sketch();
-			this.plate( items.find( ( it ) => it.url ) );
+			this.cover( items.find( ( it ) => it.url ) );
 			this.sync();
 			this.fade();
 		}
@@ -237,7 +211,7 @@
 		}
 
 		/** عکس خود کاربر جای عکس پنجره می‌نشیند */
-		plate( it ) {
+		cover( it ) {
 			const src = it && it.url || this.ours;
 			if ( ! this.photo || this.photo.getAttribute( 'src' ) === src ) {
 				return;
@@ -360,62 +334,22 @@
 
 		/* ---------- عکس ---------- */
 
-		/** کوچک می‌شود و دیده می‌شود: تاریک یا تار بودن را همین حالا بگوییم بهتر است */
 		async look( it, file ) {
 			if ( it.url ) {
 				URL.revokeObjectURL( it.url );
 			}
 			Object.assign( it, { photo: file, url: '', note: '' } );
-			try {
-				const bmp = await window.createImageBitmap( file );
-				const canvas = ( max, read ) => {
-					const k = Math.min( 1, max / Math.max( bmp.width, bmp.height ) );
-					const c = Object.assign( document.createElement( 'canvas' ), { width: Math.max( 1, Math.round( bmp.width * k ) ), height: Math.max( 1, Math.round( bmp.height * k ) ) } );
-					c.getContext( '2d', { willReadFrequently: read } ).drawImage( bmp, 0, 0, c.width, c.height );
-					return c;
-				};
-				it.note = Quote.judge( canvas( 640, true ) );
-				if ( file.size > 6e5 ) {
-					const blob = await new Promise( ( ok ) => canvas( 1600, false ).toBlob( ok, 'image/jpeg', 0.85 ) );
-					it.photo = blob ? new File( [ blob ], 'photo.jpg', { type: 'image/jpeg' } ) : file;
-				}
-				it.url = URL.createObjectURL( it.photo );
-			} catch ( e ) {
-				it.note = 'عکس پیوست شد'; // قالبی که این مرورگر نشان نمی‌دهد
-			}
-			if ( ! this.items.includes( it ) ) {
-				URL.revokeObjectURL( it.url ); // تا آماده شود، از لیست رفته بود
+			const seen = await Pair.look( file );
+			if ( ! this.items.includes( it ) || it.photo !== file ) {
+				URL.revokeObjectURL( seen.url ); // تا آماده شود، از لیست رفته یا عوض شده بود
 				return;
 			}
+			Object.assign( it, seen );
 			this.draw();
 		}
 
-		/** تیزی را تکه‌تکه می‌سنجد، تا قطعهٔ واضح جلوی زمینهٔ محو رد نشود */
-		static judge( canvas ) {
-			const { width: w, height: h } = canvas, d = canvas.getContext( '2d' ).getImageData( 0, 0, w, h ).data, grey = new Float32Array( w * h ), crisp = [];
-			let light = 0;
-			for ( let i = 0; i < grey.length; i++ ) {
-				grey[ i ] = d[ i * 4 ] * 0.3 + d[ i * 4 + 1 ] * 0.59 + d[ i * 4 + 2 ] * 0.11;
-				light += grey[ i ] / grey.length;
-			}
-			for ( let y = 1; y + 40 < h; y += 40 ) {
-				for ( let x = 1; x + 40 < w; x += 40 ) {
-					let edge = 0;
-					for ( let j = y; j < y + 40; j++ ) {
-						for ( let i = x; i < x + 40; i++ ) {
-							const o = j * w + i;
-							edge += Math.pow( 4 * grey[ o ] - grey[ o - 1 ] - grey[ o + 1 ] - grey[ o - w ] - grey[ o + w ], 2 ) / 1600;
-						}
-					}
-					crisp.push( edge );
-				}
-			}
-			crisp.sort( ( a, b ) => b - a );
-			return light < 38 ? 'عکس تاریک است؛ عوضش کنید' : crisp[ 2 ] < 30 ? 'عکس تار است؛ عوضش کنید' : '';
-		}
-
 		/** نامی که نوشته شده با عکس اول می‌رود */
-		shoot( files ) {
+		take( files ) {
 			const pics = [ ...files ].filter( ( f ) => f.type.indexOf( 'image/' ) === 0 || /\.hei[cf]$/i.test( f.name ) );
 			if ( ! pics.length || this.form.hidden ) {
 				return;
@@ -445,21 +379,6 @@
 			].filter( Boolean ).join( '\n' );
 		}
 
-		/** لینک واتساپ عکس نمی‌برد، ولی کلیپ‌بورد می‌برد */
-		static async toClipboard( file ) {
-			try {
-				const png = window.createImageBitmap( file ).then( ( bmp ) => {
-					const c = Object.assign( document.createElement( 'canvas' ), { width: bmp.width, height: bmp.height } );
-					c.getContext( '2d' ).drawImage( bmp, 0, 0 );
-					return new Promise( ( ok ) => c.toBlob( ok, 'image/png' ) );
-				} );
-				await window.navigator.clipboard.write( [ new window.ClipboardItem( { 'image/png': png } ) ] );
-				return true;
-			} catch ( e ) {
-				return false;
-			}
-		}
-
 		async submit() {
 			if ( this.text.value.trim() ) {
 				this.typed();
@@ -468,121 +387,40 @@
 				return;
 			}
 			const pics = this.items.filter( ( it ) => it.photo );
-			const copied = pics.length === 1 && Quote.toClipboard( pics[ 0 ].photo ); // همین حالا، داخل کلیک؛ وگرنه مرورگر نمی‌گذارد
-			window.open( this.link( this.hd.data.chat, this.letter( this.phone.number() ) ), '_blank', 'noopener' );
-			this.finish( ! pics.length ? 'متن آماده است؛ فقط دکمهٔ ارسال را بزنید.' : await copied ? 'متن آماده است. عکس هم کپی شد؛ در همان گفتگو بچسبانید و بفرستید.' : 'متن آماده است. عکس‌ها را هم در همان گفتگو بفرستید.' );
+			this.mail( pics.length === 1 && pics[ 0 ].photo, pics.length );
 		}
 
-		finish( text ) {
-			this.done.querySelector( 'p' ).textContent = text;
-			this.form.hidden = true;
-			this.done.hidden = false;
+		sent() {
 			this.list.inert = true;
 			this.sync();
-			if ( ! this.hd.calm ) {
-				this.part.animate( { translate: [ '34px 0', '0 0' ] }, { duration: 620, easing: 'cubic-bezier(.3,1.5,.5,1)' } );
-			}
-			this.done.querySelector( 'button' ).focus( { preventScroll: true } );
 		}
 
 		restart() {
 			this.items.forEach( ( it ) => it.url && URL.revokeObjectURL( it.url ) );
 			this.items = [];
-			this.form.reset();
-			this.phone.clear();
+			this.fresh();
 			this.make.hidden = true;
 			this.list.inert = false;
-			this.form.hidden = false;
-			this.done.hidden = true;
 			this.offer();
 			this.draw();
 		}
 
-		/* ---------- پنجره: دو قطعهٔ درهم‌نشسته ---------- */
+		/* ---------- پنجره ---------- */
 
-		/** لبه‌ها: پهلوبه‌پهلو در دسکتاپ، روی هم در موبایل */
-		seat() {
-			const { dlg, part, pic } = this;
-			if ( ! dlg.open ) {
-				return;
-			}
-			let keys;
-			if ( this.hd.wide ) {
-				const W = dlg.offsetWidth, H = dlg.offsetHeight, x = W - this.inner.offsetWidth;
-				keys = S.sideKey( { W, H, x, tip: x - 112, cy: 132, a: 50, b: 66, R: 28, F: 18, r: 18, gap: 10 } );
-			} else {
-				const typing = dlg.classList.contains( 'is-typing' ), n = this.list.children.length, short = innerHeight < 740;
-				const P = n ? 136 + Math.min( typing ? 1 : short ? 2 : 3, n ) * 68 : typing ? 96 : short ? 128 : 176;
-				dlg.style.setProperty( '--p', P + 'px' );
-				const W = part.offsetWidth, H = part.offsetHeight;
-				dlg.style.setProperty( '--h', H + 'px' );
-				keys = S.sideKey( { W: H, H: W, x: P, tip: P - 46, cy: 92, a: 38, b: 50, R: 26, F: 14, r: 16, gap: 8 } ).map( this.lie );
-			}
-			part.style.clipPath = S.clip( keys[ 0 ] );
-			pic.style.clipPath = S.clip( keys[ 1 ] );
+		/** صفحهٔ بالایی در موبایل، به قد لیست */
+		plate( typing, short ) {
+			const n = this.list.children.length;
+			return n ? 136 + Math.min( typing ? 1 : short ? 2 : 3, n ) * 68 : typing ? 96 : short ? 128 : 176;
 		}
 
 		open( it ) {
-			const { dlg } = this, page = document.documentElement;
-			if ( ! this.done.hidden ) {
-				this.restart();
-			}
-			this.stay();
+			this.rise();
 			this.sync();
-			this.point();
-			if ( ! this.modal ) {
-				this.hd.dock.open( 'quote' ); // شاید هنوز در حال رفتن بود و ناو آزاد شده
-			}
-			if ( ! dlg.open ) {
-				if ( this.modal ) {
-					// نوار اسکرول که می‌رود، صفحه جابه‌جا نشود
-					const bar = innerWidth - page.clientWidth;
-					if ( bar ) {
-						page.style[ page.getBoundingClientRect().left > 0 ? 'paddingLeft' : 'paddingRight' ] = bar + 'px';
-					}
-					dlg.showModal();
-				} else {
-					dlg.show();
-				}
-			}
-			this.seat();
 			this.offer();
 			if ( it && ! this.has( it.page ) ) {
 				this.put( it );
 			}
-			( it && this.hd.wide ? this.form.elements.phone : this.dlg.querySelector( '.ck-q__title' ) ).focus( { preventScroll: true } );
-		}
-
-		shut() {
-			const { dlg, hd } = this;
-			if ( ! dlg.open || this.leaving ) {
-				return;
-			}
-			if ( hd.calm ) {
-				dlg.close();
-				return;
-			}
-			this.leaving = dlg.animate( hd.wide ? { opacity: [ 1, 0 ], translate: [ '0 0', '0 10px' ] } : { translate: [ '0 0', '0 100%' ] }, { duration: hd.wide ? 150 : 220, easing: 'ease-in' } );
-			this.leaving.finished.then( () => {
-				this.leaving = null;
-				dlg.close();
-			}, () => {} );
-		}
-
-		/** بسته شدنِ نیمه‌کاره لغو می‌شود */
-		stay() {
-			if ( this.leaving ) {
-				this.leaving.cancel();
-				this.leaving = null;
-			}
-		}
-
-		/** بی‌حرکت؛ وقتی اندازهٔ صفحه از مرز موبایل می‌گذرد */
-		close() {
-			this.stay();
-			if ( this.dlg.open ) {
-				this.dlg.close();
-			}
+			this.focus( it && this.form.elements.phone );
 		}
 
 		/** زمینهٔ سفید زیر راه تماسی که ماوس رویش است */
@@ -634,7 +472,7 @@
 				text.focus();
 			} );
 			on( file, 'change', () => {
-				this.shoot( file.files );
+				this.take( file.files );
 				file.value = '';
 			} );
 			on( pick, 'mousedown', ( e ) => e.preventDefault() ); // خانهٔ نوشتن فوکوس را نگه می‌دارد
@@ -667,14 +505,10 @@
 				}
 			} );
 			on( form.elements.machine, 'input', () => {
-				const v = form.elements.machine.value, t = this.en( v ).replace( /\u200c/g, ' ' ), hit = this.makes.find( ( [ , names ] ) => Quote.find( t, names ) );
+				const v = form.elements.machine.value, t = this.en( v ).replace( /\u200c/g, ' ' ), hit = this.makes.find( ( [ , names ] ) => Pair.find( t, names ) );
 				this.make.hidden = ! hit || v.toUpperCase().includes( hit[ 0 ].toUpperCase() );
 				this.make.textContent = hit ? hit[ 0 ] : '';
 				this.advise();
-			} );
-			on( form, 'submit', ( e ) => {
-				e.preventDefault();
-				this.submit();
 			} );
 			on( this.done.querySelector( 'button' ), 'click', () => {
 				this.restart();
@@ -683,7 +517,7 @@
 		}
 
 		listenList() {
-			const { list, hd, dlg, pic } = this, on = hd.on.bind( hd ), one = dlg.querySelector( '.ck-q__one' );
+			const { list, hd, dlg } = this, on = hd.on.bind( hd ), one = dlg.querySelector( '.ck-q__one' );
 			const of = ( e ) => {
 				const li = e.target.closest( '[data-id]' );
 				return li && this.items.find( ( it ) => it.id === +li.dataset.id );
@@ -708,7 +542,7 @@
 			[ 'pointerover', 'focusin' ].forEach( ( type ) => on( list, type, ( e ) => {
 				const it = of( e );
 				if ( it && it.url ) {
-					this.plate( it );
+					this.cover( it );
 				}
 				if ( type === 'focusin' && e.target.matches( '[data-n]' ) ) {
 					e.target.select();
@@ -736,65 +570,17 @@
 					this.text.focus();
 				}
 			} );
-			[ 'dragenter', 'dragover', 'dragleave', 'drop' ].forEach( ( type ) => on( dlg, type, ( e ) => {
-				e.preventDefault();
-				pic.classList.toggle( 'is-over', type === 'dragenter' || type === 'dragover' );
-				if ( type === 'drop' ) {
-					this.shoot( e.dataTransfer.files );
-				}
-			} ) );
-			on( dlg, 'paste', ( e ) => {
-				if ( e.clipboardData.files.length ) {
-					e.preventDefault();
-					this.shoot( e.clipboardData.files );
-				}
-			} );
 		}
 
-		listenWays() {
-			const { ways, hd } = this, on = hd.on.bind( hd ), mouse = S.media( '(hover: hover) and (pointer: fine)' );
-			ways.querySelectorAll( 'a' ).forEach( ( a ) => {
-				on( a, 'pointerenter', ( e ) => e.pointerType !== 'touch' && this.point( a ) );
-				on( a, 'focus', () => a.matches( ':focus-visible' ) && this.point( a ) );
-			} );
-			on( ways, 'pointerleave', () => this.point() );
-			on( ways, 'click', ( e ) => {
-				const a = e.target.closest( 'a' );
-				if ( a && a.dataset.way ) {
-					this.through( a );
-				} else if ( a && mouse && e.detail && window.navigator.clipboard ) {
-					e.preventDefault();
-					this.copy( a );
-				}
-			} );
-		}
-
-		/** لیست با پیام‌رسان می‌رود: واتساپ متن را در لینک می‌گیرد، بقیه از کلیپ‌بورد */
-		through( a ) {
-			a.ckHref = a.ckHref || a.href;
-			a.href = a.ckHref;
-			if ( this.form.hidden ) {
-				return;
-			}
+		ready() {
 			if ( this.text.value.trim() ) {
 				this.typed();
 			}
-			if ( ! this.items.length ) {
-				return;
-			}
-			const pics = this.items.some( ( it ) => it.photo ) ? ' عکس‌ها را هم همان‌جا بفرستید.' : '', failed = () => {
-				this.say.textContent = 'لیست کپی نشد؛ در واتساپ خودش آماده است.';
-			};
-			if ( a.dataset.way === 'whatsapp' ) {
-				a.href = this.link( a.ckHref, this.letter() );
-				this.say.textContent = 'لیست در واتساپ آماده است؛ فقط ارسال را بزنید.' + pics;
-			} else if ( window.navigator.clipboard ) {
-				window.navigator.clipboard.writeText( this.letter() ).then( () => {
-					this.say.textContent = 'لیست کپی شد؛ در گفتگو بچسبانید.' + pics;
-				}, failed );
-			} else {
-				failed();
-			}
+			return this.items.length > 0;
+		}
+
+		pictured() {
+			return this.items.some( ( it ) => it.photo );
 		}
 
 		/** میز کار شماره‌گیر ندارد؛ با ماوس، کلیک شماره را کپی می‌کند */
@@ -811,61 +597,6 @@
 			}, () => {
 				window.location.href = a.href;
 			} );
-		}
-
-		listenDialog() {
-			const { dlg, hd } = this, on = hd.on.bind( hd ), view = window.visualViewport;
-			on( dlg.querySelector( '.ck-q__x' ), 'click', () => this.shut() );
-			on( dlg, 'cancel', ( e ) => {
-				if ( e.target === dlg ) { // انصراف از انتخاب فایل هم همین نام را دارد
-					e.preventDefault();
-					this.shut();
-				}
-			} );
-			on( dlg, 'close', () => {
-				document.documentElement.style.paddingLeft = document.documentElement.style.paddingRight = '';
-				[ '--kb', '--vh' ].forEach( ( v ) => dlg.style.removeProperty( v ) );
-				dlg.classList.remove( 'is-typing' );
-				if ( hd.dock && hd.dock.at === 'quote' ) {
-					hd.dock.open( '' );
-				}
-			} );
-			on( dlg, 'click', ( e ) => {
-				const b = dlg.getBoundingClientRect();
-				if ( e.target === dlg && this.modal && e.detail && ( e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom ) ) {
-					this.shut();
-				}
-			} );
-			if ( window.ResizeObserver ) {
-				const see = new window.ResizeObserver( () => requestAnimationFrame( () => this.seat() ) );
-				see.observe( this.part );
-				hd.off.push( () => see.disconnect() );
-			}
-			// صفحه‌کلید گوشی باز شود، برگه روی آن می‌ایستد و فقط آنچه نوشته می‌شود می‌ماند
-			if ( view ) {
-				on( view, 'resize', () => {
-					if ( hd.wide || ! dlg.open ) {
-						return;
-					}
-					dlg.style.setProperty( '--kb', Math.max( 0, innerHeight - view.height - view.offsetTop ) + 'px' );
-					dlg.style.setProperty( '--vh', view.height + 'px' );
-					dlg.classList.toggle( 'is-typing', view.height < 520 );
-					this.seat();
-				} );
-			}
-			// کارت محصول، «استعلام همین قطعه» در جستجو، و هر لینک ‎#quote‎ در صفحه
-			on( document, 'click', ( e ) => {
-				const a = e.target.closest && e.target.closest( '.ck-card__ask, [data-want], a[href="#quote"], .ck-hd__call' );
-				if ( ! a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || ( a.matches( '.ck-hd__call' ) && ! hd.el.contains( a ) ) ) {
-					return;
-				}
-				e.preventDefault();
-				const it = a.matches( '.ck-card__ask' ) ? Quote.card( a ) : a.dataset.want ? this.read( a.dataset.want ) : null;
-				if ( hd.search ) {
-					hd.search.close();
-				}
-				this.open( it && it.name ? it : null );
-			}, document.body.classList.contains( 'elementor-editor-active' ) ); // ویرایشگر کلیک را در راه نگه می‌دارد؛ زودتر از آن
 		}
 	}
 

@@ -22,6 +22,7 @@ trait Content_Controls {
 		$this->dock_controls();
 		$this->contact_controls();
 		$this->quote_controls();
+		$this->craft_controls();
 	}
 
 	private function text_control( string $id, string $label, string $default, array $extra = [] ): void {

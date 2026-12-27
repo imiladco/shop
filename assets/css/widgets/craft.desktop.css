@@ -1,0 +1,137 @@
+/** پنجرهٔ سفارش ساخت بالای مرز موبایل: کاغذ نقشه و قطعهٔ نارنجی پهلوبه‌پهلو. محتوای کاغذ از زبانه فاصله می‌گیرد. */
+
+.ck-hd .ck-q--make {
+	--in: 500px;
+	--w: calc(100% - var(--in) - 122px);
+}
+
+.ck-hd .ck-q--make .ck-q__in {
+	padding: 26px 28px 12px;
+}
+
+.ck-hd .ck-q--make .ck-q__sign {
+	top: calc(50% - 33px);
+}
+
+.ck-hd .ck-q--make .ck-q__form > .ck-mk__what {
+	height: 134px;
+}
+
+.ck-hd .ck-q--make .ck-mk__cam {
+	display: none;
+}
+
+.ck-hd .ck-q--make .ck-q__done {
+	height: 260px;
+}
+
+.ck-hd .ck-q--make .ck-q__ways a {
+	transition: background-color 0.15s;
+}
+
+.ck-hd .ck-q--make .ck-q__ways a:is(:hover, :focus-visible) {
+	background: rgb(11 28 77 / 0.1);
+	color: inherit;
+}
+
+.ck-hd .ck-mk__drop {
+	inset: 0 auto 0 0;
+	width: calc(100% - var(--in) - 10px);
+	padding: 0 112px 34px 0;
+}
+
+.ck-hd .ck-mk__drop .ck-icon {
+	margin-bottom: 16px;
+	padding: 22px;
+	border-radius: 28px;
+	font-size: 48px;
+}
+
+.ck-hd .ck-mk__drop b {
+	font-size: 20px;
+	line-height: 33px;
+}
+
+.ck-hd .ck-mk__draw {
+	top: 70px;
+	left: 10px;
+	width: calc(var(--w) - 14px);
+	height: calc(100% - 84px);
+}
+
+.ck-hd .ck-q--make:not(.is-sized) .ck-mk__draw {
+	top: 34px;
+	height: calc(100% - 166px);
+}
+
+.ck-hd .ck-mk__files {
+	top: 70px;
+	left: 14px;
+	display: grid;
+	gap: 10px;
+	width: calc(var(--w) - 18px);
+	height: calc(100% - 84px);
+	overflow-y: auto;
+}
+
+.ck-hd .ck-mk__files:has(li + li) {
+	grid-auto-rows: calc(50% - 5px);
+}
+
+.ck-hd .ck-mk__files:has(li:nth-child(3)) {
+	grid-template-columns: 1fr 1fr;
+}
+
+.ck-hd .ck-mk__more {
+	top: 14px;
+	left: 70px;
+	height: 46px;
+	padding: 0 16px;
+}
+
+.ck-hd .ck-mk__qr {
+	position: absolute;
+	z-index: 2;
+	inset: 0 auto 0 0;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	width: calc(100% - var(--in) - 10px);
+	padding-right: 112px;
+	background: linear-gradient(170deg, var(--ck-mk-s1, #2b50d6), var(--ck-mk-s2, #1f40b3));
+	text-align: center;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.18s, visibility 0.18s;
+}
+
+.ck-hd .ck-mk__qr.is-in {
+	opacity: 1;
+	visibility: visible;
+}
+
+.ck-hd .ck-mk__qr svg {
+	width: 208px;
+	height: 208px;
+	padding: 8px;
+	border-radius: 24px;
+	background: #fff;
+}
+
+.ck-hd .ck-mk__qr path {
+	fill: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-mk__qr b {
+	margin-top: 14px;
+	font-size: 20px;
+	font-weight: 900;
+	line-height: 34px;
+}
+
+.ck-hd .ck-mk__qr small {
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 26px;
+	opacity: 0.9;
+}

@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ویجت «هدر سایت»: نوار بالا، لوگو، منو، جستجوی زنده، ریل دسته‌ها با پنل
  * انبار، و ناو پایین موبایل؛ همه یک‌جا، برای قالب Header المنتور.
  *
- *   تنظیمات → Config → (Stock، لینک‌ها، آیکون‌ها) → Renderer (+ Quote) → site-header.js (+ quote.js)
+ *   تنظیمات → Config → (Stock، لینک‌ها، آیکون‌ها) → Renderer (+ Quote، Craft) → site-header.js (+ quote.js، craft.js)
  */
 class Site_Header extends Widget_Base {
 
@@ -22,6 +22,7 @@ class Site_Header extends Widget_Base {
 	use Content_Controls;
 	use Style_Controls;
 	use Quote_Controls;
+	use Craft_Controls;
 
 	public function get_name(): string {
 		return 'cnckaran-site-header';
@@ -40,7 +41,7 @@ class Site_Header extends Widget_Base {
 	}
 
 	public function get_style_depends(): array {
-		return [ 'cnckaran-site-header', 'cnckaran-quote' ];
+		return [ 'cnckaran-site-header', 'cnckaran-quote', 'cnckaran-craft' ];
 	}
 
 	public function get_script_depends(): array {
@@ -173,6 +174,7 @@ class Site_Header extends Widget_Base {
 			'chat'    => $c->whatsapp,
 			'ask'     => (string) ( $parts['buttons']['call']['attrs']['href'] ?? '' ),
 			'makes'   => $c->makes,
+			'samples' => $c->samples,
 		];
 	}
 }

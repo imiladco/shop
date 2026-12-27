@@ -1,0 +1,109 @@
+/** پنجرهٔ سفارش ساخت زیر مرز موبایل: کاغذ نقشه بالا، قطعهٔ نارنجی زیرش. */
+
+.ck-hd :is(.ck-mk__qr, .ck-mk__more) {
+	display: none;
+}
+
+.ck-hd .ck-q--make .ck-q__lead {
+	font-size: 14px;
+}
+
+.ck-hd .ck-q--make .ck-q__form > .ck-mk__what {
+	height: 116px;
+}
+
+.ck-hd .ck-mk__what :is(textarea, .ck-mk__ink) {
+	padding-left: 62px;
+}
+
+.ck-hd .ck-mk__cam {
+	position: absolute;
+	z-index: 1;
+	bottom: 9px;
+	left: 9px;
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	margin: 0;
+	border-radius: 13px;
+	background: var(--ck-tint);
+	font-size: 23px;
+	line-height: 1;
+	color: var(--ck-brand);
+	cursor: pointer;
+}
+
+.ck-hd .ck-mk__drop {
+	inset: 0 0 auto;
+	height: var(--p);
+	padding: 0 60px 12px;
+}
+
+.ck-hd .ck-mk__drop .ck-icon {
+	margin-bottom: 8px;
+	padding: 15px;
+	border-radius: 20px;
+	font-size: 34px;
+}
+
+.ck-hd .ck-mk__drop b {
+	max-width: none;
+	font-size: 17px;
+	line-height: 27px;
+}
+
+.ck-hd .ck-mk__drop small,
+.ck-hd .is-demo .ck-mk__drop {
+	display: none;
+}
+
+.ck-hd .ck-mk__draw {
+	top: 8px;
+	right: 6px;
+	width: calc(100% - 70px);
+	height: calc(var(--p) - 14px);
+}
+
+.ck-hd .ck-mk__files {
+	top: 12px;
+	right: 12px;
+	left: 62px;
+	display: flex;
+	gap: 10px;
+	height: calc(var(--p) - 70px);
+	overflow: auto hidden;
+}
+
+.ck-hd .ck-mk__files li {
+	flex: none;
+	width: min(220px, 80%);
+}
+
+.ck-hd .ck-mk__files li:only-child {
+	flex: 1;
+}
+
+/* خانهٔ وسط ناو، وقتی پنجره باز است */
+.ck-hd .ck-hd__amber > .is-x,
+.ck-hd .ck-hd__amber.is-open > :is(.ck-hd__make-icon, .ck-hd__label):not(.is-x) {
+	display: none;
+}
+
+.ck-hd .ck-hd__amber.is-open > .ck-hd__label.is-x {
+	display: block;
+}
+
+.ck-hd .ck-hd__amber.is-open > .ck-icon.is-x {
+	position: absolute;
+	top: -15px;
+	left: calc(50% - 17px);
+	display: inline-flex;
+	font-size: 34px;
+}
+
+@media (hover: hover) {
+	.ck-hd .ck-q--make .ck-q__ways a:hover {
+		background: rgb(11 28 77 / 0.1);
+	}
+}

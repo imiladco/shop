@@ -18,6 +18,7 @@ const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHe
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only', url: 'https://shop.test/' } ).window;
 	const media = [];
+	w.TextEncoder = TextEncoder; // jsdom ندارد
 	w.matchMedia = ( query ) => {
 		const m = { query, matches: /reduced-motion/.test( query ) ? reduced : /max-width/.test( query ) ? small : false, listeners: [], addEventListener( e, fn ) { this.listeners.push( fn ); } };
 		media.push( m );
@@ -248,7 +249,7 @@ const tests = {
 	async 'quote: reads words, keeps the list, writes the letter'() {
 		const html = widget( 'Site_Header\\Site_Header', { whatsapp: '09121112233' } );
 		const card = '<div class="ck-card"><h3 class="ck-card__title"><a href="https://shop.test/p1">بیس تارت VDI30</a></h3><a class="ck-card__ask" href="https://wa.me/1">استعلام</a></div>';
-		const t = page( html + card, [ 'shape', 'widgets/quote' ], { reduced: true } );
+		const t = page( html + card, [ 'shape', 'widgets/pair', 'widgets/quote' ], { reduced: true } );
 		const { w, q } = t, dlg = q( '.ck-q' );
 		w.requestAnimationFrame = ( fn ) => w.setTimeout( () => fn( w.performance.now() ), 0 );
 		w.cancelAnimationFrame = w.clearTimeout;
@@ -307,6 +308,78 @@ const tests = {
 		const ask = new w.MouseEvent( 'click', { bubbles: true, cancelable: true } );
 		q( '.ck-card__ask' ).dispatchEvent( ask );
 		assert.ok( ! ask.defaultPrevented, 'without the dialog the link works again' );
+	},
+
+	'sketch: reads the part, its metal, sizes and count'() {
+		const { w } = page( '', [ 'shape', 'widgets/pair', 'widgets/sketch', 'widgets/qr' ] );
+		const read = ( text ) => { const p = w.cnckaranSketch.measure( text, w.cnckaranPair.count ); return JSON.parse( JSON.stringify( { kind: p.kind, metal: p.metal && p.metal[ 0 ], n: p.n, z: p.z, pieces: p.pieces, know: p.know } ) ); };
+		assert.deepEqual( read( '2 عدد بوش برنجی، قطر 60، طول 140' ), { kind: 'bush', metal: 'برنج', n: 0, z: 0, pieces: 2, know: { D: 60, L: 140, h: 0, n: 0, z: 0 } } );
+		assert.deepEqual( read( 'فلنج آلومینیومی، قطر 160، 6 سوراخ' ).know, { D: 160, L: 0, h: 0, n: 6, z: 0 } );
+		assert.deepEqual( read( 'قطر 60 سوراخ 20' ), { kind: 'bush', n: 0, z: 0, pieces: 1, know: { D: 60, L: 0, h: 20, n: 0, z: 0 } }, 'a hole size is not a count' );
+		assert.deepEqual( read( 'ورق 90 در 60 در 12' ).know, { L: 90, W: 60, T: 12 } );
+		assert.equal( read( 'سلام، قیمت می‌خواهم' ).kind, undefined );
+		[ 'پیچ M12 طول 80', 'مهره', 'چرخ دنده 24 دندانه', 'شفت طول 0', 'ورق 1000 در 1 در 1', 'واشر قطر 5 سوراخ 90', 'صفحه 9 سوراخ' ].forEach( ( t ) => {
+			const p = w.cnckaranSketch.measure( t, w.cnckaranPair.count );
+			assert.ok( ! /NaN|Infinity|undefined/.test( w.cnckaranSketch.plot( p, p.to, -70 ) ), t );
+		} );
+		assert.ok( w.cnckaranQr( 'https://wa.me/989121112233' ).startsWith( 'M2 2h' ) );
+		assert.equal( w.cnckaranQr( 'x'.repeat( 107 ) ), '', 'too long for the code' );
+	},
+
+	async 'craft: one dialog at a time, words and files, writes the letter'() {
+		const html = widget( 'Site_Header\\Site_Header', { whatsapp: '09121112233', make_link: { url: 'https://shop.test/#make' } } );
+		const links = '<a class="ck-bt__box" href="#make">ساخت</a><a id="plain" href="#make">بخش ساخت</a>';
+		const { w, q } = page( html + links, [ 'shape', 'widgets/pair', 'widgets/quote', 'widgets/sketch', 'widgets/qr', 'widgets/craft' ], { reduced: true } );
+		w.requestAnimationFrame = ( fn ) => w.setTimeout( () => fn( w.performance.now() ), 0 );
+		w.cancelAnimationFrame = w.clearTimeout;
+		Object.assign( w.HTMLDialogElement.prototype, {
+			show() { this.open = true; }, showModal() { this.open = true; },
+			close() { this.open = false; this.dispatchEvent( new w.Event( 'close' ) ); },
+		} );
+		w.URL.revokeObjectURL = () => {};
+		w.eval( source( 'widgets/site-header' ) );
+		w.cnckaranSiteHeader.init();
+		const hd = q( '.ck-hd' ).ckHeader, dlg = q( '.ck-q--make' ), it = hd.craft;
+		const click = ( e ) => { const ev = new w.MouseEvent( 'click', { bubbles: true, cancelable: true } ); e.dispatchEvent( ev ); return ev.defaultPrevented; };
+
+		assert.ok( click( q( '.ck-hd__amber' ) ) && dlg.open && hd.dock.at === 'make' );
+		assert.ok( q( '.ck-hd__amber' ).classList.contains( 'is-open' ) && dlg.classList.contains( 'is-demo' ) );
+		assert.ok( q( '.ck-mk__draw path' ), 'the sample is drawn' );
+		assert.ok( q( '.ck-mk__more .ck-icon svg' ), 'the label keeps its icon' );
+		click( q( '[data-pod=quote]' ) );
+		assert.ok( ! dlg.open && hd.quote.dlg.open && hd.dock.at === 'quote' );
+		click( q( '.ck-hd__amber' ) );
+		assert.ok( dlg.open && ! hd.quote.dlg.open );
+		click( q( '.ck-hd__amber' ) );
+		assert.ok( ! dlg.open && hd.dock.at === '', 'the same stop closes it' );
+		assert.ok( ! click( q( '#plain' ) ) && ! dlg.open, 'a plain link still goes to the section' );
+		let scrolled = 0;
+		w.document.addEventListener( 'click', () => scrolled++ ); // جای اسکرول نرم المنتور
+		assert.ok( click( q( '.ck-bt__box' ) ) && dlg.open );
+		assert.equal( scrolled, 0, 'the page behind stays where it is' );
+
+		it.text.value = '۲ عدد بوش <b>برنجی</b> قطر ۶۰';
+		it.text.dispatchEvent( new w.Event( 'input', { bubbles: true } ) );
+		assert.ok( dlg.classList.contains( 'is-sized' ) && ! dlg.classList.contains( 'is-demo' ) );
+		assert.equal( q( '.ck-mk__ink b' ), null, 'text, not html' );
+		assert.equal( q( '.ck-mk__ink' ).textContent, it.text.value );
+		it.take( [ new w.File( [ 'x' ], '<i>a.dwg' ), new w.File( [ 'x' ], 'b.pdf' ) ] );
+		assert.equal( w.document.querySelectorAll( '.ck-mk__files li' ).length, 2 );
+		assert.equal( q( '.ck-mk__files i i, .ck-mk__files span i' ), null );
+		click( q( '[data-drop="0"]' ) );
+		assert.deepEqual( [ ...it.files ].map( ( e ) => e.name ), [ 'b.pdf' ] );
+
+		let opened = '';
+		w.open = ( url ) => { opened = decodeURIComponent( url ); };
+		const send = async () => { it.form.dispatchEvent( new w.Event( 'submit', { bubbles: true, cancelable: true } ) ); await tick( 5 ); };
+		await send();
+		assert.ok( ! opened && it.form.querySelector( '.is-bad' ), 'a number is needed' );
+		it.form.elements.phone.value = '09121112233';
+		await send();
+		assert.equal( opened, 'https://wa.me/989121112233?text=سلام، سفارش ساخت قطعه دارم.\n۲ عدد بوش <b>برنجی</b> قطر ۶۰\nنقشه یا عکس را هم می‌فرستم.\nتماس: ۰۹۱۲۱۱۱۲۲۳۳' );
+		assert.ok( it.form.hidden && it.done.textContent.includes( 'فایل را هم' ) );
+		click( dlg.querySelector( '.ck-q__done button' ) );
+		assert.ok( ! it.form.hidden && ! it.files.length && ! it.text.value );
 	},
 };
 

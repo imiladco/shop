@@ -76,6 +76,12 @@ final class Config {
 	/** @var array<string,string>|null متن‌های پنجرهٔ استعلام؛ null = پنجره‌ای نیست */
 	public $quote = null;
 
+	/** @var array<string,string>|null متن‌های پنجرهٔ سفارش ساخت؛ null = پنجره‌ای نیست */
+	public $craft = null;
+
+	/** @var string[] */
+	public $samples = [];
+
 	/** @var int */
 	public $quote_photo = 0;
 
@@ -102,6 +108,13 @@ final class Config {
 			$c->makes       = Quote::makes( self::text( $s['quote_makes'] ?? Quote::MAKES ) );
 			foreach ( [ 'title', 'text', 'hint', 'drop', 'drop_note' ] as $key ) {
 				$c->quote[ $key ] = self::text( $s[ 'quote_' . $key ] ?? '' );
+			}
+		}
+
+		if ( self::on( $s, 'show_craft' ) && '' !== $c->whatsapp ) {
+			$c->samples = Craft::samples( self::text( $s['craft_samples'] ?? Craft::SAMPLES ) );
+			foreach ( [ 'title', 'text', 'label', 'drop', 'drop_note' ] as $key ) {
+				$c->craft[ $key ] = self::text( $s[ 'craft_' . $key ] ?? '' );
 			}
 		}
 

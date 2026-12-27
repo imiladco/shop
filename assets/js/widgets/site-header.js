@@ -1,6 +1,6 @@
 /**
  * هدر سایت: ریل دسته‌ها و پنل انبار، جمع شدن با اسکرول، جستجوی زنده، و ناو
- * موبایل با انبار تمام‌صفحه و پنل تماس. پنجرهٔ استعلام در quote.js است.
+ * موبایل با انبار تمام‌صفحه و پنل تماس. پنجره‌های استعلام و سفارش ساخت در quote.js و craft.js هستند.
  *
  * همهٔ متن‌ها، عددها و لینک‌ها در HTML هستند؛ اینجا فقط رفتار است. مرز موبایل
  * از المنتور می‌آید (data-ck-hd → edge).
@@ -625,6 +625,9 @@
 		to( name ) {
 			const e = name === 'make' ? this.amber : this.stop( name );
 			this.pod.classList.toggle( 'is-idle', ! e );
+			if ( this.amber && this.hd.craft ) {
+				this.amber.classList.toggle( 'is-open', this.at === 'make' );
+			}
 			this.stops.forEach( ( s ) => {
 				s.classList.toggle( 'is-on', s === e );
 				if ( s.hasAttribute( 'aria-expanded' ) ) {
@@ -639,15 +642,13 @@
 			this.pod.style.setProperty( '--pw', w + 'px' );
 		}
 
-		/** هر بار یک پنل، همه پشت ناو: stock تمام‌صفحه، quote و tel بالای ناو، خالی = بسته */
+		/** هر بار یک پنل، همه پشت ناو: stock تمام‌صفحه، quote و make و tel بالای ناو، خالی = بسته */
 		open( name ) {
 			if ( name === this.at ) {
 				return;
 			}
 			this.at = name;
-			if ( this.hd.quote && name !== 'quote' ) {
-				this.hd.quote.shut();
-			}
+			this.hd.dialogs.forEach( ( d ) => d.stop !== name && d.shut() );
 			if ( this.depot ) {
 				const box = this.stop( 'stock' ) && this.stop( 'stock' ).getBoundingClientRect();
 				if ( box ) {
@@ -662,7 +663,7 @@
 			}
 			this.pod.classList.toggle( 'is-calling', name === 'tel' );
 			this.pod.classList.remove( 'is-slim', 'is-writing' );
-			this.veil.classList.toggle( 'is-in', name === 'tel' || name === 'quote' );
+			this.veil.classList.toggle( 'is-in', !! name && name !== 'stock' );
 			this.behind( !! name );
 			this.to( name || this.home );
 			if ( name === 'stock' ) {
@@ -745,8 +746,9 @@
 		}
 
 		pick( name ) {
-			if ( name === 'quote' && name !== this.at ) {
-				this.hd.quote.open();
+			const dialog = this.hd.dialogs.find( ( d ) => d.stop === name );
+			if ( dialog && name !== this.at ) {
+				dialog.open();
 			} else {
 				this.open( name === this.at ? '' : name );
 			}
@@ -788,7 +790,15 @@
 				}
 			} ) );
 			if ( this.amber ) {
-				on( this.amber, 'click', () => this.open( '' ) );
+				on( this.amber, 'click', ( ev ) => {
+					if ( hd.craft ) {
+						ev.preventDefault();
+						ev.stopPropagation(); // وگرنه صفحهٔ پشت تا ‎#make‎ می‌رود
+						this.pick( 'make' );
+					} else {
+						this.open( '' );
+					}
+				} );
 			}
 			on( veil, 'click', () => this.open( '' ) );
 			if ( depot ) {
@@ -807,7 +817,7 @@
 			}
 			on( document, 'keydown', ( e ) => {
 				if ( e.key === 'Escape' && this.at && ! hd.wide && ! e.defaultPrevented ) {
-					const was = this.stop( this.at );
+					const was = this.at === 'make' ? this.amber : this.stop( this.at );
 					this.open( '' );
 					if ( was ) {
 						was.focus();
@@ -933,8 +943,13 @@
 			this.rail = el.querySelector( '.ck-hd__plate' ) ? new Rail( this ) : null;
 			this.search = form ? new Search( this, form ) : null;
 			this.dock = el.querySelector( '.ck-hd__pod' ) ? new Dock( this ) : null;
-			const quote = el.querySelector( '.ck-q' );
-			this.quote = quote && quote.showModal && window.cnckaranQuote ? window.cnckaranQuote( this, quote, { fa, en, safe, lie, link, roll, phone } ) : null;
+			const dialog = ( selector, make ) => {
+				const dlg = el.querySelector( selector );
+				return dlg && dlg.showModal && make ? make( this, dlg, { fa, en, safe, lie, link, roll, phone } ) : null;
+			};
+			this.quote = dialog( '.ck-q:not(.ck-q--make)', window.cnckaranQuote );
+			this.craft = dialog( '.ck-q--make', window.cnckaranCraft );
+			this.dialogs = [ this.quote, this.craft ].filter( Boolean );
 			el.classList.add( 'is-live' );
 			this.listen();
 			this.fit();
@@ -958,9 +973,7 @@
 		}
 
 		destroy() {
-			if ( this.quote ) {
-				this.quote.close();
-			}
+			this.dialogs.forEach( ( d ) => d.close() );
 			this.off.forEach( ( fn ) => fn() );
 			if ( this.dock ) {
 				this.dock.behind( false );
@@ -969,8 +982,8 @@
 
 		fit() {
 			const row = this.search && this.search.form;
-			if ( this.quote && this.wide !== this.was ) {
-				this.quote.close(); // آن سوی مرز، پنجره شکل دیگری دارد
+			if ( this.wide !== this.was ) {
+				this.dialogs.forEach( ( d ) => d.close() ); // آن سوی مرز، پنجره شکل دیگری دارد
 			}
 			this.was = this.wide;
 			if ( this.holder ) {

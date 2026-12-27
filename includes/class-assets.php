@@ -35,6 +35,7 @@ final class Assets {
 		'cnckaran-links'          => 'assets/css/widgets/links.css',
 		'cnckaran-site-header'    => 'assets/css/widgets/site-header.css',
 		'cnckaran-quote'          => 'assets/css/widgets/quote.css',
+		'cnckaran-craft'          => 'assets/css/widgets/craft.css',
 	];
 
 	/**
@@ -43,9 +44,9 @@ final class Assets {
 	 * شروع کند، ویجت‌ها هم همان‌جا عوض می‌شوند.
 	 */
 	private const DEVICE_STYLES = [
-		'desktop' => [ 'site-header', 'quote' ], // بالاتر از مرز موبایل
+		'desktop' => [ 'site-header', 'quote', 'craft' ], // بالاتر از مرز موبایل
 		'tablet' => [ 'trust', 'brands' ],
-		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links', 'site-header', 'quote' ],
+		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links', 'site-header', 'quote', 'craft' ],
 	];
 
 	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */
@@ -53,6 +54,7 @@ final class Assets {
 		'cnckaran-icon-header' => [ 'cnckaran-section-header' ],
 		'cnckaran-site-header' => [ 'cnckaran-logo' ],
 		'cnckaran-quote'       => [ 'cnckaran-site-header' ],
+		'cnckaran-craft'       => [ 'cnckaran-quote' ],
 	];
 
 	/** هندل => [مسیر نسبی, وابستگی‌ها] */
@@ -67,8 +69,12 @@ final class Assets {
 		'cnckaran-joint'          => [ 'assets/js/widgets/joint.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-identity'       => [ 'assets/js/widgets/identity.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-links'          => [ 'assets/js/widgets/links.js', [] ],
-		'cnckaran-site-header'    => [ 'assets/js/widgets/site-header.js', [ 'cnckaran-shape', 'cnckaran-quote' ] ],
-		'cnckaran-quote'          => [ 'assets/js/widgets/quote.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-site-header'    => [ 'assets/js/widgets/site-header.js', [ 'cnckaran-shape', 'cnckaran-quote', 'cnckaran-craft' ] ],
+		'cnckaran-pair'           => [ 'assets/js/widgets/pair.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-quote'          => [ 'assets/js/widgets/quote.js', [ 'cnckaran-pair' ] ],
+		'cnckaran-sketch'         => [ 'assets/js/widgets/sketch.js', [] ],
+		'cnckaran-qr'             => [ 'assets/js/widgets/qr.js', [] ],
+		'cnckaran-craft'          => [ 'assets/js/widgets/craft.js', [ 'cnckaran-pair', 'cnckaran-sketch', 'cnckaran-qr' ] ],
 	];
 
 	public function hook(): void {

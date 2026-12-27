@@ -44,7 +44,7 @@ final class Quote {
 			. '<label class="ck-q__drop" for="' . $id . '-shots"><b>' . esc_html( $c->quote['drop'] ) . '</b><small>' . esc_html( $c->quote['drop_note'] ) . '</small></label>'
 			. '<div class="ck-q__list"><ul aria-label="' . esc_attr__( 'قطعه‌های این استعلام', 'cnckaran-core' ) . '"></ul>'
 			. '<input type="file" class="ck-q__one" accept="image/*" tabindex="-1" aria-label="' . esc_attr__( 'عکس این قطعه', 'cnckaran-core' ) . '" hidden></div></div>'
-			. '<div class="ck-q__part"><div class="ck-q__in">' . self::form( $c, $id, $title ) . self::done() . self::ways( $c ) . '</div>'
+			. '<div class="ck-q__part"><div class="ck-q__in">' . self::form( $c, $id, $title ) . self::done( __( 'استعلام تازه', 'cnckaran-core' ) ) . self::ways( $c ) . '</div>'
 			. '<div class="ck-q__sign" aria-hidden="true">' . self::icon( 'camera' ) . '<p><b></b>' . esc_html__( 'قلم', 'cnckaran-core' ) . '</p></div></div>'
 			. '<template class="ck-q__icons">' . self::spares( [ 'camera', 'plus', 'minus', 'close' ] ) . '</template></dialog>';
 	}
@@ -68,21 +68,29 @@ final class Quote {
 			. '<label class="ck-hd__fld ck-q__machine"><span>' . esc_html__( 'برند و مدل دستگاه، اگر می‌دانید', 'cnckaran-core' ) . '</span><input type="text" name="machine" autocomplete="off"><b class="ck-q__make" dir="ltr" hidden></b></label>'
 			. '<div class="ck-q__kind" role="radiogroup" aria-label="' . esc_attr__( 'نو یا استوک', 'cnckaran-core' ) . '">' . $kinds . '</div>'
 			. '<p class="ck-q__hint" role="status"></p>'
-			. '<label class="ck-hd__fld"><span data-label>' . esc_html__( 'شمارهٔ تماس', 'cnckaran-core' ) . '</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr">' . self::icon( 'check' ) . '</label>'
-			. '<button type="submit" class="ck-hd__send">' . esc_html__( 'با من تماس بگیرید', 'cnckaran-core' ) . '</button></form>';
+			. self::phone( __( 'با من تماس بگیرید', 'cnckaran-core' ) ) . '</form>';
 	}
 
-	private static function done(): string {
-		return '<div class="ck-q__done" role="status" hidden>' . self::icon( 'check' ) . '<b>' . esc_html__( 'واتساپ باز شد', 'cnckaran-core' ) . '</b><p></p><button type="button">' . esc_html__( 'استعلام تازه', 'cnckaran-core' ) . '</button></div>';
+	/* ---------- مشترک با پنجرهٔ سفارش ساخت ---------- */
+
+	/** خانهٔ شماره و دکمهٔ ارسال */
+	public static function phone( string $send ): string {
+		return '<label class="ck-hd__fld"><span data-label>' . esc_html__( 'شمارهٔ تماس', 'cnckaran-core' ) . '</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr">' . self::icon( 'check' ) . '</label>'
+			. '<button type="submit" class="ck-hd__send">' . esc_html( $send ) . '</button>';
 	}
 
-	private static function ways( Config $c ): string {
+	public static function done( string $again ): string {
+		return '<div class="ck-q__done" role="status" hidden>' . self::icon( 'check' ) . '<b>' . esc_html__( 'واتساپ باز شد', 'cnckaran-core' ) . '</b><p></p><button type="button">' . esc_html( $again ) . '</button></div>';
+	}
+
+	/** @param bool $phones شماره‌ها هم بیایند؟ */
+	public static function ways( Config $c, bool $phones = true ): string {
 		$chat = '';
 		$tel  = '';
 		foreach ( $c->networks as $network ) {
 			$chat .= '' !== $network['url'] ? '<a' . Attrs::html( [ 'href' => $network['url'], 'data-way' => $network['key'], 'target' => '_blank', 'rel' => 'noopener' ] ) . '>' . self::icon( $network['key'] ) . esc_html( $network['text'] ) . '</a>' : '';
 		}
-		foreach ( $c->phones as $phone ) {
+		foreach ( $phones ? $c->phones : [] as $phone ) {
 			$tel .= '<a href="' . esc_url( $phone['url'], [ 'tel' ] ) . '">' . self::icon( $phone['mobile'] ? 'nav-mobile' : 'nav-phone' ) . '<bdi dir="ltr">' . esc_html( $phone['text'] ) . '</bdi></a>';
 		}
 
@@ -92,13 +100,13 @@ final class Quote {
 	}
 
 	/** آیکون‌هایی که اسکریپت در ردیف‌های لیست می‌گذارد */
-	private static function spares( array $names ): string {
+	public static function spares( array $names ): string {
 		return implode( '', array_map( static function ( $name ) {
 			return '<i data-icon="' . $name . '">' . self::icon( $name ) . '</i>';
 		}, $names ) );
 	}
 
-	private static function icon( string $name ): string {
+	public static function icon( string $name ): string {
 		return Icons::wrap( Icons::design( $name ), '' );
 	}
 }

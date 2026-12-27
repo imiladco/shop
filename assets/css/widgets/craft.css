@@ -1,0 +1,380 @@
+/** پنجرهٔ سفارش ساخت: قطعهٔ نارنجی که در کاغذ نقشهٔ آبی می‌نشیند. پوستهٔ مشترک در quote*.css است؛ craft.desktop.css و craft.mobile.css دو شکلش را می‌سازند. */
+
+.ck-hd .ck-q--make {
+	--ck-q-on: var(--ck-mk-on, var(--ck-hd-navy));
+	--ck-q-w: var(--ck-mk-w, 980px);
+	--ck-q-h: var(--ck-mk-h, 452px);
+	--ck-hd-send-bg: var(--ck-mk-send, var(--ck-hd-navy));
+	--ck-hd-send-bg-hover: var(--ck-mk-send-hover, var(--ck-brand));
+	--ck-hd-send-color: var(--ck-mk-send-color, #fff);
+	--line: var(--ck-mk-line, #fff);
+}
+
+.ck-hd .ck-q--make .ck-q__part {
+	background: linear-gradient(150deg, var(--ck-mk-c1, #ffc24a), var(--ck-mk-c2, var(--ck-hd-amber)) 55%, var(--ck-mk-c3, #fca70c));
+}
+
+.ck-hd .ck-q--make .ck-q__form > .ck-mk__what {
+	grid-column: 1 / -1;
+}
+
+.ck-hd .ck-q--make .ck-q__lead {
+	font-size: 15.5px;
+	font-weight: 500;
+	opacity: 1;
+}
+
+.ck-hd .ck-q--make .ck-hd__fld:is(:has(:is(input, textarea):focus), .is-bad) {
+	box-shadow: 0 0 0 3px var(--ck-hd-navy);
+}
+
+.ck-hd .ck-q--make .ck-mk__what:not(:has(textarea:focus)) {
+	box-shadow: none;
+}
+
+.ck-hd .ck-q--make .ck-hd__fld.is-bad > span:not(.ck-icon) {
+	color: #b42318;
+}
+
+.ck-hd .ck-q--make .ck-mk__what > span {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--ck-hd-fld-label, var(--ck-hd-navy));
+}
+
+.ck-hd .ck-mk__what :is(textarea, .ck-mk__ink) {
+	padding: 34px 16px 6px;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 30px;
+	text-align: start;
+}
+
+/* واژه‌های فهمیده‌شده، پشت نوشته */
+.ck-hd .ck-mk__ink {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	color: transparent;
+}
+
+.ck-hd .ck-mk__ink mark {
+	padding: 3px 0;
+	border-radius: 6px;
+	background: #ffe7b3;
+	box-shadow: 0 0 0 1px #ffe7b3;
+	color: inherit;
+}
+
+.ck-hd .ck-mk__what textarea {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	margin: 0;
+	border: 0;
+	border-radius: inherit;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	resize: none;
+	scrollbar-width: none;
+}
+
+.ck-hd .ck-mk__what textarea::placeholder {
+	font-weight: 500;
+	color: var(--ck-hd-fld-label, var(--ck-t2));
+	opacity: 1;
+}
+
+.ck-hd .ck-q--make .ck-q__done > .ck-icon {
+	background: var(--ck-hd-navy);
+	color: var(--ck-hd-amber);
+}
+
+.ck-hd .ck-q--make .ck-q__done p {
+	opacity: 1;
+}
+
+.ck-hd .ck-q--make .ck-q__done button:is(button, :hover, :focus) {
+	background: rgb(11 28 77 / 0.12);
+	color: inherit;
+}
+
+.ck-hd .ck-q--make .ck-q__done button:is(button):hover {
+	background: rgb(11 28 77 / 0.2);
+}
+
+.ck-hd .ck-q--make .ck-q__say {
+	opacity: 1;
+}
+
+.ck-hd .ck-q--make .ck-q__pin {
+	display: none;
+}
+
+.ck-hd .ck-q--make .ck-q__ways a:focus-visible {
+	outline-offset: -3px;
+}
+
+/* ---------- کاغذ نقشه ---------- */
+.ck-hd .ck-mk__sheet {
+	background: linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(160deg, var(--ck-mk-s1, #2b50d6), var(--ck-mk-s2, #1c3cab));
+	color: var(--line);
+}
+
+.ck-hd .ck-mk__sheet::after {
+	display: none;
+}
+
+.ck-hd .ck-mk__sheet.is-over {
+	filter: brightness(1.12);
+}
+
+.ck-hd .ck-mk__file {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.ck-hd .ck-mk__drop {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	margin: 0;
+	text-align: center;
+	color: inherit;
+	cursor: pointer;
+}
+
+.ck-hd .ck-mk__drop .ck-icon {
+	background: rgb(255 255 255 / 0.14);
+}
+
+.ck-hd .ck-mk__drop b {
+	max-width: 13em;
+	font-weight: 900;
+	text-wrap: balance;
+}
+
+.ck-hd .ck-mk__drop small {
+	margin-top: 4px;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 26px;
+	opacity: 0.9;
+}
+
+.ck-hd .is-demo .ck-mk__drop .ck-icon,
+.ck-hd :is(.has-files, .is-sized) .ck-mk__drop,
+.ck-hd .has-files .ck-mk__draw,
+.ck-hd .ck-q--make:not(.has-files) .ck-mk__files,
+.ck-hd .ck-q--make:not(.has-files, .is-sized) .ck-mk__more {
+	display: none;
+}
+
+.ck-hd .ck-q--make:not(.is-demo) .ck-mk__drop {
+	justify-content: center;
+	padding-bottom: 0;
+}
+
+.ck-hd .ck-mk__sheet:has(.ck-mk__file:focus-visible) :is(.ck-mk__drop, .ck-mk__more) {
+	outline: 2px solid var(--line);
+	outline-offset: -4px;
+	border-radius: 26px;
+}
+
+.ck-hd .ck-mk__draw {
+	position: absolute;
+	overflow: visible;
+	font-size: 15px;
+	transition: opacity 0.25s;
+}
+
+.ck-hd .ck-q--make:not(.is-sized) .ck-mk__draw {
+	pointer-events: none;
+}
+
+.ck-hd .ck-q--make:not(.is-sized, .is-demo) .ck-mk__draw {
+	opacity: 0;
+}
+
+.ck-hd .ck-mk__draw text {
+	fill: var(--line);
+	font-weight: 800;
+	text-anchor: middle;
+}
+
+.ck-hd .ck-mk__draw :is(path, rect, circle) {
+	fill: none;
+	stroke: var(--line);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ck-hd .ck-mk__draw .is-fill {
+	fill: rgb(255 255 255 / 0.1);
+}
+
+.ck-hd .ck-mk__draw .is-thin {
+	stroke: var(--ck-mk-size, var(--ck-hd-amber));
+	stroke-width: 1;
+}
+
+.ck-hd .ck-mk__draw .is-axis {
+	stroke-width: 1;
+	stroke-dasharray: 12 4 2 4;
+	opacity: 0.6;
+}
+
+.ck-hd .ck-mk__draw .is-edge {
+	stroke-width: 1.2;
+	opacity: 0.8;
+}
+
+.ck-hd .ck-mk__draw .is-hid {
+	stroke-width: 1.4;
+	stroke-dasharray: 6 4;
+	opacity: 0.85;
+}
+
+/* رنگ فلز را sketch.js می‌گذارد */
+.ck-hd .ck-mk__draw.is-metal .is-fill {
+	stroke-width: 1.6;
+}
+
+.ck-hd .ck-mk__draw.is-metal :is(.is-edge, .is-hid) {
+	stroke: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-mk__draw.is-metal .is-edge {
+	opacity: 0.45;
+}
+
+/* ---------- فایل‌ها ---------- */
+.ck-hd .ck-mk__files {
+	position: absolute;
+	scrollbar-width: thin;
+	scrollbar-color: rgb(255 255 255 / 0.7) transparent;
+}
+
+.ck-hd .ck-mk__files li {
+	position: relative;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	overflow: hidden;
+	min-height: 0;
+	border-radius: 18px;
+	background: #fff;
+	text-align: center;
+	color: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-mk__files img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ck-hd .ck-mk__files b {
+	padding: 0 14px;
+	border-radius: 12px;
+	background: var(--ck-hd-navy);
+	font-size: 17px;
+	font-weight: 800;
+	line-height: 40px;
+	color: #fff;
+}
+
+.ck-hd .ck-mk__files li > span {
+	overflow: hidden;
+	max-width: 136px;
+	margin-top: 8px;
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 22px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ck-hd .ck-mk__files small {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	padding: 0 10px;
+	border-radius: 9px;
+	background: #ffe7b3;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 28px;
+}
+
+.ck-hd .ck-mk__files button:is(button, :focus) {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: var(--ck-hd-navy);
+	color: #fff;
+}
+
+.ck-hd .ck-mk__files button:is(button):hover {
+	background: var(--ck-brand);
+}
+
+.ck-hd .ck-mk__files button .ck-icon {
+	--ck-icon-stroke: 2.4;
+	font-size: 16px;
+}
+
+.ck-hd .ck-mk__more {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	border-radius: 14px;
+	background: rgb(255 255 255 / 0.16);
+	font-size: 15px;
+	font-weight: 700;
+	color: inherit;
+	cursor: pointer;
+}
+
+.ck-hd .ck-mk__more:hover {
+	background: rgb(255 255 255 / 0.26);
+}
+
+.ck-hd .ck-mk__more .ck-icon {
+	--ck-icon-stroke: 2.4;
+	font-size: 18px;
+}
+
+.ck-hd .ck-mk__sheet[inert] :is(button, small, .ck-mk__more) {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ck-hd .ck-mk__files li {
+		animation: ck-q-soften 0.3s;
+	}
+}

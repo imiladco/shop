@@ -1,5 +1,6 @@
 <?php
 use Cnckaran_Core\Support\Icons;
+use Cnckaran_Core\Widgets\Site_Header\Craft;
 use Cnckaran_Core\Widgets\Site_Header\Quote;
 use Cnckaran_Core\Widgets\Site_Header\Search;
 use Cnckaran_Core\Widgets\Site_Header\Site_Header;
@@ -131,15 +132,34 @@ test( 'site header: quote dialog needs a WhatsApp number', function () {
 	T::contains( '<button type="button" class="ck-hd__stop" data-pod="quote" aria-expanded="false"', $html );
 	T::eq( 2, substr_count( $html, 'ck-hd__badge' ) );
 	T::contains( 'href="https://wa.me/989121112233" data-way="whatsapp"', $html, 'an empty WhatsApp row uses the number' );
-	T::eq( 2, substr_count( $html, 'data-way=' ), 'a messenger without an address is left out' );
+	T::eq( 2, substr_count( explode( 'ck-q--make', $html )[0], 'data-way=' ), 'a messenger without an address is left out' );
 	T::eq( 17, count( header_data( $html )['makes'] ) );
 	preg_match_all( '/ id="([^"]+)"/', $html, $m );
 	T::eq( count( $m[1] ), count( array_unique( $m[1] ) ), 'unique ids' );
-	T::not_contains( '<dialog', widget_html( Site_Header::class, $on + [ 'show_quote' => '' ] ) );
-	T::contains( '<dialog', widget_html( Site_Header::class, $on + [ 'show_dock' => '' ] ) );
+	T::not_contains( '<dialog', widget_html( Site_Header::class, $on + [ 'show_quote' => '', 'show_craft' => '' ] ) );
+	T::contains( '<dialog class="ck-q"', widget_html( Site_Header::class, $on + [ 'show_dock' => '' ] ) );
 	$bad = '"><script>x</script>';
 	T::not_contains( '<script', widget_html( Site_Header::class, $on + [ 'quote_title' => $bad, 'quote_text' => $bad, 'quote_hint' => $bad, 'quote_drop' => $bad, 'quote_drop_note' => $bad, 'quote_makes' => $bad ] ) );
 	T::eq( [ [ 'HAAS', [ 'هاس', 'هس' ] ], [ 'X', [] ] ], Quote::makes( " HAAS : هاس، هس ,\r\n\n: بی‌نام\nX" ) );
+} );
+
+test( 'site header: craft dialog needs a WhatsApp number', function () {
+	$html = widget_html( Site_Header::class );
+	T::not_contains( 'ck-q--make', $html );
+	T::not_contains( 'aria-haspopup', $html, 'without the dialog it stays a plain link' );
+	$on   = [ 'whatsapp' => '09121112233', 'networks' => [ [ 'network' => 'whatsapp' ] ] ];
+	$html = widget_html( Site_Header::class, $on );
+	T::eq( 1, substr_count( $html, 'class="ck-q ck-q--make"' ) );
+	T::eq( 3, count( header_data( $html )['samples'] ) );
+	preg_match_all( '/ id="([^"]+)"/', $html, $m );
+	T::eq( count( $m[1] ), count( array_unique( $m[1] ) ), 'unique ids' );
+	preg_match_all( '/ (?:for|aria-labelledby)="([^"]+)"/', $html, $f );
+	T::eq( [], array_values( array_diff( $f[1], $m[1] ) ), 'labels point at something' );
+	T::not_contains( 'ck-q--make', widget_html( Site_Header::class, $on + [ 'show_craft' => '' ] ) );
+	T::contains( 'ck-q--make', widget_html( Site_Header::class, $on + [ 'show_quote' => '' ] ), 'works without the quote dialog' );
+	$bad = '"><script>x</script>';
+	T::not_contains( '<script', widget_html( Site_Header::class, $on + [ 'craft_title' => $bad, 'craft_text' => $bad, 'craft_label' => $bad, 'craft_drop' => $bad, 'craft_drop_note' => $bad, 'craft_samples' => $bad ] ) );
+	T::eq( [ 'الف', 'ب' ], Craft::samples( " الف \r\n\nب\n" ) );
 } );
 
 test( 'site header: new icons render', function () {

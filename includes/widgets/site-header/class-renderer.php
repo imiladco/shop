@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *       .ck-hd__top > .ck-hd__row        لوگو، منو، جستجو، دکمه‌ها
  *       .ck-hd__rail > .ck-hd__plate     ریل دسته‌ها + پنل انبار (دسکتاپ)
  *     dialog.ck-q                        پنجرهٔ استعلام (Quote)
+ *     dialog.ck-q--make                  پنجرهٔ سفارش ساخت (Craft)
  *     .ck-hd__veil · .ck-hd__depot · .ck-hd__pod   پرده، انبار تمام‌صفحه و ناو (موبایل)
  *
  * عددها و لینک‌ها از سرور می‌آیند؛ site-header.js فقط حرکت و باز و بسته شدن را
@@ -49,6 +50,7 @@ final class Renderer {
 			. '</div></div>' . $r->rail() . '</div>'
 			. ( $c->dock ? '<div class="ck-hd__veil"></div>' . $r->depot() . $r->pod() : '' )
 			. ( $c->quote ? Quote::render( $c, $parts['quote'], $id ) : '' )
+			. ( $c->craft ? Craft::render( $c, $id ) : '' )
 			. '</div>';
 	}
 
@@ -132,7 +134,7 @@ final class Renderer {
 			. $this->store()
 			. '<a class="ck-hd__st ck-hd__all" data-st="all"' . self::href( $this->p['all'] ) . ' aria-expanded="false" aria-controls="' . $id . '-store">' . self::icon( 'nav-hall' ) . '<span>' . esc_html( $this->c->all_text ) . '</span>' . self::icon( 'chevron-down', 'ck-hd__chev' ) . '</a>'
 			. '<ul class="ck-hd__stations">' . $list . '</ul>'
-			. ( '' !== $make['text'] ? '<a class="ck-hd__make"' . self::href( $make['attrs'] ) . '><svg class="ck-hd__key" aria-hidden="true" focusable="false"><path/><path/></svg>' . $make['icon'] . '<span>' . esc_html( $make['text'] ) . '</span></a>' : '' )
+			. ( '' !== $make['text'] ? '<a class="ck-hd__make"' . self::href( $make['attrs'] ) . $this->craft_attr() . '><svg class="ck-hd__key" aria-hidden="true" focusable="false"><path/><path/></svg>' . $make['icon'] . '<span>' . esc_html( $make['text'] ) . '</span></a>' : '' )
 			. '</div></nav>';
 	}
 
@@ -212,7 +214,7 @@ final class Renderer {
 			$html .= '<button type="button" class="ck-hd__stop" data-pod="stock" aria-expanded="false" aria-controls="' . $this->id . '-depot">' . self::stop( 'hall', $text['stock'] ) . '</button>';
 		}
 		if ( '' !== $make['text'] ) {
-			$html .= '<a class="ck-hd__amber" data-pod="make"' . self::href( $make['attrs'] ) . '><svg class="ck-hd__key" aria-hidden="true" focusable="false"><defs><linearGradient id="' . $this->id . '-am" x2="0" y2="1"><stop class="is-1"/><stop class="is-2" offset="1"/></linearGradient></defs><path/><path fill="url(#' . $this->id . '-am)"/></svg>' . $make['icon'] . '<span>' . esc_html( $make['text'] ) . '</span></a>';
+			$html .= '<a class="ck-hd__amber" data-pod="make"' . self::href( $make['attrs'] ) . $this->craft_attr() . '><svg class="ck-hd__key" aria-hidden="true" focusable="false"><defs><linearGradient id="' . $this->id . '-am" x2="0" y2="1"><stop class="is-1"/><stop class="is-2" offset="1"/></linearGradient></defs><path/><path fill="url(#' . $this->id . '-am)"/></svg>' . $make['icon'] . '<span class="ck-hd__label">' . esc_html( $make['text'] ) . '</span>' . ( $this->c->craft ? self::shut() : '' ) . '</a>';
 		}
 		if ( '' !== $text['quote'] ) {
 			$html .= $this->c->quote
@@ -229,8 +231,16 @@ final class Renderer {
 
 	/** سه آیکون روی هم؛ CSS بر پایهٔ حالت یکی را نشان می‌دهد */
 	private static function stop( string $icon, string $text ): string {
-		return self::icon( 'nav-' . $icon, 'is-off' ) . self::icon( 'nav-' . $icon . '-on', 'is-on' ) . self::icon( 'close', 'is-x' )
-			. '<span class="ck-hd__label">' . esc_html( $text ) . '</span><span class="ck-hd__label is-x">' . esc_html__( 'بستن', 'cnckaran-core' ) . '</span>';
+		return self::icon( 'nav-' . $icon, 'is-off' ) . self::icon( 'nav-' . $icon . '-on', 'is-on' ) . '<span class="ck-hd__label">' . esc_html( $text ) . '</span>' . self::shut();
+	}
+
+	/** همان خانه، وقتی پنلش باز است */
+	private static function shut(): string {
+		return self::icon( 'close', 'is-x' ) . '<span class="ck-hd__label is-x">' . esc_html__( 'بستن', 'cnckaran-core' ) . '</span>';
+	}
+
+	private function craft_attr(): string {
+		return $this->c->craft ? ' aria-haspopup="dialog"' : '';
 	}
 
 	/** تعداد قلم‌های لیست استعلام */

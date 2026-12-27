@@ -125,6 +125,7 @@ trait Style_Controls {
 		$this->end_controls_section();
 
 		$this->quote_style_controls( $root );
+		$this->craft_style_controls( $root );
 	}
 
 	/** @param array<string,array{0:string,1:string,2:int[]}> $rows شناسه => [برچسب، متغیر CSS، بازه] */
