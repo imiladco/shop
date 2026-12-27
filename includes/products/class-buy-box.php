@@ -30,14 +30,12 @@ final class Buy_Box {
 	}
 
 	/**
-	 * قیمت از زیر عنوان به جعبهٔ خرید می‌رود و توضیح کوتاه زیر جعبه، تا قیمت و
-	 * دکمه زودتر دیده شوند. همین‌جا، تا بعد از چیدمان پوسته باشد.
+	 * قیمت از زیر عنوان به جعبهٔ خرید می‌رود، زیر توضیح کوتاه. همین‌جا، تا بعد از
+	 * چیدمان پوسته باشد.
 	 */
 	public static function arrange(): void {
 		$hook = 'woocommerce_single_product_summary';
 		remove_action( $hook, 'woocommerce_template_single_price', 10 );
-		remove_action( $hook, 'woocommerce_template_single_excerpt', 20 );
-		add_action( $hook, 'woocommerce_template_single_excerpt', 35 );
 		add_action( $hook, [ self::class, 'facts' ], 8 );
 		add_action( $hook, [ self::class, 'open' ], 29 );
 		add_action( $hook, [ self::class, 'close' ], 31 );
@@ -81,11 +79,11 @@ final class Buy_Box {
 
 		// متن زمان را مرورگر می‌نویسد؛ صفحه ممکن است ساعت‌ها در کش مانده باشد
 		$badge = '<p class="ck-live" data-state="' . esc_attr( $data['state'] ) . '"' . ( '' === $data['state'] ? ' hidden' : '' ) . '>'
-			. '<i aria-hidden="true"></i><b>' . esc_html( $live['label'] ) . '</b><time datetime="' . esc_attr( gmdate( 'c', $data['at'] ) ) . '"></time></p>';
+			. '<b><i aria-hidden="true"></i>' . esc_html( $live['label'] ) . '</b><time datetime="' . esc_attr( gmdate( 'c', $data['at'] ) ) . '"></time></p>';
 
 		return '<div class="ck-buy__price" data-ck-price="' . absint( $product->get_id() ) . '" data-url="' . esc_url( rest_url( 'cnckaran/v1/price/' ) ) . '" data-at="' . $data['at'] . '" data-amount="' . esc_attr( (string) $data['amount'] ) . '">'
+			. '<span class="ck-buy__label">' . esc_html__( 'قیمت هر عدد', 'cnckaran-core' ) . '</span><strong class="ck-buy__now" aria-live="polite">' . $data['html'] . '</strong>'
 			. $badge
-			. '<p class="ck-buy__row"><span class="ck-buy__label">' . esc_html__( 'قیمت هر عدد', 'cnckaran-core' ) . '</span><strong class="ck-buy__now" aria-live="polite">' . $data['html'] . '</strong></p>'
 			. '<p class="ck-buy__sum" hidden></p>'
 			. ( '' !== $live['note'] ? '<p class="ck-buy__note"' . ( 'live' === $data['state'] ? '' : ' hidden' ) . '>' . esc_html( $live['note'] ) . '</p>' : '' ) . '</div>';
 	}
