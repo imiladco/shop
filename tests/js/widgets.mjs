@@ -16,7 +16,7 @@ const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
-	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only' } ).window;
+	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only', url: 'https://shop.test/' } ).window;
 	const media = [];
 	w.matchMedia = ( query ) => {
 		const m = { query, matches: /reduced-motion/.test( query ) ? reduced : /max-width/.test( query ) ? small : false, listeners: [], addEventListener( e, fn ) { this.listeners.push( fn ); } };
@@ -287,7 +287,7 @@ const tests = {
 		assert.equal( it.items.length, 3, 'a product is listed once' );
 		assert.ok( q( '.ck-card__ask' ).classList.contains( 'is-in' ) );
 		click( q( '.ck-q__list [data-id]:last-child [data-by="-1"]' ) );
-		assert.equal( JSON.parse( w.sessionStorage?.getItem?.( 'ck-quote' ) ?? '[0,0]' ).length, 2 );
+		assert.equal( JSON.parse( w.sessionStorage.getItem( 'ck-quote' ) ).length, 2 );
 
 		let opened = '';
 		w.open = ( url ) => { opened = decodeURIComponent( url ); };
