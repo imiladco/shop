@@ -478,7 +478,7 @@
 				el( 'div.cks-talk', {}, el( 'p', {}, letter, el( 'time', {}, '۱۰:۲۴ ✓✓' ) ) ) ),
 				el( 'a.cks-btn.cks-btn--soft', { target: '_blank', rel: 'noopener', hidden: ! to, href: to ? 'https://wa.me/' + world( to ) + '?text=' + encodeURIComponent( letter ) : '#' }, 'ارسال آزمایشی' ) );
 		} else if ( section === 'product' ) {
-			kids.push( el( 'div.cks-buy', {}, el( 'small', {}, 'قیمت هر عدد' ), el( 'strong', {}, boot.sample.price ), data.live.on && el( 'p.cks-pulse', {}, el( 'b', {}, el( 'i' ), data.live.label ), el( 'span', {}, '۳ دقیقه پیش' ) ), data.live.on && data.live.note && el( 'small', {}, data.live.note ) ) );
+			kids.push( el( 'div.cks-buy', {}, data.live.on && el( 'p.cks-pulse', {}, el( 'i' ), el( 'b', {}, data.live.label ), el( 'span', {}, '۳ دقیقه پیش' ) ), el( 'p', {}, el( 'span', {}, 'قیمت هر عدد' ), el( 'strong', {}, boot.sample.price ) ), data.live.on && data.live.note && el( 'small', {}, data.live.note ) ) );
 		} else {
 			const chats = data.chats.filter( ( r ) => r.on && valid( r ) ), pages = data.pages.filter( ( r ) => r.on && valid( r ) ), phones = data.phones.filter( ( r ) => r.on && goodPhone( r.number ) );
 			const name = ( r ) => r.label || NET[ r.network ].label;

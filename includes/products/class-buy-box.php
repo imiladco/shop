@@ -79,11 +79,11 @@ final class Buy_Box {
 
 		// متن زمان را مرورگر می‌نویسد؛ صفحه ممکن است ساعت‌ها در کش مانده باشد
 		$badge = '<p class="ck-live" data-state="' . esc_attr( $data['state'] ) . '"' . ( '' === $data['state'] ? ' hidden' : '' ) . '>'
-			. '<b><i aria-hidden="true"></i>' . esc_html( $live['label'] ) . '</b><time datetime="' . esc_attr( gmdate( 'c', $data['at'] ) ) . '"></time></p>';
+			. '<i aria-hidden="true"></i><b>' . esc_html( $live['label'] ) . '</b><time datetime="' . esc_attr( gmdate( 'c', $data['at'] ) ) . '"></time></p>';
 
 		return '<div class="ck-buy__price" data-ck-price="' . absint( $product->get_id() ) . '" data-url="' . esc_url( rest_url( 'cnckaran/v1/price/' ) ) . '" data-at="' . $data['at'] . '" data-amount="' . esc_attr( (string) $data['amount'] ) . '">'
-			. '<span class="ck-buy__label">' . esc_html__( 'قیمت هر عدد', 'cnckaran-core' ) . '</span><strong class="ck-buy__now" aria-live="polite">' . $data['html'] . '</strong>'
 			. $badge
+			. '<p class="ck-buy__row"><span class="ck-buy__label">' . esc_html__( 'قیمت هر عدد', 'cnckaran-core' ) . '</span><strong class="ck-buy__now" aria-live="polite">' . $data['html'] . '</strong></p>'
 			. '<p class="ck-buy__sum" hidden></p>'
 			. ( '' !== $live['note'] ? '<p class="ck-buy__note"' . ( 'live' === $data['state'] ? '' : ' hidden' ) . '>' . esc_html( $live['note'] ) . '</p>' : '' ) . '</div>';
 	}

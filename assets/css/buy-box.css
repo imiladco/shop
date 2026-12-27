@@ -64,14 +64,15 @@
 	grid-template-columns: 30px auto minmax(0, 1fr);
 }
 
-/* --- جعبهٔ خرید: سینی رنگی، قیمت روی لوح سفید، دکمه‌ها زیر آن ------------------- */
+/* --- جعبهٔ خرید ------------------------------------------------------------- */
 
 .ck-buy {
-	container-type: inline-size;
 	margin: 0 0 24px;
-	padding: 12px;
-	border-radius: 24px;
-	background: #eef2fc;
+	padding: 20px;
+	border: 1px solid #dfe5f5;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: 0 18px 40px -30px rgb(11 28 77 / 45%);
 	text-align: start;
 }
 
@@ -80,28 +81,27 @@
 }
 
 .ck-buy__price {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	align-items: center;
+	margin-bottom: 16px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #e6e9ee;
+}
+
+.ck-buy__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
 	gap: 0 16px;
-	margin-bottom: 14px;
-	padding: 16px 20px;
-	border-radius: 14px;
-	background: #fff;
-	box-shadow: 0 1px 2px rgb(11 28 77 / 6%), 0 14px 28px -22px rgb(11 28 77 / 40%);
 }
 
 .ck-buy__label {
-	grid-area: 1 / 1;
 	color: #69717a;
-	font-size: 13px;
-	line-height: 26px;
+	font-size: 14px;
 }
 
 .ck-buy__now {
-	grid-area: 2 / 1;
 	color: #0b1c4d;
-	font-size: clamp(27px, 1.3rem + 1vw, 36px);
+	font-size: clamp(26px, 1.3rem + 1vw, 34px);
 	font-weight: 900;
 	line-height: 1.5;
 }
@@ -150,17 +150,15 @@
 }
 
 .ck-buy .ck-buy__sum {
-	grid-column: 1 / -1;
+	margin-top: 4px;
 	color: #1a1d21;
 	font-size: 14px;
 	font-weight: 700;
+	text-align: end;
 }
 
 .ck-buy .ck-buy__note {
-	grid-column: 1 / -1;
-	margin-top: 10px;
-	padding-top: 10px;
-	border-top: 1px solid #edf0f5;
+	margin-top: 8px;
 	color: #69717a;
 	font-size: 12.5px;
 	line-height: 1.8;
@@ -170,35 +168,34 @@
 	display: none;
 }
 
-/* کنار قیمت: برچسب با نقطهٔ تپنده، زیرش زمان */
+/* نوار بالای جعبه: نقطهٔ تپنده، نام، زمان */
 .ck-buy .ck-live {
-	display: grid;
-	grid-area: 1 / 2 / span 2;
-	justify-items: end;
-	gap: 6px;
-	font-size: 12.5px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 10px;
+	margin: -20px -20px 14px;
+	padding: 10px 20px;
+	border-radius: 19px 19px 0 0;
+	background: #e9f7ef;
+	color: #17703f;
+	font-size: 13px;
 	line-height: 24px;
 }
 
 .ck-live b {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 2px 12px;
-	border-radius: 99px;
-	background: #e9f7ef;
-	color: #17703f;
 	font-weight: 800;
 }
 
 .ck-live time {
-	color: #69717a;
+	margin-inline-start: auto;
+	color: #3f6b54;
 }
 
 .ck-live i {
 	position: relative;
-	width: 8px;
-	height: 8px;
+	width: 9px;
+	height: 9px;
 	border-radius: 50%;
 	background: #1f9d57;
 }
@@ -218,39 +215,22 @@
 }
 
 /* قیمت مدتی است تازه نشده: ادعای لحظه‌ای بودن برداشته می‌شود */
-.ck-live[data-state="old"] b {
-	display: none;
-}
-
-.ck-live[data-state="old"] time {
-	padding: 2px 12px;
-	border-radius: 99px;
+.ck-buy .ck-live[data-state="old"] {
 	background: #fff5e0;
 	color: #7d5200;
 }
 
-/* ستون باریک: زمان زیر قیمت می‌رود */
-@container (max-width: 460px) {
-	.ck-buy__price {
-		padding: 14px 16px;
-	}
+.ck-live[data-state="old"] :is(b, i::after) {
+	display: none;
+}
 
-	.ck-buy .ck-live {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		grid-area: 3 / 1 / auto / -1;
-		gap: 2px 10px;
-		margin-top: 6px;
-	}
+.ck-live[data-state="old"] i {
+	background: #e79a00;
+}
 
-	.ck-buy .ck-buy__sum {
-		order: 1;
-	}
-
-	.ck-buy .ck-buy__note {
-		order: 2;
-	}
+.ck-live[data-state="old"] time {
+	margin-inline-start: 0;
+	color: inherit;
 }
 
 /* --- فرم درون جعبه ---------------------------------------------------------- */
@@ -264,12 +244,7 @@
 }
 
 .summary-inner .ck-buy > p.stock.stock.stock {
-	margin: 0 0 12px;
-}
-
-/* روی سینی رنگی، سبز کم‌رنگ دیده نمی‌شود */
-.summary-inner .ck-buy p.stock.in-stock.in-stock {
-	background: #fff;
+	margin-bottom: 14px;
 }
 
 /* قیمت گزینه بالای جعبه نوشته می‌شود */
@@ -284,6 +259,17 @@
 
 .summary-inner .ck-buy form .woocommerce-variation-availability {
 	margin: 0;
+}
+
+@media (max-width: 480px) {
+	.ck-buy {
+		padding: 16px;
+	}
+
+	.ck-buy .ck-live {
+		margin: -16px -16px 12px;
+		padding-inline: 16px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
