@@ -165,7 +165,7 @@
 				const W = dlg.offsetWidth, H = dlg.offsetHeight, x = W - this.inner.offsetWidth;
 				keys = S.sideKey( { W, H, x, tip: x - 112, cy: this.cy || H / 2, a: 50, b: 66, R: 28, F: 18, r: 18, gap: 10 } );
 			} else {
-				const P = this.plate( dlg.classList.contains( 'is-typing' ), innerHeight < 740 );
+				const P = this.plate( dlg.classList.contains( 'is-typing' ) || innerHeight < 480, innerHeight < 740 );
 				dlg.style.setProperty( '--p', P + 'px' );
 				const W = part.offsetWidth, H = part.offsetHeight;
 				dlg.style.setProperty( '--h', H + 'px' );
@@ -205,7 +205,8 @@
 			( field && this.hd.wide ? field : this.dlg.querySelector( '.ck-q__title' ) ).focus( { preventScroll: true } );
 		}
 
-		shut() {
+		/** from = تا کجا پایین کشیده شده */
+		shut( from = 0 ) {
 			const { dlg, hd } = this;
 			if ( ! dlg.open || this.leaving ) {
 				return;
@@ -214,7 +215,7 @@
 				dlg.close();
 				return;
 			}
-			this.leaving = dlg.animate( hd.wide ? { opacity: [ 1, 0 ], translate: [ '0 0', '0 10px' ] } : { translate: [ '0 0', '0 100%' ] }, { duration: hd.wide ? 150 : 220, easing: 'ease-in' } );
+			this.leaving = dlg.animate( hd.wide ? { opacity: [ 1, 0 ], translate: [ '0 0', '0 10px' ] } : { translate: [ `0 ${ from }px`, '0 100%' ] }, { duration: hd.wide ? 150 : 220, easing: 'ease-in' } );
 			this.leaving.finished.then( () => {
 				this.leaving = null;
 				dlg.close();
@@ -240,6 +241,9 @@
 		listenDialog() {
 			const { dlg, hd } = this, on = hd.on.bind( hd ), view = window.visualViewport;
 			on( dlg.querySelector( '.ck-q__x' ), 'click', () => this.shut() );
+			if ( hd.dock ) {
+				hd.dock.pull( dlg, ( y ) => this.shut( y ) );
+			}
 			on( dlg, 'cancel', ( e ) => {
 				if ( e.target === dlg ) { // انصراف از انتخاب فایل هم همین نام را دارد
 					e.preventDefault();
@@ -290,7 +294,7 @@
 					}
 					dlg.style.setProperty( '--kb', Math.max( 0, innerHeight - view.height - view.offsetTop ) + 'px' );
 					dlg.style.setProperty( '--vh', view.height + 'px' );
-					dlg.classList.toggle( 'is-typing', view.height < 520 );
+					dlg.classList.toggle( 'is-typing', this.typing( view ) );
 					this.seat();
 				} );
 			}

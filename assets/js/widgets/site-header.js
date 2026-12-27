@@ -61,6 +61,12 @@
 		};
 	}
 
+	/** صفحه‌کلید گوشی باز است؟ گوشیِ خوابیده هم کوتاه است، پس کوتاهی به‌تنهایی نشانه نیست */
+	function typing( view ) {
+		const e = document.activeElement, writes = !! e && e.matches( 'textarea, input:not([type=radio]):not([type=file])' );
+		return innerHeight - view.height * view.scale > 120 || ( writes && view.height < 520 );
+	}
+
 	/* ---------- عددی که رقم‌هایش می‌چرخند ---------- */
 
 	const reels = new WeakMap();
@@ -648,11 +654,12 @@
 				return;
 			}
 			this.at = name;
+			this.heed( !! name );
 			this.hd.dialogs.forEach( ( d ) => d.stop !== name && d.shut() );
 			if ( this.depot ) {
-				const box = this.stop( 'stock' ) && this.stop( 'stock' ).getBoundingClientRect();
+				const box = this.stop( 'stock' ) && this.stop( 'stock' ).getBoundingClientRect(), d = this.depot;
 				if ( box ) {
-					this.depot.style.setProperty( '--from', `${ fix( box.top - this.depot.offsetTop ) }px ${ fix( innerWidth - box.right ) }px ${ fix( innerHeight - box.bottom ) }px ${ fix( box.left ) }px` );
+					d.style.setProperty( '--from', `${ fix( box.top - d.offsetTop ) }px ${ fix( d.offsetLeft + d.offsetWidth - box.right ) }px ${ fix( d.offsetTop + d.offsetHeight - box.bottom ) }px ${ fix( box.left - d.offsetLeft ) }px` );
 				}
 				void this.depot.offsetWidth;
 				this.depot.classList.toggle( 'is-in', name === 'stock' );
@@ -662,7 +669,8 @@
 				this.hail.inert = name !== 'tel';
 			}
 			this.pod.classList.toggle( 'is-calling', name === 'tel' );
-			this.pod.classList.remove( 'is-slim', 'is-writing' );
+			this.pod.classList.remove( 'is-writing' );
+			this.slim();
 			this.veil.classList.toggle( 'is-in', !! name );
 			this.behind( !! name );
 			this.to( name || this.home );
@@ -674,6 +682,94 @@
 			if ( name === 'tel' && this.title ) {
 				this.title.textContent = this.titleText;
 			}
+		}
+
+		/** ناو فقط با آیکون: رو به پایین، یا همیشه وقتی گوشی خوابیده است */
+		slim() {
+			this.pod.classList.toggle( 'is-slim', this.low || ( this.hd.tucked && ! this.at ) );
+		}
+
+		get low() {
+			return innerHeight < 480;
+		}
+
+		/** بستن با Escape یا دکمهٔ برگشت؛ فوکوس به همان خانه برمی‌گردد */
+		leave() {
+			const was = this.at === 'make' ? this.amber : this.stop( this.at );
+			this.open( '' );
+			if ( was ) {
+				was.focus( { preventScroll: true } );
+			}
+		}
+
+		/** دکمهٔ برگشت اندروید پنل باز را ببندد، نه اینکه از صفحه بیرون ببرد */
+		heed( on ) {
+			if ( ! window.CloseWatcher || on === !! this.guard || ( on && this.hd.wide ) ) {
+				return;
+			}
+			if ( on ) {
+				this.guard = new window.CloseWatcher();
+				this.guard.onclose = () => {
+					this.guard = null;
+					this.leave();
+				};
+			} else {
+				this.guard.destroy();
+				this.guard = null;
+			}
+		}
+
+		/** پایین کشیدن پنل آن را می‌بندد؛ فقط وقتی از بالایش می‌کشند، وگرنه همان اسکرول است */
+		pull( el, close ) {
+			const on = this.hd.on.bind( this.hd );
+			let g = null;
+			on( el, 'touchstart', ( e ) => {
+				const t = e.touches[ 0 ];
+				g = this.hd.wide || e.touches.length > 1 || e.target.closest( 'textarea, input:not([type=radio])' ) ? null : { x: t.clientX, y: t.clientY, dy: 0, on: false, was: [] };
+				for ( let n = e.target; g && n && n !== el.parentNode; n = n.parentNode ) {
+					g = n.scrollTop > 0 ? null : g;
+				}
+			}, { passive: true } );
+			on( el, 'touchmove', ( e ) => {
+				if ( ! g ) {
+					return;
+				}
+				const t = e.touches[ 0 ], dx = t.clientX - g.x, dy = t.clientY - g.y;
+				if ( ! g.on ) {
+					if ( Math.hypot( dx, dy ) < 6 ) {
+						return;
+					}
+					if ( dy <= Math.abs( dx ) || e.touches.length > 1 || ! e.cancelable ) {
+						g = null;
+						return;
+					}
+					g.on = true;
+					el.classList.add( 'is-pull' );
+				}
+				e.preventDefault();
+				g.dy = Math.max( 0, dy );
+				g.was = [ ...g.was.slice( -4 ), [ e.timeStamp, dy ] ];
+				el.style.translate = '0 ' + fix( g.dy ) + 'px';
+				this.veil.style.opacity = fix( 1 - 0.7 * Math.min( 1, g.dy / el.offsetHeight ) );
+			}, { passive: false } );
+			[ 'touchend', 'touchcancel' ].forEach( ( type ) => on( el, type, () => {
+				const was = g;
+				g = null;
+				if ( ! was || ! was.on ) {
+					return;
+				}
+				const a = was.was[ 0 ], b = was.was[ was.was.length - 1 ], speed = ( b[ 1 ] - a[ 1 ] ) / Math.max( 1, b[ 0 ] - a[ 0 ] );
+				const away = type === 'touchend' && ( was.dy > 120 || ( was.dy > 24 && speed > 0.5 ) );
+				el.classList.remove( 'is-pull' );
+				this.veil.style.opacity = '';
+				if ( away ) {
+					close( was.dy );
+				}
+				if ( ! this.hd.calm && ( ! away || el === this.depot ) ) {
+					el.animate( { translate: [ `0 ${ fix( was.dy ) }px`, '0 0' ] }, { duration: 360, easing: EASE } );
+				}
+				el.style.translate = '';
+			} ) );
 		}
 
 		/** تا پنلی باز است، بقیهٔ صفحه برای صفحه‌کلید و صفحه‌خوان نیست */
@@ -699,7 +795,8 @@
 			this.depot.querySelectorAll( 'li a' ).forEach( ( a, i ) => {
 				const t = items[ i ], n = t[ cond ], b = a.querySelector( 'b' ), g = a.querySelector( '.ck-hd__gauge' );
 				a.ckHref = a.ckHref || a.getAttribute( 'href' );
-				a.setAttribute( 'href', cond && filters[ cond ] && a.ckHref !== '#' ? a.ckHref + ( a.ckHref.indexOf( '?' ) < 0 ? '?' : '&' ) + filters[ cond ] : a.ckHref );
+				// شمارشِ صفر یعنی فهرست خالی؛ آن دسته بی‌فیلتر باز می‌شود
+				a.setAttribute( 'href', cond && n && filters[ cond ] && a.ckHref !== '#' ? a.ckHref + ( a.ckHref.indexOf( '?' ) < 0 ? '?' : '&' ) + filters[ cond ] : a.ckHref );
 				b.classList.toggle( 'is-none', ! n );
 				if ( n ) {
 					roll( b, n, calm, spin, i );
@@ -724,7 +821,7 @@
 			if ( ! W ) {
 				return;
 			}
-			const P = innerWidth > 640 ? Math.round( innerHeight * 0.34 ) : innerHeight < 740 ? 104 : 136;
+			const P = this.low ? 72 : innerWidth > 640 ? 200 : innerHeight < 740 ? 104 : 136;
 			const [ key, plate ] = S.sideKey( { W: H, H: W, x: P, tip: P - 58, cy: W - 98, a: 48, b: 60, R: 26, F: 15, r: 18, gap: 8 } ).map( lie );
 			this.depot.style.setProperty( '--dh', H + 'px' );
 			this.depot.style.setProperty( '--dp', P + 'px' );
@@ -737,6 +834,7 @@
 			if ( this.hd.wide ) {
 				return;
 			}
+			this.slim();
 			if ( this.amber && this.amber.offsetWidth ) {
 				const W = this.amber.offsetWidth, H = this.amber.offsetHeight;
 				const d = S.path( lie( S.sideKey( { W: H, H: W, x: 0, tip: -24, cy: W / 2, a: 23, b: 29, R: 18, F: 9, r: 14, gap: 5 } )[ 0 ] ) );
@@ -782,6 +880,11 @@
 				const name = e.dataset.pod;
 				if ( name === 'stock' || name === 'tel' || ( name === 'quote' && hd.quote ) ) {
 					this.pick( name );
+					const box = ev.detail ? null : { stock: depot, tel: this.hail }[ this.at ];
+					if ( box ) { // با صفحه‌کلید باز شده؛ ادامهٔ راه داخل پنل است
+						const go = () => box.querySelector( 'a, button[type=button]' ).focus( { preventScroll: true } );
+						setTimeout( go, 120 ); // ترنزیشن قالب روی دکمه‌ها، دیدنی شدنشان را چند فریم عقب می‌اندازد
+					}
 				} else if ( name === 'home' && hd.data.pod === 'home' ) {
 					ev.preventDefault();
 					this.top();
@@ -801,6 +904,7 @@
 				} );
 			}
 			on( veil, 'click', () => this.open( '' ) );
+			[ depot, this.hail ].filter( Boolean ).forEach( ( e ) => this.pull( e, () => this.open( '' ) ) );
 			if ( depot ) {
 				on( depot.querySelector( '.ck-hd__close' ), 'click', () => {
 					this.open( '' );
@@ -817,11 +921,7 @@
 			}
 			on( document, 'keydown', ( e ) => {
 				if ( e.key === 'Escape' && this.at && ! hd.wide && ! e.defaultPrevented ) {
-					const was = this.at === 'make' ? this.amber : this.stop( this.at );
-					this.open( '' );
-					if ( was ) {
-						was.focus();
-					}
+					this.leave();
 				}
 			} );
 			this.listenDrag( on, pod, plate );
@@ -917,7 +1017,7 @@
 			const view = window.visualViewport;
 			if ( view ) {
 				on( view, 'resize', () => {
-					const writing = this.at === 'tel' && view.height < 520;
+					const writing = this.at === 'tel' && typing( view );
 					this.pod.classList.toggle( 'is-writing', writing );
 					this.pod.style.setProperty( '--kb', writing ? Math.max( 0, innerHeight - view.height - view.offsetTop ) + 'px' : '0px' );
 				} );
@@ -945,7 +1045,7 @@
 			this.dock = el.querySelector( '.ck-hd__pod' ) ? new Dock( this ) : null;
 			const dialog = ( selector, make ) => {
 				const dlg = el.querySelector( selector );
-				return dlg && dlg.showModal && make ? make( this, dlg, { fa, en, safe, lie, link, roll, phone } ) : null;
+				return dlg && dlg.showModal && make ? make( this, dlg, { fa, en, safe, lie, link, roll, phone, typing } ) : null;
 			};
 			this.quote = dialog( '.ck-q:not(.ck-q--make)', window.cnckaranQuote );
 			this.craft = dialog( '.ck-q--make', window.cnckaranCraft );
@@ -977,6 +1077,7 @@
 			this.off.forEach( ( fn ) => fn() );
 			if ( this.dock ) {
 				this.dock.behind( false );
+				this.dock.heed( false );
 			}
 		}
 
@@ -1017,8 +1118,8 @@
 				if ( this.rail ) {
 					this.rail.turn( this.rail.home );
 				}
-			} else if ( this.dock && ! this.dock.at ) {
-				this.dock.pod.classList.toggle( 'is-slim', on );
+			} else if ( this.dock ) {
+				this.dock.slim();
 			}
 		}
 

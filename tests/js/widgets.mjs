@@ -326,6 +326,63 @@ const tests = {
 		assert.equal( w.cnckaranQr( 'x'.repeat( 107 ) ), '', 'too long for the code' );
 	},
 
+	async 'dock: back closes, a pull closes, a short screen is not a keyboard'() {
+		const { w, q } = page( widget( 'Site_Header\\Site_Header', { whatsapp: '09121112233' } ), [ 'shape', 'widgets/pair', 'widgets/quote' ], { reduced: true } );
+		w.requestAnimationFrame = ( fn ) => w.setTimeout( () => fn( w.performance.now() ), 0 );
+		w.cancelAnimationFrame = w.clearTimeout;
+		Object.assign( w.HTMLDialogElement.prototype, {
+			show() { this.open = true; }, showModal() { this.open = true; },
+			close() { this.open = false; this.dispatchEvent( new w.Event( 'close' ) ); },
+		} );
+		const guards = new Set();
+		w.CloseWatcher = class { constructor() { guards.add( this ); } destroy() { guards.delete( this ); } back() { guards.delete( this ); this.onclose(); } };
+		const view = w.visualViewport = Object.assign( new w.EventTarget(), { height: 300, scale: 1, offsetTop: 0 } );
+		w.innerHeight = 340;
+		w.eval( source( 'widgets/site-header' ) );
+		w.cnckaranSiteHeader.init();
+		const { dock, quote } = q( '.ck-hd' ).ckHeader, back = () => [ ...guards ][ 0 ].back();
+
+		assert.equal( guards.size, 0, 'nothing open: back leaves the page' );
+		for ( const name of [ 'stock', 'tel', 'quote' ] ) {
+			dock.pick( name );
+			assert.ok( dock.at === name && guards.size === 1, name );
+			back();
+			assert.ok( dock.at === '' && guards.size === 0 && ! quote.dlg.open, name + ' is closed by back' );
+		}
+		dock.pick( 'stock' );
+		dock.pick( 'tel' );
+		assert.equal( guards.size, 1, 'one guard, however many panels were swapped' );
+		view.dispatchEvent( new w.Event( 'resize' ) );
+		assert.ok( ! q( '.is-writing' ), 'a phone on its side is short without a keyboard' );
+		q( '.ck-hd__form input' ).focus();
+		view.dispatchEvent( new w.Event( 'resize' ) );
+		assert.ok( q( '.is-writing' ), 'writing: only the form stays' );
+		dock.open( '' );
+		assert.equal( guards.size, 0 );
+
+		const touch = ( el, type, y, x = 0 ) => {
+			const e = Object.assign( new w.Event( type, { bubbles: true, cancelable: true } ), { touches: type === 'touchend' ? [] : [ { clientX: x, clientY: y } ] } );
+			el.dispatchEvent( e );
+			return e.defaultPrevented;
+		};
+		const depot = q( '.ck-hd__depot' );
+		dock.pick( 'stock' );
+		touch( depot, 'touchstart', 0 );
+		assert.ok( ! touch( depot, 'touchmove', 3 ), 'a tap may tremble' );
+		assert.ok( touch( depot, 'touchmove', 200 ) );
+		assert.equal( depot.style.translate, '0 200px' );
+		touch( depot, 'touchend' );
+		assert.ok( dock.at === '' && ! depot.style.translate, 'pulled down: closed' );
+		dock.pick( 'stock' );
+		depot.scrollTop = 50;
+		touch( depot, 'touchstart', 0 );
+		assert.ok( ! touch( depot, 'touchmove', 200 ), 'scrolled: the finger scrolls' );
+		depot.scrollTop = 0;
+		touch( depot, 'touchstart', 0 );
+		assert.ok( ! touch( depot, 'touchmove', -80 ) && ! touch( depot, 'touchmove', 200 ), 'up first: a scroll to the end' );
+		assert.equal( dock.at, 'stock' );
+	},
+
 	async 'craft: one dialog at a time, words and files, writes the letter'() {
 		const html = widget( 'Site_Header\\Site_Header', { whatsapp: '09121112233', make_link: { url: 'https://shop.test/#make' } } );
 		const links = '<a class="ck-bt__box" href="#make">ساخت</a><a id="plain" href="#make">بخش ساخت</a>';

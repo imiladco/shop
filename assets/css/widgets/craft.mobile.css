@@ -84,6 +84,12 @@
 	flex: 1;
 }
 
+@media (max-height: 599px) {
+	.ck-hd .ck-q--make .ck-q__form > .ck-mk__what {
+		height: 92px;
+	}
+}
+
 /* خانهٔ وسط ناو، وقتی پنجره باز است */
 .ck-hd .ck-hd__amber > .is-x,
 .ck-hd .ck-hd__amber.is-open > :is(.ck-hd__make-icon, .ck-hd__label):not(.is-x) {

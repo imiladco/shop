@@ -160,6 +160,23 @@
 	display: none;
 }
 
+/* گوشی باریک: نوشتهٔ روی عکس زیر زبانه نرود */
+@media (max-width: 359px) {
+	.ck-hd .ck-q__drop b {
+		font-size: 16px;
+	}
+
+	.ck-hd .ck-q__drop small {
+		display: none;
+	}
+}
+
+@media (max-height: 479px) {
+	.ck-hd--dock .ck-q__in {
+		padding-bottom: calc(82px + env(safe-area-inset-bottom));
+	}
+}
+
 @media (max-height: 739px) {
 	.ck-hd .ck-q__lead {
 		display: none;
