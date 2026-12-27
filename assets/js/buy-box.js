@@ -35,16 +35,45 @@
 		sum.textContent = sum.hidden ? '' : `جمع ${ fa( n ) } عدد: ${ fa( n * box.dataset.amount ) } ${ unit ? unit.textContent : '' }`;
 	}
 
+	/** قیمت از مقدار قبلی تا تازه می‌شمارد؛ خروجی سرور همان لحظه در جایش است و آخرش دست‌نخورده برمی‌گردد */
+	function count( price, from, to ) {
+		const amounts = price.querySelectorAll( '.amount' );
+		if ( amounts.length !== 1 || ! from || ! to || from === to || ! window.matchMedia || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+			return;
+		}
+		const walk = document.createTreeWalker( amounts[ 0 ], 4 ), begin = performance.now(); // 4 = متن
+		let node;
+		while ( ( node = walk.nextNode() ) && ! /\d/.test( node.data ) );
+		if ( ! node ) {
+			return;
+		}
+		const final = node.data, number = final.match( /\d.*\d|\d/ )[ 0 ], sep = ( number.match( /\D/ ) || [ '' ] )[ 0 ];
+		price.setAttribute( 'aria-busy', 'true' ); // صفحه‌خوان فقط عدد آخر را بخواند
+		requestAnimationFrame( function step( t ) {
+			const k = Math.min( 1, Math.max( 0, ( t - begin ) / 700 ) );
+			if ( node.isConnected ) {
+				node.data = k === 1 ? final : final.replace( number, String( Math.round( from + ( to - from ) * ( 1 - ( 1 - k ) ** 3 ) ) ).replace( /\B(?=(\d{3})+$)/g, sep ) );
+			}
+			if ( k < 1 && node.isConnected ) {
+				requestAnimationFrame( step );
+			} else {
+				price.removeAttribute( 'aria-busy' );
+			}
+		} );
+	}
+
 	function show( box, data ) {
-		const price = box.querySelector( '.ck-buy__now' ), changed = box.dataset.seen && +box.dataset.amount !== data.amount;
+		const price = box.querySelector( '.ck-buy__now' ), from = +box.dataset.amount, changed = box.dataset.seen && from !== data.amount;
 		if ( data.html && price.innerHTML !== data.html ) {
 			price.innerHTML = data.html; // خروجی wc_price از سرور خودمان
+			count( price, from, data.amount );
 		}
 		if ( data.state !== undefined ) {
 			const badge = box.querySelector( '.ck-live' ), note = box.querySelector( '.ck-buy__note' );
 			box.dataset.at = data.at;
 			badge.dataset.state = data.state;
 			badge.hidden = ! data.state;
+			badge.dataset.beat = badge.dataset.beat === '0' ? '1' : '0';
 			if ( note ) {
 				note.hidden = data.state !== 'live';
 			}

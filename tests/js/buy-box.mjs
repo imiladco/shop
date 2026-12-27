@@ -12,7 +12,7 @@ const secs = () => Math.floor( Date.now() / 1000 );
 const amount = ( n ) => `<span class="amount">${ n } <span class="woocommerce-Price-currencySymbol">تومان</span></span>`;
 const html = ( id = 7 ) => `<div class="ck-buy"><div data-ck-price="${ id }" data-url="/p/" data-at="0" data-amount="100"><p class="ck-live" data-state="" hidden><i></i><b>لحظه‌ای</b><time></time></p><strong class="ck-buy__now">${ amount( 100 ) }</strong><p class="ck-buy__sum" hidden></p><p class="ck-buy__note" hidden>نرخ</p></div><form class="variations_form"><input class="qty" value="1"></form></div>`;
 
-async function page( reply ) {
+async function page( reply, before = () => {} ) {
 	const w = new JSDOM( html(), { runScripts: 'outside-only', url: 'https://shop.test/', pretendToBeVisual: true } ).window, asked = [], on = {};
 	w.fetch = async ( url ) => {
 		asked.push( url.match( /p\/(\d+)/ )[ 1 ] );
@@ -23,6 +23,7 @@ async function page( reply ) {
 		return this;
 	} } );
 	w.setInterval = () => 0;
+	before( w );
 	w.eval( source );
 	await tick();
 	const $ = ( q ) => w.document.querySelector( q );
@@ -39,6 +40,19 @@ const tests = {
 		assert.match( $( '.ck-buy__now' ).textContent, /120/ );
 		assert.ok( ! $( '.ck-live' ).hidden && ! $( '.ck-buy__note' ).hidden );
 		assert.match( $( 'time' ).textContent, /^به‌روزرسانی ۱۰ دقیقه پیش، ساعت [۰-۹]{1,2}:[۰-۹]{2}$/ );
+	},
+	async 'a changed price counts up and ends on exactly what the server sent'() {
+		const reply = { ...live( 9 ), html: amount( '2٬750٬000' ), amount: 2750000 };
+		const { $ } = await page( () => reply, ( w ) => {
+			w.matchMedia = () => ( { matches: false } );
+		} );
+		await new Promise( ( ok ) => setTimeout( ok, 250 ) );
+		const now = $( '.ck-buy__now' ), mid = +now.textContent.replace( /\D/g, '' );
+		assert.ok( mid > 100 && mid < 2750000, `${ mid }` );
+		assert.equal( now.getAttribute( 'aria-busy' ), 'true' );
+		await new Promise( ( ok ) => setTimeout( ok, 700 ) );
+		assert.equal( now.innerHTML, reply.html );
+		assert.ok( ! now.hasAttribute( 'aria-busy' ) );
 	},
 	async 'a stale price is not called live'() {
 		const { $ } = await page( () => ( { ...live( 100, 3 * 86400 ), state: 'old' } ) );
