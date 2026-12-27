@@ -488,6 +488,11 @@
 	gap: 12px;
 }
 
+.cks-facts {
+	display: grid;
+	gap: 14px;
+}
+
 .cks-empty {
 	padding: 18px;
 	border-radius: 14px;

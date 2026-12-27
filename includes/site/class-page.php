@@ -72,7 +72,7 @@ final class Page {
 			'networks' => $networks,
 			'days'     => array_values( Store::DAYS ),
 			'sample'   => self::sample(),
-			'priceAt'  => (int) get_option( Live_Price::OPTION, 0 ),
+			'priceAt'  => Live_Price::latest(),
 			'attributes' => self::attributes(),
 			'noOrigin' => self::no_origin(),
 		];

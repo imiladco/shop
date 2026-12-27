@@ -109,6 +109,7 @@ function wc_get_price_to_display( $product, $args = [] ) {
 	return (float) ( $args['price'] ?? $product->get_price() ) * ( 1 + $GLOBALS['wc_tax_rate'] );
 }
 
+function wc_get_logger() { return new class { public function warning( ...$a ) {} }; }
 function wc_get_price_decimals() { return $GLOBALS['wc_settings']['decimals']; }
 function wc_get_price_decimal_separator() { return $GLOBALS['wc_settings']['decimal_sep']; }
 function wc_get_price_thousand_separator() { return $GLOBALS['wc_settings']['thousand_sep']; }

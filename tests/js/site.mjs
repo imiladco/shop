@@ -107,9 +107,15 @@ const tests = {
 		const { tab, all, save, sent } = page();
 		tab( 4 );
 		assert.equal( all( 'a.cks-chip' ).length, 1, 'products without an origin are listed' );
-		all( 'button.cks-chip' )[ 1 ].click();
+		const flip = ( i ) => all( '.cks-facts input' )[ i ].click();
+		assert.equal( all( '.cks-facts input' ).map( ( i ) => i.checked ).join(), 'true,false' );
+		flip( 1 );
 		await save();
 		assert.equal( sent[ 0 ].data.facts.join(), 'pa_origin,pa_x' );
+		flip( 0 );
+		flip( 1 );
+		await save();
+		assert.equal( sent[ 1 ].data.facts.length, 0, 'every item can be switched off' );
 	},
 	async 'connections: lists what is hand-written and connects it'() {
 		const found = [ { post: 1, title: 'فوتر', edit: '#', items: [ { widget: 'x', value: 'tel:1', match: true } ] } ];

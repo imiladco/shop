@@ -1,6 +1,7 @@
 <?php
 use Cnckaran_Core\Products\Buy_Box;
 use Cnckaran_Core\Products\Live_Price;
+use Cnckaran_Core\Products\Navasan;
 use Cnckaran_Core\Site\Store;
 use Cnckaran_Core\Support\Flags;
 
@@ -35,6 +36,45 @@ test( 'live price: only a background change makes it live, and it goes stale', f
 	T::eq( 'live', $at()['state'] );
 	Store::save( [ 'live' => [ 'on' => false ] ] );
 	T::eq( '', $at()['state'] );
+} );
+
+/** نوسان: ارز 188 و دفترچهٔ بررسی‌ها */
+function bb_navasan( int $check, int $update = 0 ): object {
+	return $GLOBALS['mns'] = new class( $check, $update ) {
+		public $checked = [];
+		private $at;
+		public function __construct( ...$at ) { $this->at = $at; }
+		public function get_currencies() { return [ $this ]; }
+		public function get_currency( $id ) { return 188 === $id ? $this : false; }
+		public function get_check_time() { return $this->at[0]; }
+		public function get_update_time() { return $this->at[1]; }
+		public function get_product( $id ) { $this->id = $id; return $this; }
+		public $id;
+		public function check_product_price() { $this->checked[] = $this->id; }
+	};
+}
+
+function mns_navasan() {
+	if ( empty( $GLOBALS['mns'] ) ) {
+		throw new Error( 'not ready' );
+	}
+	return $GLOBALS['mns'];
+}
+
+test( 'live price: Navasan gives the time of its own rate', function () {
+	$at = time() - 90;
+	bb_navasan( $at, $at - 50 );
+	T::eq( '', Live_Price::data( bb_product() )['state'], 'a product priced by hand in toman' );
+	T::true( ! Navasan::sync( bb_product() ) );
+	update_post_meta( 70, '_mnswmc_active', 'yes' );
+	update_post_meta( 70, '_mnswmc_currency_id', '188' );
+	$data = Live_Price::data( bb_product( [ 'price' => '520045.506' ] ) );
+	T::eq( [ $at, 'live', 520046.0 ], [ $data['at'], $data['state'], $data['amount'] ] );
+	T::eq( $at, Live_Price::latest() );
+	T::true( Navasan::sync( bb_product() ) );
+	T::eq( [ 70 ], $GLOBALS['mns']->checked );
+	$GLOBALS['mns'] = null;
+	T::eq( 0, Live_Price::latest(), 'an incompatible version never breaks the page' );
 } );
 
 test( 'buy box: price, or an honest «ask»', function () {

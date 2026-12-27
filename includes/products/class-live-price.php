@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * را بی‌بارگذاری صفحه (و با وجود کش صفحه) بگیرد.
  *
  * هر افزونهٔ ارزی که در پس‌زمینه (کرون) قیمت‌ها را بازنویسی کند خودبه‌خود شناخته
- * می‌شود. افزونه‌ای که قیمت را هنگام نمایش حساب می‌کند، زمانش را با فیلتر
- * cnckaran_price_time می‌دهد.
+ * می‌شود و «نوسان» پل خودش را دارد (Navasan). افزونه‌ای که قیمت را هنگام نمایش
+ * حساب می‌کند، زمانش را با فیلتر cnckaran_price_time می‌دهد.
  */
 final class Live_Price {
 
@@ -57,9 +57,18 @@ final class Live_Price {
 	 * نکرده هم حساب است: نرخ تازه بوده و قیمت همان مانده.
 	 */
 	public static function time( \WC_Product $product ): int {
-		$own = (int) get_post_meta( $product->get_id(), self::META, true );
+		$at = Navasan::time( $product );
+		if ( null === $at ) {
+			$own = (int) get_post_meta( $product->get_id(), self::META, true );
+			$at  = $own ? max( $own, (int) get_option( self::OPTION, 0 ) ) : 0;
+		}
 
-		return (int) apply_filters( 'cnckaran_price_time', $own ? max( $own, (int) get_option( self::OPTION, 0 ) ) : 0, $product );
+		return (int) apply_filters( 'cnckaran_price_time', $at, $product );
+	}
+
+	/** آخرین به‌روزرسانی قیمت‌ها در کل سایت */
+	public static function latest(): int {
+		return max( (int) get_option( self::OPTION, 0 ), Navasan::latest() );
 	}
 
 	/** @return array{html:string,amount:float,at:int,now:int,state:string} state: live | old | خالی */
@@ -70,7 +79,7 @@ final class Live_Price {
 
 		return [
 			'html'   => (string) $product->get_price_html(),
-			'amount' => '' !== (string) $product->get_price() ? (float) wc_get_price_to_display( $product ) : 0.0,
+			'amount' => '' !== (string) $product->get_price() ? round( (float) wc_get_price_to_display( $product ), wc_get_price_decimals() ) : 0.0,
 			'at'     => $at,
 			'now'    => time(),
 			'state'  => $state,
@@ -92,6 +101,9 @@ final class Live_Price {
 		$parent  = $product && $product->is_type( 'variation' ) ? $product->get_parent_id() : 0;
 		if ( ! $product || 'publish' !== get_post_status( $product->get_id() ) || ( $parent && 'publish' !== get_post_status( $parent ) ) || post_password_required( $parent ? $parent : $product->get_id() ) ) {
 			return new \WP_Error( 'not_found', __( 'محصول پیدا نشد.', 'cnckaran-core' ), [ 'status' => 404 ] );
+		}
+		if ( Navasan::sync( $product ) ) {
+			$product = wc_get_product( $product->get_id() );
 		}
 		$response = rest_ensure_response( self::data( $product ) );
 		$response->header( 'Cache-Control', 'no-store, max-age=0' );

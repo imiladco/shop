@@ -354,11 +354,10 @@
 					el( 'div.cks-line', {}, toggle( live, 'on', 'نمایش قیمت لحظه‌ای', drawSide ), el( 'span', {}, boot.priceAt ? `آخرین به‌روزرسانی قیمت‌ها: ${ new Date( boot.priceAt * 1000 ).toLocaleString( 'fa-IR' ) }` : 'هنوز هیچ افزونه‌ای قیمت‌ها را در پس‌زمینه به‌روز نکرده؛ تا آن موقع نوار پنهان است.' ) ),
 					el( 'div.cks-two', {}, field( 'متن نوار', text( live, 'label' ) ), field( 'تا چند ساعت «لحظه‌ای» است؟', text( live, 'hours', { type: 'number', min: 1, max: 720, dir: 'ltr' } ), 'بعد از آن، نوار نارنجی می‌شود و فقط زمان آخرین به‌روزرسانی را می‌گوید.' ) ),
 					field( 'توضیح زیر قیمت', text( live, 'note' ), 'خالی = بدون توضیح' ) ),
-				card( 'شناسنامهٔ قطعه', 'زیر عنوان محصول، به همین ترتیب. محصولی که مقداری نداشته باشد، آن خانه را ندارد.',
-					el( 'div.cks-chips', {}, [ ...data.facts.filter( ( k ) => boot.attributes[ k ] ), ...Object.keys( boot.attributes ).filter( ( k ) => ! data.facts.includes( k ) ) ].map( ( key ) => el( 'button.cks-chip', { type: 'button', 'aria-pressed': String( data.facts.includes( key ) ), onclick: () => {
-						data.facts = data.facts.includes( key ) ? data.facts.filter( ( k ) => k !== key ) : [ ...data.facts, key ];
-						draw();
-					} }, boot.attributes[ key ] ) ) ) ),
+				card( 'آیتم‌های زیر عنوان محصول', 'هر کدام را روشن یا خاموش کنید. روی همهٔ محصولات اعمال می‌شود؛ محصولی که مقداری نداشته باشد، آن آیتم را نشان نمی‌دهد.',
+					el( 'div.cks-facts', {}, facts().map( ( fact, i, all ) => el( 'div.cks-line', {}, toggle( fact, 'on', boot.attributes[ fact.key ], () => {
+						data.facts = all.filter( ( f ) => f.on ).map( ( f ) => f.key );
+					} ), el( 'span', {}, boot.attributes[ fact.key ] ) ) ) ) ),
 				lacks.length ? card( `کشور سازندهٔ ${ fa( lacks.length ) } محصول خالی است`, 'مشتری صنعتی اول همین را می‌پرسد؛ ویژگی «کشور سازنده» را در این محصولات پر کنید.', el( 'div.cks-chips', {}, lacks.map( ( p ) => el( 'a.cks-chip', { href: p.edit, target: '_blank', rel: 'noopener' }, p.title ) ) ) ) : '',
 			];
 		} ],
@@ -376,6 +375,12 @@
 			card( 'معرفی به گوگل', '', el( 'div.cks-line', {}, toggle( data, 'schema', 'کارت کسب‌وکار' ), el( 'span', {}, 'نام، شماره، نشانی، ساعت کاری و شبکه‌ها به‌صورت کارت کسب‌وکار (Schema.org) در صفحهٔ اصلی باشد' ) ) ),
 		] ],
 		links: [ 'اتصال به سایت', 'link', linksPanel ],
+	};
+	/** ویژگی‌ها با جای ثابت؛ خاموش‌کردن یکی ردیفش را جابه‌جا نمی‌کند */
+	let factOrder;
+	const facts = () => {
+		factOrder = factOrder || [ ...new Set( [ ...data.facts, ...Object.keys( boot.attributes ) ] ) ].filter( ( k ) => boot.attributes[ k ] );
+		return factOrder.map( ( key ) => ( { key, on: data.facts.includes( key ) } ) );
 	};
 	const TOKENS = [ '[نام محصول]', '[کد محصول]', '[متغیرهای انتخابی]', '[تعداد]', '[قیمت]', '[لینک محصول]' ];
 
