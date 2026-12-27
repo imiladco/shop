@@ -349,6 +349,12 @@ const tests = {
 			back();
 			assert.ok( dock.at === '' && guards.size === 0 && ! quote.dlg.open, name + ' is closed by back' );
 		}
+		w.innerHeight = 560;
+		dock.pick( 'stock' );
+		assert.ok( q( '.ck-hd__pod.is-slim' ), 'a short screen: icons only while a panel is open' );
+		dock.open( '' );
+		assert.ok( ! q( '.ck-hd__pod.is-slim' ), 'and whole again after it' );
+		w.innerHeight = 340;
 		dock.pick( 'stock' );
 		dock.pick( 'tel' );
 		assert.equal( guards.size, 1, 'one guard, however many panels were swapped' );

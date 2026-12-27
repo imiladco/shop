@@ -21,10 +21,10 @@
 }
 
 .ck-hd button.ck-q__x:is(button, :hover, :focus) {
-	top: 14px;
-	left: 14px;
-	width: 46px;
-	height: 46px;
+	top: 16px;
+	left: 16px;
+	width: 44px;
+	height: 44px;
 }
 
 .ck-hd .ck-q__pic {
@@ -72,15 +72,16 @@
 
 .ck-hd .ck-q__in {
 	position: relative;
-	padding: calc(var(--p) + 20px) 16px calc(104px + env(safe-area-inset-bottom));
+	padding: calc(var(--p) + 20px) var(--pad) 0;
 }
 
 .ck-hd:not(.ck-hd--dock) .ck-q__in {
 	padding-bottom: calc(16px + env(safe-area-inset-bottom));
 }
 
-.ck-hd .ck-q.is-typing .ck-q__in {
-	padding-bottom: 6px;
+.ck-hd .ck-q.is-typing .ck-q__in::after {
+	height: 14px;
+	background: none;
 }
 
 .ck-hd .ck-q__sign {
@@ -111,13 +112,13 @@
 }
 
 .ck-hd .ck-q__lead {
-	margin: -8px 0 4px;
+	margin: -10px 0 6px;
 	font-size: 14px;
 	line-height: 25px;
 }
 
 .ck-hd .ck-q__hint {
-	margin: 2px 0 0;
+	margin: 0 0 2px;
 	overflow: visible;
 	font-size: 14px;
 	line-height: 25px;
@@ -126,6 +127,10 @@
 
 .ck-hd .ck-q__add :is(.ck-q__word, .ck-q__ink) {
 	font-size: 16px;
+}
+
+.ck-hd :is(.ck-q__word, .ck-mk__what textarea)::placeholder {
+	font-size: 14.5px;
 }
 
 .ck-hd :is(.ck-q__machine, .ck-q__kind, .ck-q__pin, .ck-q__tel) {
@@ -142,11 +147,11 @@
 }
 
 .ck-hd .ck-q__ways {
-	margin: 12px 0 0;
+	margin: 16px 0 0;
 }
 
 .ck-hd .ck-q__say {
-	padding-inline: 2px;
+	padding: 0 0 6px;
 }
 
 .ck-hd .ck-q__ways a {
@@ -161,7 +166,7 @@
 }
 
 /* گوشی باریک: نوشتهٔ روی عکس زیر زبانه نرود */
-@media (max-width: 359px) {
+@media (max-width: 374px) {
 	.ck-hd .ck-q__drop b {
 		font-size: 16px;
 	}
@@ -171,15 +176,73 @@
 	}
 }
 
-@media (max-height: 479px) {
-	.ck-hd--dock .ck-q__in {
-		padding-bottom: calc(82px + env(safe-area-inset-bottom));
-	}
-}
-
 @media (max-height: 739px) {
 	.ck-hd .ck-q__lead {
 		display: none;
+	}
+}
+
+@media (max-height: 639px) {
+	.ck-hd .ck-q {
+		--fld: 54px;
+		--fld-r: 16px;
+	}
+
+	.ck-hd .ck-q__in {
+		padding-top: calc(var(--p) + 14px);
+	}
+
+	.ck-hd .ck-q__form {
+		gap: 8px;
+	}
+
+	.ck-hd .ck-q__title {
+		font-size: 22px;
+		line-height: 34px;
+	}
+
+	.ck-hd .ck-q__add {
+		padding: 5px;
+	}
+
+	.ck-hd .ck-q__add > :is(.ck-q__cam, button.ck-q__plus:is(button, :hover, :focus)) {
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+	}
+
+	.ck-hd .ck-q__ink {
+		inset-block: 5px;
+		inset-inline-end: 112px;
+		line-height: 44px;
+	}
+
+	.ck-hd .ck-q__ways {
+		margin-top: 10px;
+	}
+
+	.ck-hd .ck-q__say {
+		padding-bottom: 0;
+	}
+
+	/* پیام‌رسان‌ها در یک خط: آیکون کنار نام */
+	.ck-hd .ck-q__ways a {
+		flex-direction: row;
+		gap: 6px;
+		height: 46px;
+		font-size: 13px;
+	}
+
+	.ck-hd .ck-q__chat .ck-icon {
+		font-size: 20px;
+	}
+}
+
+@media (max-height: 639px) and (max-width: 359px) {
+	.ck-hd .ck-q__ways a {
+		flex-direction: column;
+		gap: 2px;
+		height: 50px;
 	}
 }
 

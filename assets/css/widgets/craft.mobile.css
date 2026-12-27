@@ -4,6 +4,10 @@
 	display: none;
 }
 
+.ck-hd .ck-q--make {
+	--sole: var(--ck-mk-c3, #fca70c);
+}
+
 .ck-hd .ck-q--make .ck-q__lead {
 	font-size: 14px;
 }
@@ -84,9 +88,18 @@
 	flex: 1;
 }
 
-@media (max-height: 599px) {
+@media (max-height: 639px) {
 	.ck-hd .ck-q--make .ck-q__form > .ck-mk__what {
 		height: 92px;
+	}
+
+	.ck-hd .ck-mk__what > span {
+		top: 5px;
+	}
+
+	.ck-hd .ck-mk__what :is(textarea, .ck-mk__ink) {
+		padding-top: 28px;
+		line-height: 28px;
 	}
 }
 

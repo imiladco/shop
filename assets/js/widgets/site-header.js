@@ -684,9 +684,9 @@
 			}
 		}
 
-		/** ناو فقط با آیکون: رو به پایین، یا همیشه وقتی گوشی خوابیده است */
+		/** ناو فقط با آیکون: رو به پایین، در گوشیِ خوابیده، و زیر پنلِ صفحه‌های کوتاه تا جا برای محتوا بماند */
 		slim() {
-			this.pod.classList.toggle( 'is-slim', this.low || ( this.hd.tucked && ! this.at ) );
+			this.pod.classList.toggle( 'is-slim', this.low || ( this.at ? innerHeight < 640 : this.hd.tucked ) );
 		}
 
 		get low() {
@@ -821,7 +821,7 @@
 			if ( ! W ) {
 				return;
 			}
-			const P = this.low ? 72 : innerWidth > 640 ? 200 : innerHeight < 740 ? 104 : 136;
+			const P = this.low ? 72 : innerWidth > 640 ? 200 : innerHeight < 640 ? 76 : innerHeight < 740 ? 96 : 136;
 			const [ key, plate ] = S.sideKey( { W: H, H: W, x: P, tip: P - 58, cy: W - 98, a: 48, b: 60, R: 26, F: 15, r: 18, gap: 8 } ).map( lie );
 			this.depot.style.setProperty( '--dh', H + 'px' );
 			this.depot.style.setProperty( '--dp', P + 'px' );
@@ -882,8 +882,13 @@
 					this.pick( name );
 					const box = ev.detail ? null : { stock: depot, tel: this.hail }[ this.at ];
 					if ( box ) { // با صفحه‌کلید باز شده؛ ادامهٔ راه داخل پنل است
-						const go = () => box.querySelector( 'a, button[type=button]' ).focus( { preventScroll: true } );
-						setTimeout( go, 120 ); // ترنزیشن قالب روی دکمه‌ها، دیدنی شدنشان را چند فریم عقب می‌اندازد
+						const go = ( left ) => { // ترنزیشن قالب، دیدنی شدن دکمه‌ها را چند فریم عقب می‌اندازد
+							box.querySelector( 'a, button[type=button]' ).focus( { preventScroll: true } );
+							if ( left && this.at === name && ! box.contains( document.activeElement ) ) {
+								requestAnimationFrame( () => go( left - 1 ) );
+							}
+						};
+						go( 40 );
 					}
 				} else if ( name === 'home' && hd.data.pod === 'home' ) {
 					ev.preventDefault();

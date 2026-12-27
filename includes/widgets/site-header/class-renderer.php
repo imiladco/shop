@@ -252,8 +252,8 @@ final class Renderer {
 		$form = '';
 		if ( '' !== $this->c->call_title ) {
 			$form = '<form class="ck-hd__form" novalidate><p class="ck-hd__form-title" role="status">' . esc_html( $this->c->call_title ) . '</p>'
-				. '<label class="ck-hd__fld is-wide"><span>' . esc_html__( 'برای چه کاری؟ اگر خواستید بنویسید', 'cnckaran-core' ) . '</span><input type="text" name="about" autocomplete="off"></label>'
-				. '<label class="ck-hd__fld"><span data-label>' . esc_html__( 'شمارهٔ تماس', 'cnckaran-core' ) . '</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr">' . self::icon( 'check' ) . '</label>'
+				. '<label class="ck-hd__fld is-wide"><span>' . esc_html__( 'برای چه کاری؟ اگر خواستید بنویسید', 'cnckaran-core' ) . '</span><input type="text" name="about" autocomplete="off" placeholder=" "></label>'
+				. '<label class="ck-hd__fld"><span data-label>' . esc_html__( 'شمارهٔ تماس', 'cnckaran-core' ) . '</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder=" ">' . self::icon( 'check' ) . '</label>'
 				. '<button type="submit" class="ck-hd__send">' . esc_html__( 'با من تماس بگیرید', 'cnckaran-core' ) . '</button></form>';
 		}
 		$phones = '';

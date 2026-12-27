@@ -410,7 +410,7 @@
 		/** صفحهٔ بالایی در موبایل، به قد لیست */
 		plate( typing, short ) {
 			const n = this.list.children.length;
-			return n ? 136 + Math.min( typing ? 1 : short ? 2 : 3, n ) * 68 : typing ? 112 : short ? 128 : 176;
+			return n ? 136 + Math.min( typing ? 1 : short ? 2 : 3, n ) * 68 : typing || short ? 112 : 176;
 		}
 
 		open( it ) {

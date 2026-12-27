@@ -75,7 +75,7 @@ final class Quote {
 
 	/** خانهٔ شماره و دکمهٔ ارسال */
 	public static function phone( string $send ): string {
-		return '<label class="ck-hd__fld"><span data-label>' . esc_html__( 'شمارهٔ تماس', 'cnckaran-core' ) . '</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr">' . self::icon( 'check' ) . '</label>'
+		return '<label class="ck-hd__fld"><span data-label>' . esc_html__( 'شمارهٔ تماس', 'cnckaran-core' ) . '</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder=" ">' . self::icon( 'check' ) . '</label>'
 			. '<button type="submit" class="ck-hd__send">' . esc_html( $send ) . '</button>';
 	}
 

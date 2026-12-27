@@ -184,7 +184,7 @@
 		/* ---------- پنجره ---------- */
 
 		plate( typing, short ) {
-			return typing || short ? 144 : 226;
+			return typing || short ? 128 : 226;
 		}
 
 		seat() {

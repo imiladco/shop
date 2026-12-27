@@ -165,7 +165,7 @@
 				const W = dlg.offsetWidth, H = dlg.offsetHeight, x = W - this.inner.offsetWidth;
 				keys = S.sideKey( { W, H, x, tip: x - 112, cy: this.cy || H / 2, a: 50, b: 66, R: 28, F: 18, r: 18, gap: 10 } );
 			} else {
-				const P = this.plate( dlg.classList.contains( 'is-typing' ) || innerHeight < 480, innerHeight < 740 );
+				const P = this.plate( dlg.classList.contains( 'is-typing' ) || innerHeight < 640, innerHeight < 740 );
 				dlg.style.setProperty( '--p', P + 'px' );
 				const W = part.offsetWidth, H = part.offsetHeight;
 				dlg.style.setProperty( '--h', H + 'px' );
