@@ -64,6 +64,7 @@ function sanitize_text_field( $v ) { return trim( preg_replace( '/\s+/', ' ', st
 function sanitize_textarea_field( $v ) { return trim( strip_tags( (string) $v ) ); }
 function get_site_icon_url( $size = 512 ) { return ""; }
 function sanitize_email( $v ) { return filter_var( $v, FILTER_VALIDATE_EMAIL ) ? $v : ''; }
+function sanitize_title( $v ) { return strtolower( trim( preg_replace( '/[\s\/]+/', '-', strip_tags( (string) $v ) ), '-' ) ); }
 function sanitize_html_class( $class ) { return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $class ); }
 function wc_get_page_permalink( $p ) { return 'https://shop.test/shop/'; }
 function get_option( $name, $default = false ) { return $GLOBALS['wp_options'][ $name ] ?? $default; }
@@ -325,7 +326,10 @@ function get_comments_number( $p = 0 ) { $id = is_object( $p ) ? $p->ID : (int) 
 function get_post_time( $format = 'U', $gmt = false, $post = null ) { $p = get_post( $post ); return $p && ! empty( $p->post_date_gmt ) ? strtotime( $p->post_date_gmt . ' UTC' ) : 0; }
 function get_user_meta( $u, $k = '', $single = false ) { return $GLOBALS['wp_user_meta'][ (int) $u ][ $k ] ?? ''; }
 function update_user_meta( $u, $k, $v ) { $GLOBALS['wp_user_meta'][ (int) $u ][ $k ] = $v; return true; }
-function wp_doing_cron() { return false; }
+function wp_doing_cron() { return $GLOBALS['wp_doing_cron'] ?? false; }
+function doing_action( $hook = null ) { return false; }
+function update_post_meta( $id, $key, $value ) { $GLOBALS['wp_meta'][ $id ][ $key ] = $value; return true; }
+function wp_get_post_parent_id( $id ) { $p = get_post( $id ); return $p ? ( $p->post_parent ?? 0 ) : 0; }
 
 /* ---- علاقه‌مندی‌ها ---- */
 if ( ! defined( 'YEAR_IN_SECONDS' ) ) {

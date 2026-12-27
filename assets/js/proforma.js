@@ -6,7 +6,7 @@
 ( function () {
 	'use strict';
 
-	const OPTIONS = '[متغیرهای انتخابی]', QUANTITY = '[تعداد]';
+	const OPTIONS = '[متغیرهای انتخابی]', QUANTITY = '[تعداد]', PRICE = '[قیمت]';
 
 	/** خطی که جای‌نگهدارش مقدار ندارد حذف می‌شود؛ همتای Proforma::fill */
 	const fill = ( template, values ) => template.split( '\n' )
@@ -28,7 +28,10 @@
 		const input = form.querySelector( 'input.qty' );
 		const count = input ? Math.max( 1, parseInt( input.value, 10 ) || 1 ).toLocaleString( 'fa-IR', { useGrouping: false } ) : '';
 
-		a.href = a.href.split( '?' )[ 0 ] + '?text=' + encodeURIComponent( fill( a.dataset.text, { [ OPTIONS ]: options.join( '\n' ), [ QUANTITY ]: count } ) );
+		const box = form.closest( '.ck-buy' ), price = box && box.querySelector( '.ck-buy__now .amount' ), time = box && box.querySelector( '.ck-live:not([hidden]) time' );
+		const cost = price && ! box.querySelector( '.ck-from' ) ? price.textContent.trim() + ( time && time.textContent ? ` (${ time.textContent })` : '' ) : '';
+
+		a.href = a.href.split( '?' )[ 0 ] + '?text=' + encodeURIComponent( fill( a.dataset.text, { [ OPTIONS ]: options.join( '\n' ), [ QUANTITY ]: count, [ PRICE ]: cost } ) );
 	};
 
 	// راست‌کلیک هم، تا «کپی پیوند» همان پیام را بدهد

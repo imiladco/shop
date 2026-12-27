@@ -18,7 +18,7 @@
 	/* ---------- ابزار ---------- */
 
 	const ICON = {
-		phone: '<path d="M6.5 3h3L11 7.5 9 9a12 12 0 0 0 6 6l1.5-2 4.500 1.500v3a2.500 2.500 0 0 1-2.700 2.500A17 17 0 0 1 4 5.700 2.500 2.500 0 0 1 6.500 3z"/>',
+		phone: '<path d="M6.5 3h3L11 7.5 9 9a12 12 0 0 0 6 6l1.5-2 4.5 1.500v3a2.500 2.500 0 0 1-2.700 2.500A17 17 0 0 1 4 5.700 2.500 2.500 0 0 1 6.500 3z"/>',
 		chat: '<path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.200A8 8 0 1 1 20 11.500z"/>',
 		file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/>',
 		pin: '<path d="M12 21s7-5.600 7-11a7 7 0 1 0-14 0c0 5.400 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
@@ -26,9 +26,10 @@
 		drag: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
 		trash: '<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',
 		open: '<path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/>',
-		check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+		check: '<path d="m5 12.500 4.5 4.5L19 7.5"/>',
 		warn: '<path d="M12 4 2.500 20h19zM12 10v4M12 17h.01"/>',
-		spark: '<path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/>',
+		spark: '<path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.5 10.500l5.600-1.900zM19 16v4M17 18h4"/>',
+		box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
 		mail: '<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>',
 	};
 	const icon = ( n ) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ ICON[ n ] }</svg>`;
@@ -61,7 +62,9 @@
 	const bare = ( s ) => tel( s ).replace( /^((\+|00)?98|0)/, '' );
 	/** همتای Store::display */
 	const pretty = ( s ) => s.replace( /^(09\d\d)(\d{3})(\d{4})$/, '$1 $2 $3' ).replace( /^(0\d\d)(\d{4})(\d{4})$/, '$1 $2 $3' );
-	const real = ( s ) => ! /^9120{6}\d$/.test( bare( s ) ); // ۰۹۱۲۰۰۰۰۰۰۰ نمونه است
+	const real = ( s ) => ! /^(912|21)0{6,7}\d$/.test( bare( s ) ); // ۰۹۱۲۰۰۰۰۰۰۰ و ۰۲۱۰۰۰۰۰۰۰۱ نمونه‌اند
+
+	const numeric = ( v ) => /^[\d۰-۹٠-٩\s+()-]+$/.test( v ) && /^\d{10,15}$/.test( world( v ) );
 
 	/** همتای Networks::url برای پیش‌نمایش */
 	const url = ( row ) => {
@@ -69,10 +72,23 @@
 		if ( ! v || /^https?:\/\//i.test( v ) ) {
 			return v;
 		}
-		return row.network === 'whatsapp' ? 'https://wa.me/' + world( v ) : NET[ row.network ].pattern.replace( '{v}', encodeURIComponent( v.replace( /^@/, '' ) ) );
+		if ( row.network === 'whatsapp' || ( row.network === 'telegram' && numeric( v ) ) ) {
+			return ( row.network === 'whatsapp' ? 'https://wa.me/' : 'https://t.me/+' ) + world( v );
+		}
+		return NET[ row.network ].pattern.replace( '{v}', encodeURIComponent( v.replace( /^@/, '' ) ) );
 	};
 	const goodPhone = ( s ) => /^\d{8,15}$/.test( world( s ) ) && real( s );
-	const valid = ( row ) => row.network === 'whatsapp' ? goodPhone( row.value ) : !! row.value.trim() && ! /^https?:\/\/[^/]+\/?$/i.test( row.value.trim() );
+	/** همتای Networks::valid؛ قاعدهٔ هر شبکه آنجا نوشته شده */
+	const valid = ( row ) => {
+		const v = row.value.trim();
+		if ( row.network === 'whatsapp' ) {
+			return goodPhone( v );
+		}
+		if ( /^(https?:)?\/\/|^[\w-]+(\.[\w-]+)*\.[a-z]{2,}\//i.test( v ) ) {
+			return /^(?:(?:https?:)?\/\/)?[^/]+\/[^/?#]/i.test( v );
+		}
+		return ( row.network === 'telegram' && numeric( v ) ) || /^@?(?=.*[a-z])[\w.-]+(\/[\w.\-@]+)*$/i.test( v );
+	};
 	const whatsapp = () => data.chats.find( ( r ) => r.network === 'whatsapp' && r.on && valid( r ) );
 	const newId = ( list ) => {
 		const p = { phones: 'p', chats: 'c', pages: 's' }[ list ];
@@ -149,7 +165,7 @@
 
 	const field = ( label, input, hint ) => el( 'label.cks-field', {}, el( 'span', {}, label ), input, hint && el( 'small', {}, hint ) );
 	const text = ( obj, key, props = {} ) => el( props.rows ? 'textarea' : 'input', { ...( props.rows ? {} : { type: 'text' } ), value: obj[ key ], ...props, oninput( e ) {
-		obj[ key ] = e.target.value;
+		obj[ key ] = props.type === 'number' ? +e.target.value : e.target.value;
 		if ( props.after ) {
 			props.after( e.target );
 		}
@@ -264,12 +280,14 @@
 	function netRow( row ) {
 		const badge = el( 'span.cks-badge.cks-badge--' + row.network, { html: NET[ row.network ].icon } );
 		const go = el( 'a.cks-go', { target: '_blank', rel: 'noopener', html: icon( 'open' ), 'aria-label': 'باز کردن', title: 'امتحان کنید' } );
+		const why = el( 'small.cks-why', {}, `${ NET[ row.network ].label } لینک با شماره ندارد و این ردیف روی سایت نمی‌آید. در برنامه، تنظیمات، «شناسهٔ کاربری» را بسازید و همان را اینجا بنویسید.` );
 		const sync = () => {
 			go.href = url( row ) || '#';
 			go.hidden = ! valid( row );
+			why.hidden = row.network === 'whatsapp' || row.network === 'telegram' || ! numeric( row.value );
 		};
 		sync();
-		const value = text( row, 'value', { dir: 'ltr', placeholder: row.network === 'whatsapp' ? '0912 000 0000' : 'شناسه یا لینک', 'aria-label': NET[ row.network ].label, className: 'cks-main', after: ( i ) => {
+		const value = text( row, 'value', { dir: 'ltr', placeholder: row.network === 'whatsapp' ? '0912 000 0000' : row.network === 'telegram' ? 'شناسه یا شماره' : 'شناسه، بدون @', 'aria-label': NET[ row.network ].label, className: 'cks-main', after: ( i ) => {
 			const hit = i.value.includes( '/' ) && detect( i.value );
 			if ( hit && hit.row && hit.row.network === row.network ) {
 				i.value = row.value = hit.row.value; // از لینک کامل، شناسه‌اش
@@ -277,7 +295,7 @@
 			mark( i, valid( row ) );
 			sync();
 		} } );
-		return [ badge, mark( value, valid( row ) ), text( row, 'label', { placeholder: NET[ row.network ].label, 'aria-label': 'متن روی سایت' } ), go ];
+		return [ badge, mark( value, valid( row ) ), text( row, 'label', { placeholder: NET[ row.network ].label, 'aria-label': 'متن روی سایت' } ), go, why ];
 	}
 
 	const adder = ( list, keys ) => el( 'div.cks-add', {}, el( 'span', {}, 'افزودن:' ), keys.map( ( key ) => el( 'button', { type: 'button', title: NET[ key ].label, 'aria-label': 'افزودن ' + NET[ key ].label, html: NET[ key ].icon, onclick: () => {
@@ -329,6 +347,21 @@
 					field( 'واتساپ فوتر', text( data.messages, 'chat', { placeholder: 'خالی = گفتگوی بدون متن آماده' } ) ) ),
 			];
 		} ],
+		product: [ 'صفحهٔ محصول', 'box', () => {
+			const live = data.live, lacks = boot.noOrigin;
+			return [
+				card( 'قیمت لحظه‌ای', 'وقتی افزونهٔ ارزی قیمت‌ها را به‌روز کند، نوار سبز با زمان دقیقش بالای قیمت می‌آید و قیمت هر دقیقه خودش تازه می‌شود.',
+					el( 'div.cks-line', {}, toggle( live, 'on', 'نمایش قیمت لحظه‌ای', drawSide ), el( 'span', {}, boot.priceAt ? `آخرین به‌روزرسانی قیمت‌ها: ${ new Date( boot.priceAt * 1000 ).toLocaleString( 'fa-IR' ) }` : 'هنوز هیچ افزونه‌ای قیمت‌ها را در پس‌زمینه به‌روز نکرده؛ تا آن موقع نوار پنهان است.' ) ),
+					el( 'div.cks-two', {}, field( 'متن نوار', text( live, 'label' ) ), field( 'تا چند ساعت «لحظه‌ای» است؟', text( live, 'hours', { type: 'number', min: 1, max: 720, dir: 'ltr' } ), 'بعد از آن، نوار نارنجی می‌شود و فقط زمان آخرین به‌روزرسانی را می‌گوید.' ) ),
+					field( 'توضیح زیر قیمت', text( live, 'note' ), 'خالی = بدون توضیح' ) ),
+				card( 'شناسنامهٔ قطعه', 'زیر عنوان محصول، به همین ترتیب. محصولی که مقداری نداشته باشد، آن خانه را ندارد.',
+					el( 'div.cks-chips', {}, [ ...data.facts.filter( ( k ) => boot.attributes[ k ] ), ...Object.keys( boot.attributes ).filter( ( k ) => ! data.facts.includes( k ) ) ].map( ( key ) => el( 'button.cks-chip', { type: 'button', 'aria-pressed': String( data.facts.includes( key ) ), onclick: () => {
+						data.facts = data.facts.includes( key ) ? data.facts.filter( ( k ) => k !== key ) : [ ...data.facts, key ];
+						draw();
+					} }, boot.attributes[ key ] ) ) ) ),
+				lacks.length ? card( `کشور سازندهٔ ${ fa( lacks.length ) } محصول خالی است`, 'مشتری صنعتی اول همین را می‌پرسد؛ ویژگی «کشور سازنده» را در این محصولات پر کنید.', el( 'div.cks-chips', {}, lacks.map( ( p ) => el( 'a.cks-chip', { href: p.edit, target: '_blank', rel: 'noopener' }, p.title ) ) ) ) : '',
+			];
+		} ],
 		place: [ 'نشانی و ساعت کاری', 'pin', () => [
 			card( 'نشانی', 'با تگ پویای «تنظیمات سایت» در هر ویجت المنتور می‌نشیند.',
 				field( 'نشانی', text( data, 'address', { rows: 3 } ) ),
@@ -344,7 +377,7 @@
 		] ],
 		links: [ 'اتصال به سایت', 'link', linksPanel ],
 	};
-	const TOKENS = [ '[نام محصول]', '[کد محصول]', '[متغیرهای انتخابی]', '[تعداد]', '[لینک محصول]' ];
+	const TOKENS = [ '[نام محصول]', '[کد محصول]', '[متغیرهای انتخابی]', '[تعداد]', '[قیمت]', '[لینک محصول]' ];
 
 	const WIDGETS = { 'cnckaran-site-header': 'هدر سایت', 'cnckaran-social': 'شبکه‌های اجتماعی', 'cnckaran-icon-header': 'سربرگ آیکون / شماره', 'cnckaran-button': 'دکمه', 'cnckaran-joint': 'سکشن دوتکه', 'cnckaran-trust': 'خرید مطمئن' };
 	const short = ( v ) => {
@@ -433,12 +466,14 @@
 	function drawSide() {
 		const wa = whatsapp(), issues = health(), kids = [];
 		if ( section === 'messages' ) {
-			const s = boot.sample, letter = fill( data.proforma.message, { '[نام محصول]': s.name, '[کد محصول]': s.sku, '[متغیرهای انتخابی]': s.options, '[تعداد]': '۲', '[لینک محصول]': s.link } );
+			const s = boot.sample, letter = fill( data.proforma.message, { '[نام محصول]': s.name, '[کد محصول]': s.sku, '[متغیرهای انتخابی]': s.options, '[تعداد]': '۲', '[قیمت]': s.price, '[لینک محصول]': s.link } );
 			const to = data.proforma.phone && goodPhone( data.proforma.phone ) ? data.proforma.phone : wa && wa.value;
 			kids.push( el( 'div.cks-phone', {},
 				el( 'header', {}, el( 'span', { html: NET.whatsapp.icon } ), el( 'div', {}, el( 'b', {}, data.name ), el( 'small', { dir: 'ltr' }, to ? fa( '+' + world( to ) ) : 'شماره ثبت نشده' ) ) ),
 				el( 'div.cks-talk', {}, el( 'p', {}, letter, el( 'time', {}, '۱۰:۲۴ ✓✓' ) ) ) ),
 				el( 'a.cks-btn.cks-btn--soft', { target: '_blank', rel: 'noopener', hidden: ! to, href: to ? 'https://wa.me/' + world( to ) + '?text=' + encodeURIComponent( letter ) : '#' }, 'ارسال آزمایشی' ) );
+		} else if ( section === 'product' ) {
+			kids.push( el( 'div.cks-buy', {}, data.live.on && el( 'p.cks-pulse', {}, el( 'i' ), el( 'b', {}, data.live.label ), el( 'span', {}, '۳ دقیقه پیش' ) ), el( 'p', {}, el( 'span', {}, 'قیمت هر عدد' ), el( 'strong', {}, boot.sample.price ) ), data.live.on && data.live.note && el( 'small', {}, data.live.note ) ) );
 		} else {
 			const chats = data.chats.filter( ( r ) => r.on && valid( r ) ), pages = data.pages.filter( ( r ) => r.on && valid( r ) ), phones = data.phones.filter( ( r ) => r.on && goodPhone( r.number ) );
 			const name = ( r ) => r.label || NET[ r.network ].label;

@@ -133,6 +133,10 @@ final class Scan {
 					}
 				}
 			}
+			// شمارهٔ نمونهٔ طرح → شمارهٔ اصلی
+			if ( $url && Store::sample( $value ) && Store::rows( 'phones' ) ) {
+				return 'phone:' . Store::rows( 'phones' )[0]['id'];
+			}
 
 			return '';
 		}

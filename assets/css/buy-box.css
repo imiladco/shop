@@ -1,0 +1,280 @@
+/* بالای صفحهٔ محصول و نمایش سریع: شناسنامهٔ قطعه و جعبهٔ خرید. گزینه‌ها، تعداد و دکمه را پوستهٔ فرزند می‌سازد. */
+
+.ck-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-facts li {
+	display: grid;
+	flex: 1 1 140px;
+	grid-template-columns: 30px minmax(0, 1fr);
+	align-items: center;
+	column-gap: 10px;
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 14px;
+	background: #f7f8fa;
+}
+
+.ck-facts li::before {
+	content: none;
+}
+
+.ck-facts i {
+	display: grid;
+	grid-row: span 2;
+	place-items: center;
+	color: var(--wd-primary-color, #2447c6);
+}
+
+.ck-facts i svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+
+.ck-facts .ck-facts__flag i svg {
+	width: 30px;
+	height: 20px;
+	border-radius: 4px;
+	box-shadow: 0 0 0 1px rgb(11 28 77 / 14%);
+}
+
+.ck-facts span {
+	color: #69717a;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.ck-facts b {
+	color: #1a1d21;
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.ck-facts .ck-facts__wide {
+	flex-basis: 100%;
+	grid-template-columns: 30px auto minmax(0, 1fr);
+}
+
+/* --- جعبهٔ خرید ------------------------------------------------------------- */
+
+.ck-buy {
+	margin: 0 0 24px;
+	padding: 20px;
+	border: 1px solid #dfe5f5;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: 0 18px 40px -30px rgb(11 28 77 / 45%);
+	text-align: start;
+}
+
+.ck-buy p {
+	margin: 0;
+}
+
+.ck-buy__price {
+	margin-bottom: 16px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #e6e9ee;
+}
+
+.ck-buy__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 16px;
+}
+
+.ck-buy__label {
+	color: #69717a;
+	font-size: 14px;
+}
+
+.ck-buy__now {
+	color: #0b1c4d;
+	font-size: clamp(26px, 1.3rem + 1vw, 34px);
+	font-weight: 900;
+	line-height: 1.5;
+}
+
+.ck-buy__now .amount {
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.ck-buy__now .woocommerce-Price-currencySymbol {
+	color: #69717a;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ck-buy__now .price {
+	color: inherit;
+	font: inherit;
+}
+
+.ck-buy__now .ck-from {
+	color: #69717a;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.ck-buy__now del {
+	color: #8a919b;
+	font-size: 16px;
+	font-weight: 500;
+}
+
+.ck-buy__now ins {
+	text-decoration: none;
+}
+
+.ck-buy__now.is-new {
+	animation: ck-buy-new 1.6s ease-out;
+}
+
+@keyframes ck-buy-new {
+	0% { color: #17703f; transform: translateY(-6px); opacity: 0; }
+	25% { transform: none; opacity: 1; }
+	70% { color: #17703f; }
+}
+
+.ck-buy .ck-buy__sum {
+	margin-top: 4px;
+	color: #1a1d21;
+	font-size: 14px;
+	font-weight: 700;
+	text-align: end;
+}
+
+.ck-buy .ck-buy__note {
+	margin-top: 8px;
+	color: #69717a;
+	font-size: 12.5px;
+	line-height: 1.8;
+}
+
+.ck-buy :is(.ck-live, .ck-buy__sum, .ck-buy__note)[hidden] {
+	display: none;
+}
+
+/* نوار بالای جعبه: نقطهٔ تپنده، نام، زمان */
+.ck-buy .ck-live {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 10px;
+	margin: -20px -20px 14px;
+	padding: 10px 20px;
+	border-radius: 19px 19px 0 0;
+	background: #e9f7ef;
+	color: #17703f;
+	font-size: 13px;
+	line-height: 24px;
+}
+
+.ck-live b {
+	font-weight: 800;
+}
+
+.ck-live time {
+	margin-inline-start: auto;
+	color: #3f6b54;
+}
+
+.ck-live i {
+	position: relative;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #1f9d57;
+}
+
+.ck-live i::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: inherit;
+	animation: ck-live 2s ease-out infinite;
+}
+
+@keyframes ck-live {
+	from { opacity: 0.6; }
+	to { opacity: 0; transform: scale(3); }
+}
+
+/* قیمت مدتی است تازه نشده: ادعای لحظه‌ای بودن برداشته می‌شود */
+.ck-buy .ck-live[data-state="old"] {
+	background: #fff5e0;
+	color: #7d5200;
+}
+
+.ck-live[data-state="old"] :is(b, i::after) {
+	display: none;
+}
+
+.ck-live[data-state="old"] i {
+	background: #e79a00;
+}
+
+.ck-live[data-state="old"] time {
+	margin-inline-start: 0;
+	color: inherit;
+}
+
+/* --- فرم درون جعبه ---------------------------------------------------------- */
+
+.summary-inner .ck-buy form.cart,
+.ck-buy form.cart {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	background: none;
+}
+
+.summary-inner .ck-buy > p.stock.stock.stock {
+	margin-bottom: 14px;
+}
+
+/* قیمت گزینه بالای جعبه نوشته می‌شود */
+.ck-buy .woocommerce-variation-price {
+	display: none;
+}
+
+.summary-inner .ck-buy .woocommerce-variation:not(:empty) {
+	padding: 0;
+	border-top: 0;
+}
+
+.summary-inner .ck-buy form .woocommerce-variation-availability {
+	margin: 0;
+}
+
+@media (max-width: 480px) {
+	.ck-buy {
+		padding: 16px;
+	}
+
+	.ck-buy .ck-live {
+		margin: -16px -16px 12px;
+		padding-inline: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-live i::after,
+	.ck-buy__now.is-new {
+		animation: none;
+	}
+}

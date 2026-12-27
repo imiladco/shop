@@ -11,9 +11,9 @@ const net = ( label, pattern ) => ( { label, pattern, icon: '<svg></svg>' } );
 const tick = () => new Promise( ( ok ) => setTimeout( ok, 5 ) );
 
 function page( more = {}, reply, ready = true ) {
-	const defaults = { name: 'کاران', phones: [], chats: [], pages: [], email: '', address: '', postcode: '', map: '', schema: true, hours: Array.from( { length: 7 }, () => ( { on: false, from: '09:00', to: '17:00' } ) ), messages: { chat: '', ask: 'الف', quote: 'ب', craft: 'پ' }, proforma: { on: true, label: 'پیش‌فاکتور', phone: '', message: 'سلام\n[نام محصول]\nکد: [کد محصول]' } };
+	const defaults = { name: 'کاران', phones: [], chats: [], pages: [], email: '', address: '', postcode: '', map: '', schema: true, live: { on: true, label: 'لحظه‌ای', note: '', hours: 24 }, facts: [ 'pa_origin' ], hours: Array.from( { length: 7 }, () => ( { on: false, from: '09:00', to: '17:00' } ) ), messages: { chat: '', ask: 'الف', quote: 'ب', craft: 'پ' }, proforma: { on: true, label: 'پیش‌فاکتور', phone: '', message: 'سلام\n[نام محصول]\nکد: [کد محصول]' } };
 	const w = new JSDOM( '<div id="cks"></div>', { runScripts: 'outside-only' } ).window, sent = [];
-	w.cnckaranSite = { data: { ...defaults, ...more }, ready, defaults, days: [ 'ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج' ], sample: { name: 'کولت', sku: '', options: '', link: 'x' }, networks: { whatsapp: net( 'واتساپ', '' ), telegram: net( 'تلگرام', 'https://t.me/{v}' ), rubika: net( 'روبیکا', 'https://rubika.ir/{v}' ), bale: net( 'بله', 'https://ble.ir/{v}' ), eitaa: net( 'ایتا', 'https://eitaa.com/{v}' ), instagram: net( 'اینستاگرام', 'https://instagram.com/{v}' ) } };
+	w.cnckaranSite = { data: { ...defaults, ...more }, ready, defaults, days: [ 'ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج' ], attributes: { pa_origin: 'کشور سازنده', pa_x: 'ایکس' }, noOrigin: [ { title: 'بوش', edit: '#e' } ], priceAt: 0, sample: { price: '۵ تومان', name: 'کولت', sku: '', options: '', link: 'x' }, networks: { whatsapp: net( 'واتساپ', '' ), telegram: net( 'تلگرام', 'https://t.me/{v}' ), rubika: net( 'روبیکا', 'https://rubika.ir/{v}' ), bale: net( 'بله', 'https://ble.ir/{v}' ), eitaa: net( 'ایتا', 'https://eitaa.com/{v}' ), instagram: net( 'اینستاگرام', 'https://instagram.com/{v}' ) } };
 	w.wp = { apiFetch: async ( o ) => {
 		sent.push( o );
 		return reply ? reply( o ) : o.data;
@@ -93,10 +93,28 @@ const tests = {
 		assert.equal( all( '.cks-rows li' ).length, 1 );
 		assert.ok( ! $( '.cks-save .cks-btn' ).disabled );
 	},
+	async 'a phone number where only a handle works is explained, not linked; Telegram takes both'() {
+		const row = ( id, network, value ) => ( { id, network, value, label: '', on: true } );
+		const { tab, $ } = page( { chats: [ row( 'c1', 'telegram', '۰۹۱۲۱۱۱۲۲۳۳' ), row( 'c2', 'bale', '09121112233' ), row( 'c3', 'bale', 'karan' ) ] } );
+		tab( 2 );
+		const li = ( n ) => $( `[data-list="chats"] li:nth-child(${ n })` );
+		assert.equal( li( 1 ).querySelector( '.cks-go' ).href, 'https://t.me/+989121112233' );
+		assert.ok( li( 1 ).querySelector( '.cks-why' ).hidden );
+		assert.ok( li( 2 ).querySelector( '.cks-go' ).hidden && ! li( 2 ).querySelector( '.cks-why' ).hidden );
+		assert.equal( li( 3 ).querySelector( '.cks-go' ).href, 'https://ble.ir/karan' );
+	},
+	async 'product page: choosing which facts are shown'() {
+		const { tab, all, save, sent } = page();
+		tab( 4 );
+		assert.equal( all( 'a.cks-chip' ).length, 1, 'products without an origin are listed' );
+		all( 'button.cks-chip' )[ 1 ].click();
+		await save();
+		assert.equal( sent[ 0 ].data.facts.join(), 'pa_origin,pa_x' );
+	},
 	async 'connections: lists what is hand-written and connects it'() {
 		const found = [ { post: 1, title: 'فوتر', edit: '#', items: [ { widget: 'x', value: 'tel:1', match: true } ] } ];
 		const { tab, $, sent } = page( {}, ( o ) => ( o.method === 'POST' ? [] : found ) );
-		tab( 5 );
+		tab( 6 );
 		await tick();
 		$( '.cks-acts .cks-btn' ).click();
 		await tick();

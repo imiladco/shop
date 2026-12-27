@@ -37,6 +37,7 @@ test( 'site: only complete rows that are on reach the site', function () {
 	T::eq( [ 'p1' ], array_column( Store::rows( 'phones' ), 'id' ) );
 	T::eq( [ 'c1', 'c3' ], array_column( Store::rows( 'chats' ), 'id' ), 'https://t.me/ has no channel' );
 	T::true( Store::sample( '+98 912 000 0000' ) );
+	T::true( Store::sample( '+982100000001' ) );
 	T::false( Store::sample( '09121112233' ) );
 	T::eq( [ '021 6632 7131', '0912 111 2233', '۰۲۱-۱' ], array_map( [ Store::class, 'display' ], [ '02166327131', '09121112233', '۰۲۱-۱' ] ) );
 } );

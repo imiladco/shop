@@ -1,0 +1,133 @@
+/**
+ * جعبهٔ خرید محصول: قیمت تازه بی‌بارگذاری صفحه، زمانش، قیمت گزینهٔ انتخاب‌شده و
+ * جمع تعداد. حالت در خود DOM است، پس نمایش سریع هم بدون راه‌اندازی کار می‌کند.
+ */
+( function () {
+	'use strict';
+
+	const EVERY = 60000, now = {}; // now[ id ] = آخرین پاسخ
+	let skew = 0; // ساعت سرور منهای ساعت مرورگر
+
+	const fa = ( n ) => n.toLocaleString( 'fa-IR' );
+	const date = ( at, o ) => new Date( at * 1000 ).toLocaleString( 'fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', ...o } );
+	const clock = ( at ) => date( at, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } );
+
+	function ago( at ) {
+		const s = Math.max( 0, Date.now() / 1000 + skew - at ), day = ( t ) => date( t, { year: 'numeric', month: 'numeric', day: 'numeric' } );
+		if ( s < 90 ) {
+			return 'همین حالا';
+		}
+		if ( s < 3600 ) {
+			return `${ fa( Math.round( s / 60 ) ) } دقیقه پیش، ساعت ${ clock( at ) }`;
+		}
+		return ( day( at ) === day( Date.now() / 1000 + skew ) ? 'امروز' : date( at, { month: 'long', day: 'numeric' } ) ) + ` ساعت ${ clock( at ) }`;
+	}
+
+	/** زمان و جمع، از روی data-at و data-amount و تعداد فرم */
+	function paint( box ) {
+		const at = +box.dataset.at, time = box.querySelector( 'time' ), sum = box.querySelector( '.ck-buy__sum' );
+		if ( time && at ) {
+			time.dateTime = new Date( at * 1000 ).toISOString();
+			time.textContent = 'به‌روزرسانی ' + ago( at );
+		}
+		const qty = box.parentNode.querySelector( 'input.qty' ), n = qty ? parseInt( qty.value, 10 ) || 1 : 1, unit = box.querySelector( '.woocommerce-Price-currencySymbol' );
+		sum.hidden = n < 2 || ! +box.dataset.amount || !! box.querySelector( '.ck-from' );
+		sum.textContent = sum.hidden ? '' : `جمع ${ fa( n ) } عدد: ${ fa( n * box.dataset.amount ) } ${ unit ? unit.textContent : '' }`;
+	}
+
+	function show( box, data ) {
+		const price = box.querySelector( '.ck-buy__now' ), changed = box.dataset.seen && +box.dataset.amount !== data.amount;
+		if ( data.html && price.innerHTML !== data.html ) {
+			price.innerHTML = data.html; // خروجی wc_price از سرور خودمان
+		}
+		if ( data.state !== undefined ) {
+			const badge = box.querySelector( '.ck-live' ), note = box.querySelector( '.ck-buy__note' );
+			box.dataset.at = data.at;
+			badge.dataset.state = data.state;
+			badge.hidden = ! data.state;
+			if ( note ) {
+				note.hidden = data.state !== 'live';
+			}
+		}
+		box.dataset.amount = data.amount;
+		if ( changed ) {
+			price.classList.remove( 'is-new' );
+			void price.offsetWidth;
+			price.classList.add( 'is-new' );
+		}
+		paint( box );
+	}
+
+	async function refresh( box ) {
+		const id = box.dataset.ckPrice;
+		try {
+			const r = await fetch( `${ box.dataset.url }${ id }${ box.dataset.url.includes( '?' ) ? '&' : '?' }t=${ Math.floor( Date.now() / 30000 ) }`, { cache: 'no-store', credentials: 'omit' } );
+			if ( ! r.ok ) {
+				return;
+			}
+			const data = await r.json();
+			skew = data.now - Date.now() / 1000;
+			now[ id ] = data;
+			if ( box.dataset.ckPrice === id ) { // تا جواب برسد گزینهٔ دیگری انتخاب نشده
+				show( box, data );
+				box.dataset.seen = '1';
+			}
+		} catch ( e ) {} // همان قیمت صفحه می‌ماند
+	}
+
+	const all = () => document.querySelectorAll( '[data-ck-price]' );
+	const near = ( el ) => el.closest( '.ck-buy' ) && el.closest( '.ck-buy' ).querySelector( '[data-ck-price]' );
+
+	function tick() {
+		if ( ! document.hidden ) {
+			all().forEach( refresh );
+		}
+	}
+
+	/* ---------- گزینه‌ها و تعداد ---------- */
+
+	function pick( form, id, data ) {
+		const box = near( form );
+		if ( ! box ) {
+			return;
+		}
+		if ( ! box.base ) {
+			box.base = { id: box.dataset.ckPrice, html: box.querySelector( '.ck-buy__now' ).innerHTML, amount: +box.dataset.amount };
+		}
+		delete box.dataset.seen;
+		box.dataset.ckPrice = id || box.base.id;
+		show( box, now[ box.dataset.ckPrice ] || data || box.base );
+		if ( id ) {
+			refresh( box );
+		}
+	}
+
+	// ووکامرس این رویدادها را فقط با jQuery خبر می‌دهد
+	if ( window.jQuery ) {
+		window.jQuery( document )
+			.on( 'found_variation', 'form.variations_form', ( e, v ) => pick( e.currentTarget, v.variation_id, { html: v.price_html, amount: v.display_price } ) )
+			.on( 'reset_data', 'form.variations_form', ( e ) => pick( e.currentTarget ) );
+	}
+	[ 'input', 'change' ].forEach( ( type ) => document.addEventListener( type, ( e ) => {
+		const box = e.target.matches && e.target.matches( 'input.qty' ) && near( e.target );
+		if ( box ) {
+			paint( box );
+		}
+	} ) );
+
+	// نمایش سریع بعداً به صفحه اضافه می‌شود
+	new MutationObserver( () => all().forEach( ( box ) => {
+		if ( ! box.dataset.on ) {
+			box.dataset.on = '1';
+			paint( box );
+			refresh( box );
+		}
+	} ) ).observe( document.body, { childList: true, subtree: true } );
+	all().forEach( ( box ) => {
+		box.dataset.on = '1';
+		paint( box );
+	} );
+	tick();
+	setInterval( tick, EVERY );
+	document.addEventListener( 'visibilitychange', tick );
+}() );

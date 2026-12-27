@@ -20,7 +20,7 @@ test( 'proforma: whatsapp link carries the product and keeps line breaks', funct
 	Store::save( [ 'chats' => [ [ 'network' => 'whatsapp', 'value' => '۰۹۱۲ ۱۱۱ ۰۰۰۱' ] ] ] );
 	$html = Proforma::attributes( pf_product() );
 	$text = pf_text( $html );
-	T::contains( "\nهولدر \"VDI30\"\nکد: CK-1\nhttps://shop.test/?p=70", $text );
+	T::contains( "\nهولدر \"VDI30\"\nکد: CK-1\nقیمت روی سایت: 100 تومان\nhttps://shop.test/?p=70", $text );
 	T::not_contains( '[', $text, 'no placeholder left' );
 	T::contains( '[تعداد]', $html, 'template for the browser' );
 	T::contains( 'target="_blank" rel="noopener nofollow"', $html );

@@ -41,6 +41,8 @@ final class Plugin {
 		( new Widgets_Manager() )->hook();
 		Site\Page::hook();
 		Products\Proforma::hook();
+		Products\Live_Price::hook();
+		Products\Buy_Box::hook();
 		Widgets\Product_Slider\Rest::hook();
 		Widgets\Site_Header\Search::hook();
 		Widgets\Product_Slider\Listing_Styles::hook();

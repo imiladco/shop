@@ -62,6 +62,7 @@ class WC_Product {
 	public function get_average_rating() { return $this->average_rating; }
 	public function get_review_count() { return $this->review_count; }
 	public function get_type() { return $this->type; }
+	public function get_price_html() { return '' === (string) $this->price ? '' : '<span class="amount">' . wc_price( $this->price ) . '</span>'; }
 	public function get_price_suffix() { return ''; }
 	public function get_sku() { return $this->sku; }
 	public function get_permalink() { return 'https://shop.test/product/' . $this->id; }

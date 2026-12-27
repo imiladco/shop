@@ -1,6 +1,7 @@
 <?php
 namespace Cnckaran_Core\Site;
 
+use Cnckaran_Core\Products\Live_Price;
 use Cnckaran_Core\Support\Icons;
 use Cnckaran_Core\Widgets\Social\Networks;
 
@@ -71,7 +72,30 @@ final class Page {
 			'networks' => $networks,
 			'days'     => array_values( Store::DAYS ),
 			'sample'   => self::sample(),
+			'priceAt'  => (int) get_option( Live_Price::OPTION, 0 ),
+			'attributes' => self::attributes(),
+			'noOrigin' => self::no_origin(),
 		];
+	}
+
+	private static function attributes(): array {
+		$out = [];
+		foreach ( function_exists( 'wc_get_attribute_taxonomies' ) ? wc_get_attribute_taxonomies() : [] as $row ) {
+			$out[ 'pa_' . $row->attribute_name ] = $row->attribute_label;
+		}
+
+		return $out;
+	}
+
+	/** محصول‌های منتشرشده‌ای که کشور سازنده ندارند */
+	private static function no_origin(): array {
+		if ( ! taxonomy_exists( 'pa_origin' ) ) {
+			return [];
+		}
+
+		return array_map( static function ( $id ) {
+			return [ 'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ), 'edit' => admin_url( 'post.php?post=' . $id . '&action=edit' ) ];
+		}, get_posts( [ 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 50, 'fields' => 'ids', 'tax_query' => [ [ 'taxonomy' => 'pa_origin', 'operator' => 'NOT EXISTS' ] ] ] ) );
 	}
 
 	/** محصولی واقعی برای پیش‌نمایش پیام */
@@ -82,6 +106,7 @@ final class Page {
 		return [
 			'name'    => $product ? html_entity_decode( $product->get_name(), ENT_QUOTES, 'UTF-8' ) : 'کولت ER32',
 			'sku'     => $product && '' !== $product->get_sku() ? $product->get_sku() : 'CK-ER32',
+			'price'   => $product && '' !== (string) $product->get_price() ? trim( html_entity_decode( wp_strip_all_tags( wc_price( $product->get_price() ) ), ENT_QUOTES, 'UTF-8' ) ) : '۵۹۰٬۰۰۰ تومان',
 			'options' => 'سایز کولت: ۱۰ میلی‌متر',
 			'link'    => $product ? (string) wp_get_shortlink( $product->get_id() ) : home_url( '/?p=1' ),
 		];

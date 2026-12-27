@@ -48,10 +48,44 @@ final class Networks {
 		return self::LIST[ $key ][1] ?? '';
 	}
 
+	/**
+	 * از این مقدار لینک درستی ساخته می‌شود؟ طبق راهنمای خود شبکه‌ها:
+	 *
+	 *   واتساپ   فقط شماره:  wa.me/989…           faq.whatsapp.com/5913398998672934
+	 *   تلگرام   شناسه، یا شماره با +:  t.me/+989…   core.telegram.org/api/links
+	 *   بله      فقط شناسه:  ble.ir/name           docs.bale.ai/links
+	 *   روبیکا، ایتا و بقیه فقط شناسه؛ لینک با شماره ندارند
+	 */
+	public static function valid( string $key, string $value ): bool {
+		$value = trim( $value );
+		if ( in_array( $key, [ self::CUSTOM, 'phone', 'email' ], true ) || '' === $value ) {
+			return '' !== $value;
+		}
+		// لینک کامل: چیزی بعد از دامنه لازم است
+		if ( preg_match( '~^(https?:)?//|^[\w-]+(\.[\w-]+)*\.[a-z]{2,}/~i', $value ) ) {
+			return 1 === preg_match( '~^(?:(?:https?:)?//)?[^/]+/[^/?#]~i', $value );
+		}
+		if ( 'whatsapp' === $key ) {
+			return 1 === preg_match( '/^\d{8,15}$/', self::phone( $value, true ) );
+		}
+
+		return ( 'telegram' === $key && self::is_phone( $value ) ) || 1 === preg_match( '~^@?(?=.*[a-z])[\w.\-]+(/[\w.\-@]+)*$~i', $value );
+	}
+
+	private static function is_phone( string $value ): bool {
+		return 1 === preg_match( '/^[\d۰-۹٠-٩\s+()\-]+$/u', $value ) && 1 === preg_match( '/^\d{10,15}$/', self::phone( $value, true ) );
+	}
+
 	/** @param string $message پیام آمادهٔ واتساپ */
 	public static function url( string $key, string $value, string $message = '' ): string {
 		$value = trim( $value );
-		if ( '' === $value || preg_match( '~^((https?:)?//|(tel|mailto|sms|geo):|[#/])~i', $value ) ) {
+		if ( '' === $value || preg_match( '~^((tel|mailto|sms|geo):|#|/(?!/))~i', $value ) ) {
+			return $value;
+		}
+		if ( ! self::valid( $key, $value ) ) {
+			return '';
+		}
+		if ( preg_match( '~^(https?:)?//~i', $value ) ) {
 			return $value;
 		}
 
@@ -65,6 +99,11 @@ final class Networks {
 				return $value;
 			case 'whatsapp':
 				return 'https://wa.me/' . self::phone( $value, true ) . ( '' !== $message ? '?text=' . rawurlencode( $message ) : '' );
+			case 'telegram':
+				if ( self::is_phone( $value ) ) {
+					return 'https://t.me/+' . self::phone( $value, true );
+				}
+				break;
 			case 'phone':
 				return 'tel:' . self::phone( $value, false );
 			case 'email':

@@ -24,6 +24,7 @@ final class Proforma {
 	/** جای‌نگهدارهایی که فقط مرورگر مقدارشان را می‌داند */
 	private const OPTIONS  = '[متغیرهای انتخابی]';
 	private const QUANTITY = '[تعداد]';
+	private const PRICE    = '[قیمت]';
 
 	/** قالب‌هایی از ووکامرس که دکمهٔ افزودن به سبد را چاپ می‌کنند */
 	private const TEMPLATES = [ 'single-product/add-to-cart/simple.php', 'single-product/add-to-cart/variation-add-to-cart-button.php' ];
@@ -62,7 +63,7 @@ final class Proforma {
 			'[کد محصول]'   => (string) $product->get_sku(),
 			'[لینک محصول]' => (string) wp_get_shortlink( $product->get_id() ),
 		] );
-		$url      = Store::chat_url( self::fill( $template, [ self::OPTIONS => '', self::QUANTITY => '' ] ), $proforma['phone'] );
+		$url      = Store::chat_url( self::fill( $template, [ self::OPTIONS => '', self::QUANTITY => '', self::PRICE => self::price_text( $product ) ] ), $proforma['phone'] );
 
 		if ( '' === $url ) {
 			$phones = Store::rows( 'phones' );
@@ -72,6 +73,13 @@ final class Proforma {
 
 		// esc_url خط‌های تازهٔ پیام (‎%0A‎) را حذف می‌کند؛ اینجا همه‌چیز یا رقم است یا کدگذاری‌شده
 		return ' href="' . esc_attr( $url ) . '" target="_blank" rel="noopener nofollow" data-text="' . esc_attr( $template ) . '"';
+	}
+
+	/** قیمت به‌صورت متن؛ در صفحهٔ محصول proforma.js قیمت همان لحظه و ساعتش را می‌گذارد */
+	private static function price_text( \WC_Product $product ): string {
+		$price = $product->get_price();
+
+		return '' !== (string) $price && ! $product->is_type( 'variable' ) ? trim( html_entity_decode( wp_strip_all_tags( wc_price( wc_get_price_to_display( $product ) ) ), ENT_QUOTES, 'UTF-8' ) ) : '';
 	}
 
 	/** خطی که جای‌نگهدارش مقدار ندارد کامل حذف می‌شود؛ همتای fill در proforma.js */

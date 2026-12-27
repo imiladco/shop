@@ -16,6 +16,18 @@ test( 'social: links from a handle, a number or a full address', function () {
 	T::eq( '', Networks::url( 'telegram', ' ' ) );
 } );
 
+test( 'social: a phone number only where the network documents it', function () {
+	T::eq( 'https://t.me/+989121234567', Networks::url( 'telegram', '۰۹۱۲ ۱۲۳ ۴۵۶۷' ) );
+	foreach ( [ 'bale', 'rubika', 'eitaa', 'instagram' ] as $key ) {
+		T::eq( '', Networks::url( $key, '09121234567' ), $key );
+	}
+	T::eq( '', Networks::url( 'bale', 'شناسه' ), 'not a handle' );
+	T::eq( '', Networks::url( 'telegram', 'https://t.me/' ) );
+	T::eq( '', Networks::url( 'whatsapp', 'karan' ), 'WhatsApp has no handles' );
+	T::eq( 'https://ble.ir/Cnc_karan1', Networks::url( 'bale', '@Cnc_karan1' ) );
+	T::eq( 'https://youtube.com/@karan', Networks::url( 'youtube', 'karan' ) );
+} );
+
 test( 'social: rendering', function () {
 	T::eq( '', widget_html( Social::class ), 'nothing to link to yet: nothing on the site' );
 	$items = [ [ 'network' => 'telegram', 'item_value' => 'cnckaran' ], [ 'network' => 'bale' ], [ 'network' => 'instagram', 'item_value' => 'x', 'item_text' => 'پیج ما' ] ];

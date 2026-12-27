@@ -66,12 +66,12 @@ final class Store {
 			return ! self::sample( $value ) && 1 === preg_match( '/^\d{8,15}$/', Networks::phone( $value, true ) );
 		}
 
-		return ! preg_match( '~^https?://[^/]+/?$~i', $value );
+		return Networks::valid( $row['network'], $value );
 	}
 
-	/** ۰۹۱۲۰۰۰۰۰۰۰ و مانندش، که در طرح جای شمارهٔ واقعی نشسته بود */
+	/** ۰۹۱۲۰۰۰۰۰۰۰ و ۰۲۱۰۰۰۰۰۰۰۱ و مانندشان، که در طرح جای شمارهٔ واقعی نشسته بود */
 	public static function sample( string $value ): bool {
-		return 1 === preg_match( '/^9120{6}\d$/', self::bare( $value ) );
+		return 1 === preg_match( '/^(912|21)0{6,7}\d$/', self::bare( $value ) );
 	}
 
 	/** ۰۹۱۲…، ‎+98912…‎ و 0098912… یکی‌اند */
@@ -153,6 +153,8 @@ final class Store {
 			'postcode' => '',
 			'map'      => '',
 			'schema'   => true,
+			'live'     => [ 'on' => true, 'label' => 'قیمت لحظه‌ای', 'note' => 'قیمت با نرخ روز ارز خودکار به‌روز می‌شود.', 'hours' => 24 ],
+			'facts'    => [ 'pa_origin', 'pa_condition', 'pa_standard', 'pa_machine-brand' ],
 			'hours'    => array_map( static function ( $i ) {
 				return [ 'on' => false, 'from' => '09:00', 'to' => 5 === $i ? '13:00' : '17:00' ];
 			}, range( 0, 6 ) ),
@@ -166,7 +168,7 @@ final class Store {
 				'on'      => true,
 				'label'   => 'درخواست پیش‌فاکتور',
 				'phone'   => '',
-				'message' => "سلام وقت بخیر\n\nدرخواست دریافت پیش‌فاکتور برای محصول زیر را دارم. لطفاً قیمت نهایی و شرایط را بفرستید.\n\n[نام محصول]\nکد: [کد محصول]\n[متغیرهای انتخابی]\nتعداد: [تعداد]\n[لینک محصول]",
+				'message' => "سلام وقت بخیر\n\nدرخواست دریافت پیش‌فاکتور برای محصول زیر را دارم. لطفاً قیمت نهایی و شرایط را بفرستید.\n\n[نام محصول]\nکد: [کد محصول]\n[متغیرهای انتخابی]\nتعداد: [تعداد]\nقیمت روی سایت: [قیمت]\n[لینک محصول]",
 			],
 		];
 	}
@@ -198,6 +200,18 @@ final class Store {
 			'map'      => esc_url_raw( self::text( $raw['map'] ?? '' ), [ 'http', 'https' ] ),
 			'schema'   => (bool) ( $raw['schema'] ?? $d['schema'] ),
 		];
+		$live         = is_array( $raw['live'] ?? null ) ? $raw['live'] : [];
+		$label        = self::text( $live['label'] ?? '' );
+		$out['live']  = [
+			'on'    => (bool) ( $live['on'] ?? true ),
+			'label' => '' !== $label ? $label : $d['live']['label'],
+			'note'  => self::text( $live['note'] ?? $d['live']['note'] ),
+			'hours' => min( 720, max( 1, (int) ( $live['hours'] ?? $d['live']['hours'] ) ) ),
+		];
+		$out['facts'] = array_values( array_unique( array_filter( array_map( static function ( $name ) {
+			return sanitize_title( self::text( $name ) );
+		}, is_array( $raw['facts'] ?? null ) ? $raw['facts'] : $d['facts'] ) ) ) );
+
 		$out['name'] = '' !== $out['name'] ? $out['name'] : $d['name'];
 
 		foreach ( $d['hours'] as $i => $day ) {
