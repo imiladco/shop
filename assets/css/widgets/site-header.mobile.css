@@ -494,9 +494,17 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	position: fixed;
 	z-index: 47;
 	inset: 0;
-	background: var(--ck-hd-veil, rgb(11 28 77 / 0.5));
+	background: var(--ck-hd-veil, rgb(11 28 77 / 0.34));
+	-webkit-backdrop-filter: blur(var(--ck-hd-veil-blur, 10px));
+	backdrop-filter: blur(var(--ck-hd-veil-blur, 10px));
 	opacity: 0;
 	visibility: hidden;
+}
+
+/* دکمهٔ «بالا»ی قالب روی پنل باز نیفتد؛ inert را behind() می‌گذارد */
+.scrollToTop[inert] {
+	opacity: 0 !important;
+	visibility: hidden !important;
 }
 
 .ck-hd .ck-hd__veil.is-in {
@@ -828,7 +836,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	}
 
 	.ck-hd .ck-hd__veil {
-		transition: opacity 0.2s, visibility 0.2s;
+		transition: opacity 0.28s, visibility 0.28s;
 	}
 }
 

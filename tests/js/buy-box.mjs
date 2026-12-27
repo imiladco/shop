@@ -39,7 +39,8 @@ const tests = {
 		const { $ } = await page( () => live( 120, 600 ) );
 		assert.match( $( '.ck-buy__now' ).textContent, /120/ );
 		assert.ok( ! $( '.ck-live' ).hidden && ! $( '.ck-buy__note' ).hidden );
-		assert.match( $( 'time' ).textContent, /^به‌روزرسانی ۱۰ دقیقه پیش، ساعت [۰-۹]{1,2}:[۰-۹]{2}$/ );
+		assert.match( $( 'time' ).textContent, /^به‌روزرسانی ۱۰ دقیقه پیش$/ );
+		assert.match( $( 'time' ).title, /^[۰-۹]+ \S+ ساعت [۰-۹]{1,2}:[۰-۹]{2}$/ );
 	},
 	async 'a changed price counts up and ends on exactly what the server sent'() {
 		const reply = { ...live( 9 ), html: amount( '2٬750٬000' ), amount: 2750000 };
@@ -58,7 +59,9 @@ const tests = {
 		const { $ } = await page( () => ( { ...live( 100, 3 * 86400 ), state: 'old' } ) );
 		assert.equal( $( '.ck-live' ).dataset.state, 'old' );
 		assert.ok( $( '.ck-buy__note' ).hidden );
-		assert.match( $( 'time' ).textContent, / ساعت / );
+		assert.match( $( 'time' ).textContent, /^به‌روزرسانی در [۰-۹]+ \S+$/ );
+		const today = await page( () => live( 100, 3.5 * 3600 ) );
+		assert.equal( today.$( 'time' ).textContent, 'به‌روزرسانی ۳ ساعت پیش' );
 	},
 	async 'quantity adds up'() {
 		const { $, qty } = await page( () => live( 1500 ) );

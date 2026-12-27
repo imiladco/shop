@@ -10,17 +10,18 @@
 
 	const fa = ( n ) => n.toLocaleString( 'fa-IR' );
 	const date = ( at, o ) => new Date( at * 1000 ).toLocaleString( 'fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', ...o } );
+	const day = ( at ) => date( at, { month: 'long', day: 'numeric' } );
 	const clock = ( at ) => date( at, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } );
 
 	function ago( at ) {
-		const s = Math.max( 0, Date.now() / 1000 + skew - at ), day = ( t ) => date( t, { year: 'numeric', month: 'numeric', day: 'numeric' } );
+		const s = Math.max( 0, Date.now() / 1000 + skew - at ), hours = Math.floor( s / 3600 );
 		if ( s < 90 ) {
 			return 'همین حالا';
 		}
 		if ( s < 3600 ) {
-			return `${ fa( Math.round( s / 60 ) ) } دقیقه پیش، ساعت ${ clock( at ) }`;
+			return `${ fa( Math.floor( s / 60 ) ) } دقیقه پیش`;
 		}
-		return ( day( at ) === day( Date.now() / 1000 + skew ) ? 'امروز' : date( at, { month: 'long', day: 'numeric' } ) ) + ` ساعت ${ clock( at ) }`;
+		return hours < 24 ? `${ fa( hours ) } ساعت پیش` : 'در ' + day( at );
 	}
 
 	/** زمان و جمع، از روی data-at و data-amount و تعداد فرم */
@@ -29,6 +30,7 @@
 		if ( time && at ) {
 			time.dateTime = new Date( at * 1000 ).toISOString();
 			time.textContent = 'به‌روزرسانی ' + ago( at );
+			time.title = `${ day( at ) } ساعت ${ clock( at ) }`; // زمان دقیق، برای پیام پیش‌فاکتور هم
 		}
 		const qty = box.parentNode.querySelector( 'input.qty' ), n = qty ? parseInt( qty.value, 10 ) || 1 : 1, unit = box.querySelector( '.woocommerce-Price-currencySymbol' );
 		sum.hidden = n < 2 || ! +box.dataset.amount || !! box.querySelector( '.ck-from' );

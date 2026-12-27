@@ -29,7 +29,7 @@
 		const count = input ? Math.max( 1, parseInt( input.value, 10 ) || 1 ).toLocaleString( 'fa-IR', { useGrouping: false } ) : '';
 
 		const box = form.closest( '.ck-buy' ), price = box && box.querySelector( '.ck-buy__now .amount' ), time = box && box.querySelector( '.ck-live:not([hidden]) time' );
-		const cost = price && ! box.querySelector( '.ck-from' ) ? price.textContent.trim() + ( time && time.textContent ? ` (${ time.textContent })` : '' ) : '';
+		const cost = price && ! box.querySelector( '.ck-from' ) ? price.textContent.trim() + ( time && time.title ? ` (${ time.title })` : '' ) : '';
 
 		a.href = a.href.split( '?' )[ 0 ] + '?text=' + encodeURIComponent( fill( a.dataset.text, { [ OPTIONS ]: options.join( '\n' ), [ QUANTITY ]: count, [ PRICE ]: cost } ) );
 	};

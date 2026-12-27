@@ -173,6 +173,7 @@ heading_style_depot
 depot_number_typography
 depot_text_typography
 depot_radius
+veil_blur
 depot_tile
 veil
 section_style_quote

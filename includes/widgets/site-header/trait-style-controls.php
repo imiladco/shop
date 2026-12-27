@@ -120,8 +120,8 @@ trait Style_Controls {
 		$this->kit_heading( 'heading_style_depot', esc_html__( 'انبار تمام‌صفحه', 'cnckaran-core' ) );
 		$this->kit_typography( 'depot_number_typography', $root . ' .ck-hd__depot li .ck-hd__num' );
 		$this->kit_typography( 'depot_text_typography', $root . ' .ck-hd__depot li a > span' );
-		$this->hd_sizes( [ 'depot_radius' => [ esc_html__( 'گردی کاشی', 'cnckaran-core' ), '--ck-hd-tile-r', [ 0, 40 ] ] ] );
-		$this->hd_colors( [ 'depot_tile' => [ esc_html__( 'زمینهٔ کاشی', 'cnckaran-core' ), '--ck-hd-tile' ], 'veil' => [ esc_html__( 'پردهٔ پشت پنل تماس', 'cnckaran-core' ), '--ck-hd-veil' ] ] );
+		$this->hd_sizes( [ 'depot_radius' => [ esc_html__( 'گردی کاشی', 'cnckaran-core' ), '--ck-hd-tile-r', [ 0, 40 ] ], 'veil_blur' => [ esc_html__( 'بلور پشت پنل‌ها', 'cnckaran-core' ), '--ck-hd-veil-blur', [ 0, 40 ] ] ] );
+		$this->hd_colors( [ 'depot_tile' => [ esc_html__( 'زمینهٔ کاشی', 'cnckaran-core' ), '--ck-hd-tile' ], 'veil' => [ esc_html__( 'پردهٔ پشت پنل‌ها', 'cnckaran-core' ), '--ck-hd-veil' ] ] );
 		$this->end_controls_section();
 
 		$this->quote_style_controls( $root );
