@@ -62,6 +62,7 @@ class WC_Product {
 	public function get_average_rating() { return $this->average_rating; }
 	public function get_review_count() { return $this->review_count; }
 	public function get_type() { return $this->type; }
+	public function get_price_suffix() { return ''; }
 	public function get_sku() { return $this->sku; }
 	public function get_permalink() { return 'https://shop.test/product/' . $this->id; }
 	public function add_to_cart_url() { return 'simple' === $this->type ? '?add-to-cart=' . $this->id : $this->get_permalink(); }
@@ -182,3 +183,5 @@ function WC() {
 }
 function wc_get_cart_url() { return 'https://shop.test/cart/'; }
 function wc_get_checkout_url() { return 'https://shop.test/checkout/'; }
+function wc_get_stock_html( $product ) { return $product->is_in_stock() ? '' : '<p class="stock out-of-stock">ناموجود</p>'; }
+function woocommerce_quantity_input( $args = [] ) { printf( '<div class="quantity"><input type="number" class="qty" name="quantity" value="1" min="%d"></div>', $args['min_value'] ); }

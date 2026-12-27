@@ -173,6 +173,7 @@ function get_posts( $args ) {
 
 function add_filter( $hook, $cb ) { $GLOBALS['wp_filters'][ $hook ][] = $cb; }
 function remove_all_filters( $hook ) { unset( $GLOBALS['wp_filters'][ $hook ] ); }
+function wp_get_shortlink( $id = 0 ) { return 'https://shop.test/?p=' . $id; }
 function apply_filters( $hook, $value, ...$args ) {
 	foreach ( $GLOBALS['wp_filters'][ $hook ] ?? [] as $cb ) {
 		$value = $cb( $value, ...$args );

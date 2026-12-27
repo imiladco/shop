@@ -10,6 +10,7 @@ function card( array $product, array $settings = [] ): string {
 }
 
 test( 'card: priced product gets the ajax add button', function () {
+	$GLOBALS['wp_options']['cnckaran_proforma'] = 'no';
 	$html = card( [ 'price' => '4850000', 'regular' => '4850000' ] );
 	T::contains( '<article class="ck-card is-buy">', $html );
 	T::contains( '<h3 class="ck-card__title"><a href="https://shop.test/product/70">هولدر &quot;VDI30&quot;</a></h3>', $html );

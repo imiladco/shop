@@ -12,7 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * کارت محصولِ خودِ افزونه: تصویر، برچسب، دسته، نام، قیمت و دکمه.
  *
  * سه حالت خرید:
- *   buy  محصول قیمت‌دارِ موجود: افزودن به سبد (متغیر: رفتن به صفحهٔ محصول)
+ *   buy  محصول قیمت‌دارِ موجود: درخواست پیش‌فاکتور، یا اگر خاموش باشد افزودن به
+ *        سبد (متغیر: رفتن به صفحهٔ محصول)
  *   ask  بدون قیمت: «قیمت روز» + دکمهٔ استعلام
  *   out  ناموجود: متن ناموجود، بدون دکمه
  *
@@ -43,7 +44,7 @@ final class Card {
 		$custom      = is_array( $settings['add_icon'] ?? null ) ? $settings['add_icon'] : [];
 		$type        = 'custom' === ( $settings['add_icon_type'] ?? '' ) && ! empty( $custom['value'] ) ? Icons::CUSTOM : Icons::DESIGN;
 		$this->icons = [
-			'add'     => Icons::wrap( Icons::inner( $type, $custom, 'plus' ), 'ck-card__add-icon', $original ),
+			'add'     => Icons::wrap( Icons::inner( $type, $custom, Proforma::on() ? 'file' : 'plus' ), 'ck-card__add-icon', $original ),
 			'options' => Icons::wrap( Icons::design( 'chevron-left' ), 'ck-card__add-icon' ),
 			'done'    => Icons::wrap( Icons::design( 'check' ), 'ck-card__done-icon' ),
 		];
@@ -162,6 +163,10 @@ final class Card {
 		if ( ! $product->is_type( 'simple' ) || ! $product->is_purchasable() ) {
 			/* translators: %s: product name */
 			return '<a class="ck-card__add is-options" href="' . esc_url( $url ) . '" aria-label="' . esc_attr( sprintf( __( 'انتخاب گزینه‌های %s', 'cnckaran-core' ), $name ) ) . '">' . $this->icons['options'] . '</a>';
+		}
+
+		if ( Proforma::in_list( $product ) ) {
+			return '<a class="ck-card__add ck-pf"' . Proforma::attributes( $product ) . ' title="' . esc_attr( Proforma::label() ) . '" aria-label="' . esc_attr( Proforma::aria( $product ) ) . '">' . $this->icons['add'] . '</a>';
 		}
 
 		$ajax = 'yes' === get_option( 'woocommerce_enable_ajax_add_to_cart' ) ? ' add_to_cart_button ajax_add_to_cart' : '';
