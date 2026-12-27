@@ -1,6 +1,6 @@
 /**
  * هدر سایت: ریل دسته‌ها و پنل انبار، جمع شدن با اسکرول، جستجوی زنده، و ناو
- * موبایل با انبار تمام‌صفحه و پنل تماس. پنجره‌های استعلام و سفارش ساخت در quote.js و craft.js هستند.
+ * موبایل با پنل انبار و پنل تماس. پنجره‌های استعلام و سفارش ساخت در quote.js و craft.js هستند.
  *
  * همهٔ متن‌ها، عددها و لینک‌ها در HTML هستند؛ اینجا فقط رفتار است. مرز موبایل
  * از المنتور می‌آید (data-ck-hd → edge).
@@ -642,7 +642,7 @@
 			this.pod.style.setProperty( '--pw', w + 'px' );
 		}
 
-		/** هر بار یک پنل، همه پشت ناو: stock تمام‌صفحه، quote و make و tel بالای ناو، خالی = بسته */
+		/** هر بار یک پنل، همه بالای ناو، خالی = بسته */
 		open( name ) {
 			if ( name === this.at ) {
 				return;
@@ -652,7 +652,7 @@
 			if ( this.depot ) {
 				const box = this.stop( 'stock' ) && this.stop( 'stock' ).getBoundingClientRect();
 				if ( box ) {
-					this.depot.style.setProperty( '--from', `${ fix( box.top ) }px ${ fix( innerWidth - box.right ) }px ${ fix( innerHeight - box.bottom ) }px ${ fix( box.left ) }px` );
+					this.depot.style.setProperty( '--from', `${ fix( box.top - this.depot.offsetTop ) }px ${ fix( innerWidth - box.right ) }px ${ fix( innerHeight - box.bottom ) }px ${ fix( box.left ) }px` );
 				}
 				void this.depot.offsetWidth;
 				this.depot.classList.toggle( 'is-in', name === 'stock' );
@@ -663,7 +663,7 @@
 			}
 			this.pod.classList.toggle( 'is-calling', name === 'tel' );
 			this.pod.classList.remove( 'is-slim', 'is-writing' );
-			this.veil.classList.toggle( 'is-in', !! name && name !== 'stock' );
+			this.veil.classList.toggle( 'is-in', !! name );
 			this.behind( !! name );
 			this.to( name || this.home );
 			if ( name === 'stock' ) {
@@ -724,7 +724,7 @@
 			if ( ! W ) {
 				return;
 			}
-			const P = innerWidth > 640 ? Math.round( innerHeight * 0.34 ) : innerHeight < 740 ? 104 : 170;
+			const P = innerWidth > 640 ? Math.round( innerHeight * 0.34 ) : innerHeight < 740 ? 104 : 136;
 			const [ key, plate ] = S.sideKey( { W: H, H: W, x: P, tip: P - 58, cy: W - 98, a: 48, b: 60, R: 26, F: 15, r: 18, gap: 8 } ).map( lie );
 			this.depot.style.setProperty( '--dh', H + 'px' );
 			this.depot.style.setProperty( '--dp', P + 'px' );

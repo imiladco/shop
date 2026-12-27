@@ -117,7 +117,7 @@ trait Style_Controls {
 			'dock_icon'   => [ esc_html__( 'اندازهٔ آیکون', 'cnckaran-core' ), '--ck-hd-pod-icon', [ 14, 40 ] ],
 		] );
 		$this->hd_colors( [ 'dock_color' => [ esc_html__( 'رنگ متن', 'cnckaran-core' ), '--ck-hd-pod-color' ], 'dock_bg' => [ esc_html__( 'قاب ناو', 'cnckaran-core' ), '--ck-hd-pod-frame' ], 'dock_plate' => [ esc_html__( 'زمینهٔ ناو', 'cnckaran-core' ), '--ck-hd-pod-bg' ] ] );
-		$this->kit_heading( 'heading_style_depot', esc_html__( 'انبار تمام‌صفحه', 'cnckaran-core' ) );
+		$this->kit_heading( 'heading_style_depot', esc_html__( 'پنل انبار', 'cnckaran-core' ) );
 		$this->kit_typography( 'depot_number_typography', $root . ' .ck-hd__depot li .ck-hd__num' );
 		$this->kit_typography( 'depot_text_typography', $root . ' .ck-hd__depot li a > span' );
 		$this->hd_sizes( [ 'depot_radius' => [ esc_html__( 'گردی کاشی', 'cnckaran-core' ), '--ck-hd-tile-r', [ 0, 40 ] ], 'veil_blur' => [ esc_html__( 'بلور پشت پنل‌ها', 'cnckaran-core' ), '--ck-hd-veil-blur', [ 0, 40 ] ] ] );

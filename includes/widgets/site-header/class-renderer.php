@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *       .ck-hd__rail > .ck-hd__plate     ریل دسته‌ها + پنل انبار (دسکتاپ)
  *     dialog.ck-q                        پنجرهٔ استعلام (Quote)
  *     dialog.ck-q--make                  پنجرهٔ سفارش ساخت (Craft)
- *     .ck-hd__veil · .ck-hd__depot · .ck-hd__pod   پرده، انبار تمام‌صفحه و ناو (موبایل)
+ *     .ck-hd__veil · .ck-hd__depot · .ck-hd__pod   پرده، انبار و ناو (موبایل)
  *
  * عددها و لینک‌ها از سرور می‌آیند؛ site-header.js فقط حرکت و باز و بسته شدن را
  * اضافه می‌کند.
@@ -199,7 +199,7 @@ final class Renderer {
 		return '<section class="ck-hd__depot" id="' . $this->id . '-depot" aria-label="' . esc_attr( $this->c->all_text ) . '" inert>'
 			. '<div class="ck-hd__depot-pic">' . $this->p['photo'] . '</div>'
 			. '<button type="button" class="ck-hd__close" aria-label="' . esc_attr__( 'بستن', 'cnckaran-core' ) . '">' . self::icon( 'close' ) . '</button>'
-			. '<div class="ck-hd__depot-part"><p class="ck-hd__depot-sum"><b class="ck-hd__num">' . self::number( $all ) . '</b>' . esc_html__( 'قلم کالا', 'cnckaran-core' ) . '</p>'
+			. ( $this->p['photo'] ? '<div class="ck-hd__depot-part"><div class="ck-hd__depot-glow" aria-hidden="true">' . $this->p['photo'] . '</div>' : '<div class="ck-hd__depot-part">' ) . '<p class="ck-hd__depot-sum"><b class="ck-hd__num">' . self::number( $all ) . '</b>' . esc_html__( 'قلم کالا', 'cnckaran-core' ) . '</p>'
 			. $cond . '<ul>' . $list . '</ul>' . $this->pages( $this->p['depot_pages'], 'ck-hd__depot-pages' ) . '</div></section>';
 	}
 
