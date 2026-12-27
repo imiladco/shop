@@ -73,6 +73,15 @@ final class Config {
 	/** @var array<int,array{key:string,text:string,url:string}> */
 	public $networks = [];
 
+	/** @var array<string,string>|null متن‌های پنجرهٔ استعلام؛ null = پنجره‌ای نیست */
+	public $quote = null;
+
+	/** @var int */
+	public $quote_photo = 0;
+
+	/** @var array<int,array{0:string,1:string[]}> */
+	public $makes = [];
+
 	public static function from_settings( array $s ): self {
 		$c              = new self();
 		$c->sticky      = self::on( $s, 'stick_top' );
@@ -87,6 +96,14 @@ final class Config {
 		$c->photo       = absint( $s['stock_photo']['id'] ?? 0 );
 		$c->whatsapp    = Networks::url( 'whatsapp', self::text( $s['whatsapp'] ?? '' ) );
 		$c->call_title  = self::on( $s, 'show_call_form' ) && '' !== $c->whatsapp ? self::text( $s['call_title'] ?? '' ) : '';
+
+		if ( self::on( $s, 'show_quote' ) && '' !== $c->whatsapp ) {
+			$c->quote_photo = absint( $s['quote_photo']['id'] ?? 0 );
+			$c->makes       = Quote::makes( self::text( $s['quote_makes'] ?? Quote::MAKES ) );
+			foreach ( [ 'title', 'text', 'hint', 'drop', 'drop_note' ] as $key ) {
+				$c->quote[ $key ] = self::text( $s[ 'quote_' . $key ] ?? '' );
+			}
+		}
 
 		if ( self::on( $s, 'show_band' ) ) {
 			foreach ( self::rows( $s, 'band_texts' ) as $row ) {
@@ -134,7 +151,7 @@ final class Config {
 			$key = Networks::key( $row['network'] ?? '' );
 			$url = Networks::url( $key, self::text( $row['network_value'] ?? '' ) );
 			if ( Networks::CUSTOM !== $key ) {
-				$c->networks[] = [ 'key' => $key, 'text' => Networks::label( $key ), 'url' => $url ];
+				$c->networks[] = [ 'key' => $key, 'text' => Networks::label( $key ), 'url' => '' === $url && 'whatsapp' === $key ? $c->whatsapp : $url ];
 			}
 		}
 

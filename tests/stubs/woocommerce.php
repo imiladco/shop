@@ -69,6 +69,8 @@ class WC_Product {
 	public function add_to_cart_description() { return 'افزودن «محصول ' . $this->id . '» به سبد'; }
 	public function get_variation_attributes() { return $this->attrs; }
 	public function get_attributes() { return $this->attrs; }
+	/** مثل ووکامرس: نام‌ها با «, » به هم چسبیده */
+	public function get_attribute( $key ) { return implode( ', ', (array) ( $this->attrs[ $key ] ?? [] ) ); }
 	public function get_default_attributes() { return $this->defaults; }
 	public function get_name() { return '' !== $this->name ? $this->name : 'محصول ' . $this->id; }
 	public function get_stock_quantity() { return $this->stock_qty; }

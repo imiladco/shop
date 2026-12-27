@@ -21,6 +21,7 @@ trait Content_Controls {
 		$this->stock_controls();
 		$this->dock_controls();
 		$this->contact_controls();
+		$this->quote_controls();
 	}
 
 	private function text_control( string $id, string $label, string $default, array $extra = [] ): void {
@@ -191,7 +192,7 @@ trait Content_Controls {
 
 	private function contact_controls(): void {
 		$this->start_controls_section( 'section_contact', [ 'label' => esc_html__( 'راه‌های تماس', 'cnckaran-core' ) ] );
-		$this->text_control( 'whatsapp', esc_html__( 'شمارهٔ واتساپ', 'cnckaran-core' ), '', [ 'description' => esc_html__( 'فرم تماس و راهنمای جستجو پیامشان را به این شماره می‌فرستند. خالی = هر دو پنهان.', 'cnckaran-core' ) ] );
+		$this->text_control( 'whatsapp', esc_html__( 'شمارهٔ واتساپ', 'cnckaran-core' ), '', [ 'description' => esc_html__( 'پنجرهٔ استعلام، فرم تماس و راهنمای جستجو پیامشان را به این شماره می‌فرستند. خالی = هر سه پنهان.', 'cnckaran-core' ) ] );
 		$this->switch_control( 'show_call_form', esc_html__( 'فرم «ما زنگ می‌زنیم»', 'cnckaran-core' ) );
 		$this->text_control( 'call_title', esc_html__( 'عنوان فرم', 'cnckaran-core' ), esc_html__( 'شماره بگذارید، ما زنگ می‌زنیم', 'cnckaran-core' ), [ 'condition' => [ 'show_call_form' => 'yes' ] ] );
 

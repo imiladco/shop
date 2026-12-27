@@ -1,5 +1,6 @@
 <?php
 use Cnckaran_Core\Support\Icons;
+use Cnckaran_Core\Widgets\Site_Header\Quote;
 use Cnckaran_Core\Widgets\Site_Header\Search;
 use Cnckaran_Core\Widgets\Site_Header\Site_Header;
 use Cnckaran_Core\Widgets\Site_Header\Stock;
@@ -109,11 +110,40 @@ test( 'site header: search reads Persian and Latin digits alike', function () {
 	$found = Search::find( 'er۳۲' );
 	T::eq( [ 'کولت ER۳۲ بلند', 'کولت ER32' ], array_column( $found, 'name' ), 'hidden products stay hidden' );
 	T::contains( '۱٬۰۰۰', $found[0]['note'] );
+	T::contains( '۱٬۰۰۰', $found[0]['price'] );
 	T::eq( [], Search::find( 'نیست' ) );
+
+	$GLOBALS['wc_products'][1]->attrs = [ 'pa_brand' => [ 'HAAS', 'DMG MORI' ], 'pa_condition' => [ 'استوک' ] ];
+	$GLOBALS['wc_products'][2]->attrs = [ 'pa_brand' => [ 'HAAS' ] ];
+	T::eq( [ 'کولت ER32' ], array_column( Search::find( 'er32', [ 'haas', 'استوک' ] ), 'name' ), 'every word must be an attribute of the product' );
+	T::eq( [], Search::find( 'er32', [ 'MORI' ] ), 'whole names only' );
+	$GLOBALS['wc_products'][2]->price = '';
+	T::eq( '', array_column( Search::find( 'er32' ), 'price', 'name' )['کولت ER۳۲ بلند'], 'no price, so it can be asked for' );
+} );
+
+test( 'site header: quote dialog needs a WhatsApp number', function () {
+	$html = widget_html( Site_Header::class );
+	T::not_contains( '<dialog', $html );
+	T::contains( '<a class="ck-hd__stop" data-pod="quote"', $html, 'the dock keeps its link' );
+	$on   = [ 'whatsapp' => '09121112233', 'networks' => [ [ 'network' => 'whatsapp' ], [ 'network' => 'telegram' ], [ 'network' => 'bale', 'network_value' => 'x' ] ] ];
+	$html = widget_html( Site_Header::class, $on );
+	T::eq( 1, substr_count( $html, '<dialog class="ck-q"' ) );
+	T::contains( '<button type="button" class="ck-hd__stop" data-pod="quote" aria-expanded="false"', $html );
+	T::eq( 2, substr_count( $html, 'ck-hd__badge' ) );
+	T::contains( 'href="https://wa.me/989121112233" data-way="whatsapp"', $html, 'an empty WhatsApp row uses the number' );
+	T::eq( 2, substr_count( $html, 'data-way=' ), 'a messenger without an address is left out' );
+	T::eq( 17, count( header_data( $html )['makes'] ) );
+	preg_match_all( '/ id="([^"]+)"/', $html, $m );
+	T::eq( count( $m[1] ), count( array_unique( $m[1] ) ), 'unique ids' );
+	T::not_contains( '<dialog', widget_html( Site_Header::class, $on + [ 'show_quote' => '' ] ) );
+	T::contains( '<dialog', widget_html( Site_Header::class, $on + [ 'show_dock' => '' ] ) );
+	$bad = '"><script>x</script>';
+	T::not_contains( '<script', widget_html( Site_Header::class, $on + [ 'quote_title' => $bad, 'quote_text' => $bad, 'quote_hint' => $bad, 'quote_drop' => $bad, 'quote_drop_note' => $bad, 'quote_makes' => $bad ] ) );
+	T::eq( [ [ 'HAAS', [ 'هاس', 'هس' ] ], [ 'X', [] ] ], Quote::makes( " HAAS : هاس، هس ,\r\n\n: بی‌نام\nX" ) );
 } );
 
 test( 'site header: new icons render', function () {
-	foreach ( [ 'nav-home', 'nav-home-on', 'nav-hall', 'nav-hall-on', 'nav-tag', 'nav-tag-on', 'nav-phone', 'nav-phone-on', 'nav-compass', 'nav-mobile', 'nav-globe', 'duo-base', 'duo-shim', 'duo-bush', 'duo-collet', 'duo-nozzle', 'duo-tool', 'search', 'close' ] as $name ) {
+	foreach ( [ 'nav-home', 'nav-home-on', 'nav-hall', 'nav-hall-on', 'nav-tag', 'nav-tag-on', 'nav-phone', 'nav-phone-on', 'nav-compass', 'nav-mobile', 'nav-globe', 'duo-base', 'duo-shim', 'duo-bush', 'duo-collet', 'duo-nozzle', 'duo-tool', 'search', 'close', 'camera', 'minus' ] as $name ) {
 		T::contains( '<svg', Icons::design( $name ), $name );
 	}
 } );

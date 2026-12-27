@@ -123,6 +123,8 @@ trait Style_Controls {
 		$this->hd_sizes( [ 'depot_radius' => [ esc_html__( 'گردی کاشی', 'cnckaran-core' ), '--ck-hd-tile-r', [ 0, 40 ] ] ] );
 		$this->hd_colors( [ 'depot_tile' => [ esc_html__( 'زمینهٔ کاشی', 'cnckaran-core' ), '--ck-hd-tile' ], 'veil' => [ esc_html__( 'پردهٔ پشت پنل تماس', 'cnckaran-core' ), '--ck-hd-veil' ] ] );
 		$this->end_controls_section();
+
+		$this->quote_style_controls( $root );
 	}
 
 	/** @param array<string,array{0:string,1:string,2:int[]}> $rows شناسه => [برچسب، متغیر CSS، بازه] */

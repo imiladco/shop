@@ -1,0 +1,156 @@
+/** پنجرهٔ استعلام بالای مرز موبایل: عکس و قطعهٔ آبی پهلوبه‌پهلو، وسط صفحه. */
+
+.ck-hd .ck-q {
+	--in: 568px;
+	inset: 0;
+	width: min(var(--ck-q-w, 980px), 100vw - 60px);
+	height: var(--ck-q-h, 524px);
+	margin: auto;
+	padding: 0;
+	overflow: visible;
+	background: none;
+}
+
+.ck-hd .ck-q::before {
+	content: "";
+	position: absolute;
+	inset: -10px;
+	border-radius: 38px;
+	background: var(--ck-q-frame);
+}
+
+.ck-hd .ck-q::backdrop {
+	background: var(--ck-q-veil, rgb(11 28 77 / 0.56));
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+
+.ck-hd button.ck-q__x:is(button, :hover, :focus) {
+	top: 14px;
+	left: 14px;
+	width: 46px;
+	height: 46px;
+}
+
+.ck-hd :is(.ck-q__pic, .ck-q__part) {
+	position: absolute;
+	inset: 0;
+}
+
+.ck-hd .ck-q__pic > img {
+	width: calc(100% - var(--in) + 40px);
+	height: 100%;
+}
+
+.ck-hd .ck-q__pic::after {
+	inset: 0 auto 0 0;
+	width: calc(100% - var(--in) + 40px);
+}
+
+.ck-hd .ck-q__drop {
+	inset: 0 auto 0 0;
+	width: calc(100% - var(--in) - 10px);
+	padding: 0 28px 26px;
+}
+
+.ck-hd .ck-q__list {
+	inset: 0 auto 0 0;
+	width: calc(100% - var(--in) - 10px);
+	padding: 208px 14px 14px;
+}
+
+.ck-hd .ck-q__part {
+	pointer-events: none;
+}
+
+.ck-hd .ck-q__in {
+	position: absolute;
+	inset-block: 0;
+	right: 0;
+	display: grid;
+	align-content: space-between;
+	width: var(--in);
+	padding: 24px 28px 12px;
+	pointer-events: auto;
+}
+
+.ck-hd .ck-q__sign {
+	top: 99px;
+	right: var(--in);
+	width: 112px;
+	height: 66px;
+}
+
+.ck-hd .ck-q__sign .ck-icon {
+	font-size: 44px;
+}
+
+.ck-hd .ck-q__sign p {
+	font-size: 15px;
+	line-height: 22px;
+}
+
+.ck-hd .ck-q__sign b {
+	--reel: 40px;
+	font-size: 36px;
+	line-height: 40px;
+}
+
+.ck-hd .ck-q__done {
+	height: 330px;
+}
+
+.ck-hd .ck-q__tel .ck-icon {
+	font-size: 20px;
+}
+
+.ck-hd .ck-q__ways a.is-on {
+	color: var(--ck-q-pin-color, var(--ck-hd-navy));
+}
+
+.ck-hd .ck-q__ways a.is-on:focus-visible {
+	outline-color: var(--ck-brand);
+	outline-offset: -4px;
+}
+
+.ck-hd .ck-q__pin.is-in {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ck-hd .ck-q__pin.is-in {
+		transition: translate 0.38s var(--ck-hd-seat), width 0.3s var(--ck-ease), height 0.3s var(--ck-ease);
+	}
+
+	.ck-hd .ck-q[open] {
+		animation: ck-q-soften 0.22s;
+	}
+
+	.ck-hd .ck-q[open] .ck-q__part {
+		animation: ck-q-seat 0.62s 0.04s var(--ck-hd-seat) backwards;
+	}
+
+	.ck-hd .ck-q[open] .ck-q__pic {
+		animation: ck-q-pic 0.5s var(--ck-ease) backwards;
+	}
+
+	.ck-hd .ck-q__x .ck-icon {
+		transition: rotate 0.4s var(--ck-hd-seat);
+	}
+
+	.ck-hd .ck-q__x:hover .ck-icon {
+		rotate: 90deg;
+	}
+}
+
+@keyframes ck-q-seat {
+	from {
+		translate: 74px 0;
+	}
+}
+
+@keyframes ck-q-pic {
+	from {
+		translate: -34px 0;
+	}
+}

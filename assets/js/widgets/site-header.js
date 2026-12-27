@@ -1,6 +1,6 @@
 /**
  * هدر سایت: ریل دسته‌ها و پنل انبار، جمع شدن با اسکرول، جستجوی زنده، و ناو
- * موبایل با انبار تمام‌صفحه و پنل تماس.
+ * موبایل با انبار تمام‌صفحه و پنل تماس. پنجرهٔ استعلام در quote.js است.
  *
  * همهٔ متن‌ها، عددها و لینک‌ها در HTML هستند؛ اینجا فقط رفتار است. مرز موبایل
  * از المنتور می‌آید (data-ck-hd → edge).
@@ -19,6 +19,47 @@
 	const safe = ( t ) => String( t ).replace( /[&<>"']/g, ( c ) => '&#' + c.charCodeAt( 0 ) + ';' );
 	/** مفصل افقی که خوابانده شده: زبانه رو به بالا */
 	const lie = ( pts ) => pts.map( ( [ x, y, ...more ] ) => [ y, x, ...more ] ).reverse();
+	/** گفتگوی واتساپ با متن آماده */
+	const link = ( chat, text ) => chat + ( chat.indexOf( '?' ) < 0 ? '?' : '&' ) + 'text=' + encodeURIComponent( text );
+
+	/** خانهٔ شماره: هنگام نوشتن دسته‌بندی می‌شود؛ خطا جای برچسب می‌نشیند و با اولین تغییر می‌رود */
+	function phone( hd, input, after ) {
+		const field = input.closest( '.ck-hd__fld' ), label = field.querySelector( '[data-label]' ), hint = label.textContent;
+		const number = () => en( input.value ).replace( /[^\d+]/g, '' ).replace( /^(\+|00)?98/, '0' ).replace( /^9(?=\d{9}$)/, '09' );
+		const valid = () => /^0\d{10}$/.test( number() );
+		const mark = ( text ) => {
+			field.classList.toggle( 'is-bad', !! text );
+			label.textContent = text || hint;
+			input.setAttribute( 'aria-invalid', !! text );
+		};
+		hd.on( input, 'input', () => {
+			const d = number();
+			if ( input.selectionStart === input.value.length && /^0\d*$/.test( d ) ) {
+				const a = d[ 1 ] === '9' ? 4 : 3;
+				input.value = fa( [ d.slice( 0, a ), d.slice( a, 7 ), d.slice( 7, 11 ) ].filter( Boolean ).join( ' ' ) );
+			}
+			mark( '' );
+			field.classList.toggle( 'is-ok', valid() );
+			if ( after ) {
+				after();
+			}
+		} );
+		return {
+			number,
+			valid,
+			check() {
+				mark( valid() ? '' : 'شمارهٔ ۱۱ رقمی، با صفر اول' );
+				if ( ! valid() ) {
+					input.focus();
+				}
+				return valid();
+			},
+			clear() {
+				mark( '' );
+				field.classList.remove( 'is-ok' );
+			},
+		};
+	}
 
 	/* ---------- عددی که رقم‌هایش می‌چرخند ---------- */
 
@@ -482,9 +523,8 @@
 		results( text, items ) {
 			this.form.classList.remove( 'is-busy' );
 			if ( ! items.length ) {
-				const { chat, ask } = this.hd.data, message = 'سلام، قیمت و موجودی «' + text + '» را می‌خواستم.';
-				const url = chat ? chat + ( chat.indexOf( '?' ) < 0 ? '?' : '&' ) + 'text=' + encodeURIComponent( message ) : ask;
-				this.show( `<p class="ck-hd__none">نتیجه‌ای برای «<bdi>${ safe( text ) }</bdi>» نبود.${ url ? ` <a class="ck-hd__none-ask" href="${ safe( url ) }"${ chat ? ' target="_blank" rel="noopener"' : '' }>استعلام همین قطعه</a>` : '' }</p>` );
+				const { chat, ask } = this.hd.data, url = chat ? link( chat, 'سلام، قیمت و موجودی «' + text + '» را می‌خواستم.' ) : ask;
+				this.show( `<p class="ck-hd__none">نتیجه‌ای برای «<bdi>${ safe( text ) }</bdi>» نبود.${ url ? ` <a class="ck-hd__none-ask"${ this.hd.quote ? ` data-want="${ safe( text ) }"` : '' } href="${ safe( url ) }"${ chat ? ' target="_blank" rel="noopener"' : '' }>استعلام همین قطعه</a>` : '' }</p>` );
 				return;
 			}
 			this.show( items.map( ( p, i ) => `<a href="${ safe( p.url ) }" role="option" id="${ this.list.id }-${ i }">${ p.image ? `<img src="${ safe( p.image ) }" alt="" width="46" height="46">` : '<span class="is-blank"></span>' }<span><b>${ this.mark( p.name, text ) }</b><small>${ safe( p.note ) }</small></span></a>` ).join( '' ) );
@@ -599,12 +639,15 @@
 			this.pod.style.setProperty( '--pw', w + 'px' );
 		}
 
-		/** هر بار یک پنل، همه پشت ناو: stock تمام‌صفحه، tel بالای ناو، خالی = بسته */
+		/** هر بار یک پنل، همه پشت ناو: stock تمام‌صفحه، quote و tel بالای ناو، خالی = بسته */
 		open( name ) {
 			if ( name === this.at ) {
 				return;
 			}
 			this.at = name;
+			if ( this.hd.quote && name !== 'quote' ) {
+				this.hd.quote.shut();
+			}
 			if ( this.depot ) {
 				const box = this.stop( 'stock' ) && this.stop( 'stock' ).getBoundingClientRect();
 				if ( box ) {
@@ -619,7 +662,7 @@
 			}
 			this.pod.classList.toggle( 'is-calling', name === 'tel' );
 			this.pod.classList.remove( 'is-slim', 'is-writing' );
-			this.veil.classList.toggle( 'is-in', name === 'tel' );
+			this.veil.classList.toggle( 'is-in', name === 'tel' || name === 'quote' );
 			this.behind( !! name );
 			this.to( name || this.home );
 			if ( name === 'stock' ) {
@@ -702,7 +745,11 @@
 		}
 
 		pick( name ) {
-			this.open( name === this.at ? '' : name );
+			if ( name === 'quote' && name !== this.at ) {
+				this.hd.quote.open();
+			} else {
+				this.open( name === this.at ? '' : name );
+			}
 		}
 
 		/** در صفحهٔ اصلی، «خانه» به بالای صفحه می‌برد */
@@ -731,7 +778,7 @@
 			const { hd, pod, plate, veil, depot } = this, on = hd.on.bind( hd );
 			this.stops.forEach( ( e ) => on( e, 'click', ( ev ) => {
 				const name = e.dataset.pod;
-				if ( name === 'stock' || name === 'tel' ) {
+				if ( name === 'stock' || name === 'tel' || ( name === 'quote' && hd.quote ) ) {
 					this.pick( name );
 				} else if ( name === 'home' && hd.data.pod === 'home' ) {
 					ev.preventDefault();
@@ -759,10 +806,12 @@
 				} );
 			}
 			on( document, 'keydown', ( e ) => {
-				if ( e.key === 'Escape' && this.at && ! hd.wide ) {
+				if ( e.key === 'Escape' && this.at && ! hd.wide && ! e.defaultPrevented ) {
 					const was = this.stop( this.at );
 					this.open( '' );
-					was.focus();
+					if ( was ) {
+						was.focus();
+					}
 				}
 			} );
 			this.listenDrag( on, pod, plate );
@@ -838,36 +887,20 @@
 			if ( ! form ) {
 				return;
 			}
-			const field = form.elements.phone.closest( '.ck-hd__fld' ), label = field.querySelector( '[data-label]' ), hint = label.textContent;
-			const number = () => en( form.elements.phone.value ).replace( /[^\d+]/g, '' ).replace( /^(\+|00)98/, '0' ).replace( /^9(?=\d{9}$)/, '09' );
-			const valid = () => /^0\d{10}$/.test( number() );
-			const mark = ( text ) => {
-				field.classList.toggle( 'is-bad', !! text );
-				label.textContent = text || hint;
-				form.elements.phone.setAttribute( 'aria-invalid', !! text );
-			};
+			const field = phone( this.hd, form.elements.phone );
 			this.title = form.querySelector( '.ck-hd__form-title' );
 			this.titleText = this.title.textContent;
-			on( form.elements.phone, 'input', () => {
-				field.classList.toggle( 'is-ok', valid() );
-				if ( valid() ) {
-					mark( '' );
-				}
-			} );
 			on( form, 'submit', ( e ) => {
 				e.preventDefault();
-				if ( ! valid() ) {
-					mark( 'شمارهٔ ۱۱ رقمی، با صفر اول' );
-					form.elements.phone.focus();
+				if ( ! field.check() ) {
 					return;
 				}
-				const about = form.elements.about.value.trim(), chat = this.hd.data.chat;
-				const text = [ 'سلام، لطفاً با من تماس بگیرید.', about && 'موضوع: ' + about, 'تماس: ' + fa( number() ) ].filter( Boolean ).join( '\n' );
-				window.open( chat + ( chat.indexOf( '?' ) < 0 ? '?' : '&' ) + 'text=' + encodeURIComponent( text ), '_blank', 'noopener' );
+				const about = form.elements.about.value.trim();
+				const text = [ 'سلام، لطفاً با من تماس بگیرید.', about && 'موضوع: ' + about, 'تماس: ' + fa( field.number() ) ].filter( Boolean ).join( '\n' );
+				window.open( link( this.hd.data.chat, text ), '_blank', 'noopener' );
 				this.title.textContent = 'واتساپ باز شد؛ ارسال را بزنید';
 				form.reset();
-				mark( '' );
-				field.classList.remove( 'is-ok' );
+				field.clear();
 				document.activeElement.blur();
 			} );
 			// صفحه‌کلید گوشی باز شود، پنل روی آن می‌ایستد و فقط فرم می‌ماند
@@ -900,6 +933,8 @@
 			this.rail = el.querySelector( '.ck-hd__plate' ) ? new Rail( this ) : null;
 			this.search = form ? new Search( this, form ) : null;
 			this.dock = el.querySelector( '.ck-hd__pod' ) ? new Dock( this ) : null;
+			const quote = el.querySelector( '.ck-q' );
+			this.quote = quote && quote.showModal && window.cnckaranQuote ? window.cnckaranQuote( this, quote, { fa, en, safe, lie, link, roll, phone } ) : null;
 			el.classList.add( 'is-live' );
 			this.listen();
 			this.fit();
@@ -923,6 +958,9 @@
 		}
 
 		destroy() {
+			if ( this.quote ) {
+				this.quote.close();
+			}
 			this.off.forEach( ( fn ) => fn() );
 			if ( this.dock ) {
 				this.dock.behind( false );
@@ -931,6 +969,10 @@
 
 		fit() {
 			const row = this.search && this.search.form;
+			if ( this.quote && this.wide !== this.was ) {
+				this.quote.close(); // آن سوی مرز، پنجره شکل دیگری دارد
+			}
+			this.was = this.wide;
 			if ( this.holder ) {
 				// نوار و هر فاصله‌ای که بالای هدر در قالب هست، بیرون می‌ماند
 				const above = this.el.getBoundingClientRect().top - this.holder.getBoundingClientRect().top + ( this.band ? this.band.offsetHeight : 0 );

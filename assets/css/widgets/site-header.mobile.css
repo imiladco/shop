@@ -323,6 +323,16 @@ html:has(.ck-hd__depot.is-in) {
 	border-radius: 18px;
 }
 
+.ck-hd .ck-hd__stop > .ck-hd__badge {
+	top: 3px;
+	left: calc(50% - 31px);
+	min-width: 20px;
+	padding: 0 5px;
+	border-radius: 10px;
+	font-size: 12.5px;
+	line-height: 20px;
+}
+
 /* پیش از رسیدن اسکریپت */
 .ck-hd:not(.is-live) .ck-hd__amber {
 	border-radius: 18px;
@@ -352,7 +362,7 @@ html:has(.ck-hd__depot.is-in) {
 	top: -7px;
 }
 
-html:has(.ck-hd__q:focus) .ck-hd .ck-hd__pod {
+html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	translate: 0 160%;
 	visibility: hidden;
 }
@@ -394,82 +404,8 @@ html:has(.ck-hd__q:focus) .ck-hd .ck-hd__pod {
 	line-height: 32px;
 }
 
-.ck-hd .ck-hd__fld {
-	position: relative;
-	height: 58px;
-	border-radius: 16px;
-	background: #fff;
-	color: var(--ck-ink);
-	cursor: text;
-	transition: box-shadow 0.15s;
-}
-
 .ck-hd .ck-hd__fld.is-wide {
 	grid-column: 1 / -1;
-}
-
-.ck-hd .ck-hd__fld > span:not(.ck-icon) {
-	position: absolute;
-	top: 7px;
-	right: 16px;
-	font-size: 12.5px;
-	font-weight: 600;
-	line-height: 20px;
-	white-space: nowrap;
-	color: var(--ck-t2);
-}
-
-.ck-hd .ck-hd__fld input {
-	width: 100%;
-	height: 100%;
-	padding: 24px 16px 4px;
-	border: 0;
-	border-radius: 16px;
-	outline: 0;
-	background: none;
-	box-shadow: none;
-	font-size: 16px;
-	font-weight: 700;
-	color: inherit;
-	text-align: right;
-}
-
-.ck-hd .ck-hd__fld:is(:focus-within, .is-bad) {
-	box-shadow: 0 0 0 3px var(--ck-hd-amber);
-}
-
-.ck-hd .ck-hd__fld.is-bad > span:not(.ck-icon) {
-	color: #8a5300;
-}
-
-.ck-hd .ck-hd__fld > .ck-icon {
-	--ck-icon-stroke: 2.6;
-	position: absolute;
-	bottom: 10px;
-	left: 14px;
-	font-size: 22px;
-	color: #12805c;
-	opacity: 0;
-	scale: 0.4;
-	transition: opacity 0.15s, scale 0.35s var(--ck-ease);
-}
-
-.ck-hd .ck-hd__fld.is-ok > .ck-icon {
-	opacity: 1;
-	scale: 1;
-}
-
-.ck-hd button.ck-hd__send:is(button, :hover, :focus) {
-	height: 58px;
-	border-radius: 16px;
-	background: var(--ck-hd-amber);
-	font-size: 17px;
-	font-weight: 900;
-	color: var(--ck-hd-navy);
-}
-
-.ck-hd button.ck-hd__send:active {
-	translate: 0 1px;
 }
 
 .ck-hd .ck-hd__phones {

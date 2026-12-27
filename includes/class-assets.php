@@ -34,6 +34,7 @@ final class Assets {
 		'cnckaran-social'         => 'assets/css/widgets/social.css',
 		'cnckaran-links'          => 'assets/css/widgets/links.css',
 		'cnckaran-site-header'    => 'assets/css/widgets/site-header.css',
+		'cnckaran-quote'          => 'assets/css/widgets/quote.css',
 	];
 
 	/**
@@ -42,15 +43,16 @@ final class Assets {
 	 * شروع کند، ویجت‌ها هم همان‌جا عوض می‌شوند.
 	 */
 	private const DEVICE_STYLES = [
-		'desktop' => [ 'site-header' ], // بالاتر از مرز موبایل
+		'desktop' => [ 'site-header', 'quote' ], // بالاتر از مرز موبایل
 		'tablet' => [ 'trust', 'brands' ],
-		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links', 'site-header' ],
+		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links', 'site-header', 'quote' ],
 	];
 
 	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */
 	private const STYLE_DEPS = [
 		'cnckaran-icon-header' => [ 'cnckaran-section-header' ],
 		'cnckaran-site-header' => [ 'cnckaran-logo' ],
+		'cnckaran-quote'       => [ 'cnckaran-site-header' ],
 	];
 
 	/** هندل => [مسیر نسبی, وابستگی‌ها] */
@@ -65,7 +67,8 @@ final class Assets {
 		'cnckaran-joint'          => [ 'assets/js/widgets/joint.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-identity'       => [ 'assets/js/widgets/identity.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-links'          => [ 'assets/js/widgets/links.js', [] ],
-		'cnckaran-site-header'    => [ 'assets/js/widgets/site-header.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-site-header'    => [ 'assets/js/widgets/site-header.js', [ 'cnckaran-shape', 'cnckaran-quote' ] ],
+		'cnckaran-quote'          => [ 'assets/js/widgets/quote.js', [ 'cnckaran-shape' ] ],
 	];
 
 	public function hook(): void {

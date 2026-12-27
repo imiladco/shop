@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ویجت «هدر سایت»: نوار بالا، لوگو، منو، جستجوی زنده، ریل دسته‌ها با پنل
  * انبار، و ناو پایین موبایل؛ همه یک‌جا، برای قالب Header المنتور.
  *
- *   تنظیمات → Config → (Stock، لینک‌ها، آیکون‌ها) → Renderer → site-header.js
+ *   تنظیمات → Config → (Stock، لینک‌ها، آیکون‌ها) → Renderer (+ Quote) → site-header.js (+ quote.js)
  */
 class Site_Header extends Widget_Base {
 
@@ -21,6 +21,7 @@ class Site_Header extends Widget_Base {
 	use \Cnckaran_Core\Support\Item_Icon;
 	use Content_Controls;
 	use Style_Controls;
+	use Quote_Controls;
 
 	public function get_name(): string {
 		return 'cnckaran-site-header';
@@ -39,7 +40,7 @@ class Site_Header extends Widget_Base {
 	}
 
 	public function get_style_depends(): array {
-		return [ 'cnckaran-site-header' ];
+		return [ 'cnckaran-site-header', 'cnckaran-quote' ];
 	}
 
 	public function get_script_depends(): array {
@@ -62,6 +63,7 @@ class Site_Header extends Widget_Base {
 					return $id ? (string) wp_get_attachment_image( $id, 'medium', false, [ 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'low' ] ) : '';
 				}, $c->band_images ),
 				'photo'       => $c->photo ? (string) wp_get_attachment_image( $c->photo, 'large', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '',
+				'quote'       => $c->quote_photo ? (string) wp_get_attachment_image( $c->quote_photo, 'large', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '',
 				'pages'       => $this->links( 'page', $c->pages ),
 				'depot_pages' => $this->links( 'depot', $c->depot_pages ),
 				'all'         => $this->link_attrs( 'ck_hd_all', $c->all_link ),
@@ -170,6 +172,7 @@ class Site_Header extends Widget_Base {
 			'search'  => Search::url(),
 			'chat'    => $c->whatsapp,
 			'ask'     => (string) ( $parts['buttons']['call']['attrs']['href'] ?? '' ),
+			'makes'   => $c->makes,
 		];
 	}
 }

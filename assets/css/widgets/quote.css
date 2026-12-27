@@ -1,0 +1,714 @@
+/** پنجرهٔ استعلام: قطعهٔ آبی که در یک عکس می‌نشیند. quote.desktop.css و quote.mobile.css دو شکلش را می‌سازند. */
+
+.ck-hd {
+	--ck-q-c1: #4269ea;
+	--ck-q-c2: var(--ck-hd-c2);
+	--ck-q-c3: var(--ck-hd-c3);
+	--ck-q-on: #fff;
+	--ck-q-frame: #fff;
+}
+
+.ck-hd .ck-q {
+	--fld: 62px;
+	--fld-r: 18px;
+	position: fixed;
+	max-width: none;
+	max-height: none;
+	border: 0;
+	color: var(--ck-q-on);
+	line-height: 1.85;
+	text-align: start;
+	pointer-events: auto;
+}
+
+.ck-hd .ck-q:not([open]) {
+	display: none;
+}
+
+html:has(.ck-q[open]) {
+	overflow: hidden;
+}
+
+.ck-hd button.ck-q__x:is(button, :hover, :focus) {
+	position: absolute;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	border-radius: 15px;
+	background: var(--ck-q-frame);
+	color: var(--ck-hd-navy);
+}
+
+.ck-hd button.ck-q__x:hover {
+	color: var(--ck-brand);
+}
+
+.ck-hd .ck-q__pic {
+	position: absolute;
+	background: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-q__pic > img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: none;
+	object-fit: cover;
+	object-position: 52% 50%;
+}
+
+.ck-hd .ck-q__pic::after {
+	content: "";
+	position: absolute;
+	background: linear-gradient(transparent 50%, rgb(11 28 77 / 0.85));
+	pointer-events: none;
+}
+
+.ck-hd .ck-q__pic.is-over > img {
+	filter: brightness(1.2);
+	scale: 1.03;
+}
+
+.ck-hd .ck-q__drop {
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	margin: 0;
+	color: #fff;
+	cursor: pointer;
+}
+
+.ck-hd .ck-q__drop b {
+	font-size: 19px;
+	font-weight: 900;
+	line-height: 32px;
+}
+
+.ck-hd .ck-q__drop small {
+	font-size: 14.5px;
+	line-height: 26px;
+	color: rgb(255 255 255 / 0.9);
+}
+
+/* لیست: هرچه در طرف آبی اضافه شود از زبانه بیرون می‌آید و اینجا می‌نشیند */
+.ck-hd .ck-q__list {
+	position: absolute;
+	z-index: 1;
+	display: none;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.ck-hd .ck-q.has-list .ck-q__list {
+	display: flex;
+}
+
+.ck-hd .ck-q.has-list .ck-q__drop {
+	display: none;
+}
+
+.ck-hd .ck-q__list ul {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	margin: -4px;
+	padding: 4px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgb(255 255 255 / 0.7) transparent;
+}
+
+.ck-hd .ck-q__list ul.is-deep {
+	-webkit-mask: linear-gradient(#000 calc(100% - 34px), transparent);
+	mask: linear-gradient(#000 calc(100% - 34px), transparent);
+}
+
+.ck-hd .ck-q__list li {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 10px;
+	height: 60px;
+	padding: 6px;
+	border-radius: 16px;
+	background: #fff;
+	color: var(--ck-ink);
+}
+
+.ck-hd .ck-q__list li:has(input:focus) {
+	box-shadow: 0 0 0 3px var(--ck-hd-amber);
+}
+
+.ck-hd :is(button, span).ck-q__th:is(:not(.x), :hover, :focus) {
+	display: grid;
+	flex: none;
+	place-items: center;
+	overflow: hidden;
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	background: #f1f3f8;
+	color: var(--ck-hd-navy);
+}
+
+.ck-hd button.ck-q__th:is(.ck-q__th:hover) {
+	background: var(--ck-tint);
+	color: var(--ck-brand);
+}
+
+.ck-hd .ck-q__th .ck-icon {
+	font-size: 28px;
+}
+
+.ck-hd .ck-q__th img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ck-hd .ck-q__nm {
+	flex: 1;
+	min-width: 0;
+}
+
+.ck-hd .ck-q__nm small {
+	display: block;
+	overflow: hidden;
+	margin-top: -4px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--ck-t2);
+}
+
+.ck-hd .ck-q__nm small.is-warn {
+	color: #8a5300;
+}
+
+.ck-hd .ck-q__list li input {
+	width: 100%;
+	min-width: 0;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	font-size: 15px;
+	font-weight: 700;
+	color: inherit;
+	text-overflow: ellipsis;
+}
+
+.ck-hd .ck-q__list li input::placeholder {
+	font-weight: 500;
+	color: var(--ck-t2);
+	opacity: 1;
+}
+
+.ck-hd .ck-q__nm:has(small) input:is(input) {
+	height: 28px;
+}
+
+.ck-hd .ck-q__step {
+	display: flex;
+	flex: none;
+	align-items: center;
+	height: 40px;
+	padding: 3px;
+	border-radius: 12px;
+	background: var(--ck-tint);
+}
+
+.ck-hd .ck-q__list .ck-q__step input {
+	flex: none;
+	width: 44px;
+	height: 34px;
+	padding: 3px 0 0;
+	font-size: 16px;
+	font-weight: 800;
+	line-height: 31px;
+	text-align: center;
+}
+
+.ck-hd .ck-q__step button:is(button, :focus) {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	color: var(--ck-brand);
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.ck-hd .ck-q__step button:is(button):hover {
+	background: var(--ck-brand);
+	color: #fff;
+}
+
+.ck-hd .ck-q__step .ck-icon {
+	--ck-icon-stroke: 2.4;
+	font-size: 16px;
+}
+
+/* فرستاده شد: لیست رسید است */
+.ck-hd .ck-q__list ul[inert] :is(.ck-q__step button, .is-warn) {
+	visibility: hidden;
+}
+
+/* ردیفی که هنوز نوشته می‌شود */
+.ck-hd .ck-q__list li.is-draft {
+	background: rgb(255 255 255 / 0.92);
+	box-shadow: inset 0 0 0 2px var(--ck-hd-amber);
+}
+
+.ck-hd .is-draft .ck-q__nm b {
+	display: block;
+	overflow: hidden;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 28px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ck-hd .is-draft > output {
+	padding-inline: 12px;
+	font-size: 20px;
+	font-weight: 900;
+}
+
+/* ---------- قطعهٔ آبی ---------- */
+.ck-hd .ck-q__part {
+	background: radial-gradient(90% 120% at 34% 0, var(--ck-q-c1), transparent 70%), linear-gradient(150deg, color-mix(in srgb, var(--ck-q-c1) 30%, var(--ck-q-c2)), var(--ck-q-c2) 45%, var(--ck-q-c3));
+}
+
+.ck-hd .ck-q__sign {
+	position: absolute;
+	display: grid;
+	place-items: center;
+}
+
+.ck-hd .ck-q__sign p {
+	display: none;
+	font-weight: 700;
+	text-align: center;
+}
+
+.ck-hd .ck-q__sign b {
+	display: block;
+	font-weight: 900;
+}
+
+.ck-hd .ck-q.is-some .ck-q__sign .ck-icon {
+	display: none;
+}
+
+.ck-hd .ck-q.is-some .ck-q__sign p {
+	display: block;
+}
+
+.ck-hd .ck-q__form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin: 0;
+}
+
+.ck-hd .ck-q__form > :not(.ck-hd__fld, .ck-hd__send, .ck-q__kind) {
+	grid-column: 1 / -1;
+}
+
+.ck-hd .ck-q__title {
+	margin: 0;
+	outline: 0;
+	font-size: 28px;
+	font-weight: 900;
+	line-height: 42px;
+	color: inherit;
+}
+
+.ck-hd .ck-q__lead {
+	margin: -10px 0 6px;
+	font-size: 15px;
+	line-height: 28px;
+	opacity: 0.88;
+}
+
+.ck-hd .ck-q__add {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: var(--fld);
+	padding: 8px;
+	border-radius: var(--ck-hd-fld-r, var(--fld-r));
+	background: var(--ck-hd-fld-bg, #fff);
+	color: var(--ck-hd-fld-color, var(--ck-ink));
+}
+
+.ck-hd .ck-q__add:has(>input:focus) {
+	box-shadow: 0 0 0 3px var(--ck-hd-amber);
+}
+
+.ck-hd .ck-q__add :is(.ck-q__word, .ck-q__ink) {
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.ck-hd .ck-q__add > input {
+	position: relative;
+	flex: 1;
+	width: auto;
+	min-width: 0;
+	height: 100%;
+	padding: 0 10px;
+	border: 0;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	text-overflow: ellipsis;
+}
+
+.ck-hd .ck-q__add > input::placeholder {
+	font-weight: 500;
+	color: var(--ck-hd-fld-label, var(--ck-t2));
+	opacity: 1;
+}
+
+/* واژه‌های فهمیده‌شده، پشت نوشته */
+.ck-hd .ck-q__ink {
+	position: absolute;
+	inset-block: 8px;
+	inset-inline: 14px 118px;
+	overflow: hidden;
+	padding-inline: 4px;
+	line-height: 46px;
+	white-space: pre;
+	color: transparent;
+}
+
+.ck-hd .ck-q__ink mark {
+	padding: 6px 0;
+	border-radius: 6px;
+	background: #ffe7b3;
+	box-shadow: 0 0 0 1px #ffe7b3;
+	color: inherit;
+}
+
+.ck-hd .ck-q__add > :is(.ck-q__cam, button.ck-q__plus:is(button, :hover, :focus)) {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	margin: 0;
+	border-radius: 13px;
+	background: var(--ck-tint);
+	line-height: 1;
+	color: var(--ck-brand);
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.ck-hd .ck-q__add > .ck-q__cam:is(.ck-q__cam:hover, .x.x),
+.ck-hd .ck-q__add > button.ck-q__plus:is(button, :focus, :hover) {
+	background: var(--ck-brand);
+	color: #fff;
+}
+
+.ck-hd .ck-q__add > button.ck-q__plus:is(button):hover {
+	background: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-q__cam input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.ck-hd .ck-q__cam:has(:focus-visible) {
+	outline: 2px solid var(--ck-hd-navy);
+	outline-offset: 2px;
+}
+
+.ck-hd .ck-q__add .ck-icon {
+	font-size: 22px;
+}
+
+/* آنچه در فروشگاه هست با قیمت می‌آید تا کسی قیمتش را نپرسد */
+.ck-hd .ck-q__pick {
+	position: absolute;
+	top: calc(100% + 8px);
+	inset-inline: 0;
+	display: grid;
+	padding: 6px;
+	border-radius: 18px;
+	background: #fff;
+	box-shadow: 0 18px 44px rgb(11 28 77 / 0.34);
+	color: var(--ck-ink);
+}
+
+.ck-hd .ck-q__pick p {
+	padding: 4px 12px 2px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ck-t2);
+}
+
+.ck-hd .ck-q__pick :is(a, button):is(:not(.x), :hover, :focus) {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	height: 49px;
+	padding: 0 5px;
+	border-radius: 13px;
+	font-size: 15px;
+	text-align: start;
+	color: var(--ck-ink);
+}
+
+.ck-hd .ck-q__pick :is(a, button):is(:not(.x)):is(:hover, :focus-visible) {
+	background: #f1f3f8;
+}
+
+.ck-hd .ck-q__pick :is(img, .is-blank) {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: #f1f3f8;
+	object-fit: contain;
+}
+
+.ck-hd .ck-q__pick b {
+	overflow: hidden;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ck-hd .ck-q__pick small {
+	margin-inline-start: auto;
+	padding-inline-end: 8px;
+	font-size: 15px;
+	font-weight: 800;
+	white-space: nowrap;
+	color: var(--ck-brand);
+}
+
+.ck-hd .ck-q__make {
+	position: absolute;
+	bottom: 12px;
+	left: 12px;
+	padding: 0 9px;
+	border-radius: 8px;
+	background: #ffe7b3;
+	font-size: 13px;
+	font-weight: 800;
+	line-height: 24px;
+	color: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-q__kind {
+	display: flex;
+	gap: 4px;
+	height: var(--fld);
+	padding: 6px;
+	border-radius: var(--ck-hd-fld-r, var(--fld-r));
+	background: rgb(255 255 255 / 0.14);
+}
+
+.ck-hd .ck-q__kind label {
+	position: relative;
+	flex: 1;
+	margin: 0;
+	color: inherit;
+	cursor: pointer;
+}
+
+.ck-hd .ck-q__kind label:first-child {
+	flex: 1.5;
+}
+
+.ck-hd .ck-q__kind input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.ck-hd .ck-q__kind span {
+	display: grid;
+	place-items: center;
+	height: 50px;
+	border-radius: 13px;
+	font-size: 15.5px;
+	font-weight: 700;
+	line-height: 1.85;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.ck-hd .ck-q__kind label:hover span {
+	background: rgb(255 255 255 / 0.12);
+}
+
+.ck-hd .ck-q__kind label :checked + span {
+	background: var(--ck-hd-fld-bg, #fff);
+	color: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-q__kind :focus-visible + span {
+	outline: 2px solid var(--ck-q-on);
+	outline-offset: 2px;
+}
+
+.ck-hd .ck-q__hint {
+	overflow: hidden;
+	margin: 8px 0 -4px;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 28px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	opacity: 0.9;
+}
+
+.ck-hd .ck-q__done {
+	display: grid;
+	align-content: center;
+	justify-items: start;
+}
+
+.ck-hd .ck-q__done > .ck-icon {
+	--ck-icon-stroke: 2.6;
+	padding: 14px;
+	border-radius: 20px;
+	background: var(--ck-hd-amber);
+	font-size: 30px;
+	color: var(--ck-hd-navy);
+}
+
+.ck-hd .ck-q__done b {
+	margin-top: 18px;
+	font-size: 28px;
+	font-weight: 900;
+	line-height: 42px;
+}
+
+.ck-hd .ck-q__done p {
+	max-width: 430px;
+	font-size: 16px;
+	line-height: 30px;
+	opacity: 0.9;
+}
+
+.ck-hd .ck-q__done button:is(button, :hover, :focus) {
+	height: 46px;
+	margin-top: 18px;
+	padding: 0 20px;
+	border-radius: 14px;
+	background: rgb(255 255 255 / 0.16);
+	font-weight: 800;
+}
+
+.ck-hd .ck-q__done button:is(button):hover {
+	background: rgb(255 255 255 / 0.26);
+}
+
+/* ---------- پیام‌رسان‌ها و شماره‌ها ---------- */
+.ck-hd .ck-q__ways {
+	position: relative;
+	margin: 0 -12px;
+}
+
+.ck-hd .ck-q__say {
+	padding: 0 14px 4px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 26px;
+	opacity: 0.88;
+}
+
+.ck-hd :is(.ck-q__chat, .ck-q__tel) {
+	display: grid;
+	grid-template-columns: repeat(var(--n), 1fr);
+}
+
+.ck-hd .ck-q__ways a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	height: 52px;
+	border-radius: 16px;
+	font-size: 15.5px;
+	font-weight: 800;
+	white-space: nowrap;
+	color: inherit;
+	transition: color 0.15s;
+}
+
+.ck-hd .ck-q__chat .ck-icon {
+	font-size: 25px;
+}
+
+.ck-hd .ck-q__pin {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--pw);
+	height: var(--ph);
+	border-radius: 16px;
+	background: var(--ck-q-pin, #fff);
+	opacity: 0;
+	translate: var(--px) var(--py);
+}
+
+.ck-hd .ck-q :is(.ck-hd__send, .ck-q__ways a, .ck-q__done button):focus-visible {
+	outline-color: var(--ck-q-on);
+}
+
+/* دکمهٔ استعلام کارتی که در لیست است */
+.ck-card .ck-card__ask.is-in {
+	background-color: #ffb21a;
+	color: #0b1c4d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ck-hd .ck-q__pic > img {
+		transition: scale 0.4s var(--ck-ease), filter 0.2s;
+	}
+
+	.ck-hd .ck-q[open]::backdrop {
+		animation: ck-q-soften 0.3s;
+	}
+}
+
+@keyframes ck-q-soften {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (forced-colors: active) {
+	.ck-hd .ck-q__ways .is-on {
+		outline: 2px solid;
+	}
+}

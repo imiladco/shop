@@ -141,7 +141,7 @@
 	pointer-events: none;
 }
 
-.elementor-location-header :is(.ck-hd__band, .ck-hd__top, .ck-hd__plate, .ck-hd__depot, .ck-hd__pod, .ck-hd__veil) {
+.elementor-location-header :is(.ck-hd__band, .ck-hd__top, .ck-hd__plate, .ck-hd__depot, .ck-hd__pod, .ck-hd__veil, .ck-q) {
 	pointer-events: auto;
 }
 
@@ -411,6 +411,99 @@
 	to {
 		opacity: 0.25;
 	}
+}
+
+/* ---------- خانهٔ نوشتن، دکمهٔ ارسال و نشان تعداد؛ پنل تماس و پنجرهٔ استعلام ---------- */
+.ck-hd .ck-hd__fld {
+	position: relative;
+	display: block;
+	height: var(--fld, 58px);
+	margin: 0;
+	border-radius: var(--ck-hd-fld-r, var(--fld-r, 16px));
+	background: var(--ck-hd-fld-bg, #fff);
+	line-height: 1.85;
+	color: var(--ck-hd-fld-color, var(--ck-ink));
+	cursor: text;
+	transition: box-shadow 0.15s;
+}
+
+.ck-hd .ck-hd__fld > span:not(.ck-icon) {
+	position: absolute;
+	top: 7px;
+	right: 16px;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 20px;
+	white-space: nowrap;
+	color: var(--ck-hd-fld-label, var(--ck-t2));
+}
+
+.ck-hd .ck-hd__fld input {
+	width: 100%;
+	height: 100%;
+	padding: 24px 16px 4px;
+	border: 0;
+	border-radius: inherit;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	font-size: 16px;
+	font-weight: 700;
+	color: inherit;
+	text-align: right;
+}
+
+.ck-hd .ck-hd__fld:is(:focus-within, .is-bad) {
+	box-shadow: 0 0 0 3px var(--ck-hd-amber);
+}
+
+.ck-hd .ck-hd__fld.is-bad > span:not(.ck-icon) {
+	color: #8a5300;
+}
+
+.ck-hd .ck-hd__fld > .ck-icon {
+	--ck-icon-stroke: 2.6;
+	position: absolute;
+	bottom: 10px;
+	left: 14px;
+	font-size: 22px;
+	color: #12805c;
+	opacity: 0;
+	scale: 0.4;
+	transition: opacity 0.15s, scale 0.35s var(--ck-ease);
+}
+
+.ck-hd .ck-hd__fld.is-ok > .ck-icon {
+	opacity: 1;
+	scale: 1;
+}
+
+.ck-hd button.ck-hd__send:is(button, :hover, :focus) {
+	height: var(--fld, 58px);
+	border-radius: var(--ck-hd-fld-r, var(--fld-r, 16px));
+	background: var(--ck-hd-send-bg, var(--ck-hd-amber));
+	font-size: 17px;
+	font-weight: 900;
+	color: var(--ck-hd-send-color, var(--ck-hd-navy));
+	transition: background-color 0.15s;
+}
+
+.ck-hd button.ck-hd__send:hover {
+	background: var(--ck-hd-send-bg-hover, color-mix(in srgb, var(--ck-hd-amber) 84%, #fff));
+}
+
+.ck-hd button.ck-hd__send:active {
+	translate: 0 1px;
+}
+
+.ck-hd .ck-hd__badge {
+	position: absolute;
+	z-index: 1;
+	display: block;
+	background: var(--ck-hd-badge, var(--ck-hd-amber));
+	font-weight: 800;
+	text-align: center;
+	color: var(--ck-hd-navy);
 }
 
 .ck-hd .ck-hd__end {

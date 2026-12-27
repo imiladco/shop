@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *     .ck-hd__bar
  *       .ck-hd__top > .ck-hd__row        لوگو، منو، جستجو، دکمه‌ها
  *       .ck-hd__rail > .ck-hd__plate     ریل دسته‌ها + پنل انبار (دسکتاپ)
+ *     dialog.ck-q                        پنجرهٔ استعلام (Quote)
  *     .ck-hd__veil · .ck-hd__depot · .ck-hd__pod   پرده، انبار تمام‌صفحه و ناو (موبایل)
  *
  * عددها و لینک‌ها از سرور می‌آیند؛ site-header.js فقط حرکت و باز و بسته شدن را
@@ -47,6 +48,7 @@ final class Renderer {
 			. $parts['logo'] . $r->recall() . $r->pages( $parts['pages'], 'ck-hd__pages' ) . $r->search() . $r->end()
 			. '</div></div>' . $r->rail() . '</div>'
 			. ( $c->dock ? '<div class="ck-hd__veil"></div>' . $r->depot() . $r->pod() : '' )
+			. ( $c->quote ? Quote::render( $c, $parts['quote'], $id ) : '' )
 			. '</div>';
 	}
 
@@ -107,7 +109,9 @@ final class Renderer {
 	private function button( string $key, string $class ): string {
 		$b = $this->p['buttons'][ $key ];
 
-		return '' !== $b['text'] ? '<a class="' . $class . '"' . self::href( $b['attrs'] ) . '>' . $b['icon'] . '<span>' . esc_html( $b['text'] ) . '</span></a>' : '';
+		$quote = 'call' === $key && $this->c->quote;
+
+		return '' !== $b['text'] ? '<a class="' . $class . '"' . self::href( $b['attrs'] ) . ( $quote ? ' aria-haspopup="dialog"' : '' ) . '>' . $b['icon'] . '<span>' . esc_html( $b['text'] ) . '</span>' . ( $quote ? self::badge() : '' ) . '</a>' : '';
 	}
 
 	/* ---------- ریل و پنل انبار ---------- */
@@ -211,7 +215,9 @@ final class Renderer {
 			$html .= '<a class="ck-hd__amber" data-pod="make"' . self::href( $make['attrs'] ) . '><svg class="ck-hd__key" aria-hidden="true" focusable="false"><defs><linearGradient id="' . $this->id . '-am" x2="0" y2="1"><stop class="is-1"/><stop class="is-2" offset="1"/></linearGradient></defs><path/><path fill="url(#' . $this->id . '-am)"/></svg>' . $make['icon'] . '<span>' . esc_html( $make['text'] ) . '</span></a>';
 		}
 		if ( '' !== $text['quote'] ) {
-			$html .= '<a class="ck-hd__stop" data-pod="quote"' . self::href( $this->p['buttons']['call']['attrs'] ) . '>' . self::stop( 'tag', $text['quote'] ) . '</a>';
+			$html .= $this->c->quote
+				? '<button type="button" class="ck-hd__stop" data-pod="quote" aria-expanded="false">' . self::stop( 'tag', $text['quote'] ) . self::badge() . '</button>'
+				: '<a class="ck-hd__stop" data-pod="quote"' . self::href( $this->p['buttons']['call']['attrs'] ) . '>' . self::stop( 'tag', $text['quote'] ) . '</a>';
 		}
 		$hail = '' !== $text['tel'] ? $this->hail() : '';
 		if ( '' !== $hail ) {
@@ -225,6 +231,11 @@ final class Renderer {
 	private static function stop( string $icon, string $text ): string {
 		return self::icon( 'nav-' . $icon, 'is-off' ) . self::icon( 'nav-' . $icon . '-on', 'is-on' ) . self::icon( 'close', 'is-x' )
 			. '<span class="ck-hd__label">' . esc_html( $text ) . '</span><span class="ck-hd__label is-x">' . esc_html__( 'بستن', 'cnckaran-core' ) . '</span>';
+	}
+
+	/** تعداد قلم‌های لیست استعلام */
+	private static function badge(): string {
+		return '<b class="ck-hd__badge" hidden></b>';
 	}
 
 	private function hail(): string {

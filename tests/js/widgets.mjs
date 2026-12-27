@@ -244,6 +244,70 @@ const tests = {
 		key( w.document, 'Escape' );
 		assert.ok( hd.off.length && ! asked.length );
 	},
+
+	async 'quote: reads words, keeps the list, writes the letter'() {
+		const html = widget( 'Site_Header\\Site_Header', { whatsapp: '09121112233' } );
+		const card = '<div class="ck-card"><h3 class="ck-card__title"><a href="https://shop.test/p1">بیس تارت VDI30</a></h3><a class="ck-card__ask" href="https://wa.me/1">استعلام</a></div>';
+		const t = page( html + card, [ 'shape', 'widgets/quote' ], { reduced: true } );
+		const { w, q } = t, dlg = q( '.ck-q' );
+		w.requestAnimationFrame = ( fn ) => w.setTimeout( () => fn( w.performance.now() ), 0 );
+		w.cancelAnimationFrame = w.clearTimeout;
+		// jsdom پنجره را نشان نمی‌دهد
+		Object.assign( w.HTMLDialogElement.prototype, {
+			show() { this.open = true; }, showModal() { this.open = true; this.wasModal = true; },
+			close() { this.open = false; this.dispatchEvent( new w.Event( 'close' ) ); },
+		} );
+		w.eval( source( 'widgets/site-header' ) );
+		w.cnckaranSiteHeader.init();
+		const hd = q( '.ck-hd' ).ckHeader, it = hd.quote, click = ( e ) => e.dispatchEvent( new w.MouseEvent( 'click', { bubbles: true, cancelable: true } ) );
+		const read = ( text ) => { const { marks, brand, ...rest } = it.read( text ); return JSON.parse( JSON.stringify( rest ) ); };
+
+		assert.deepEqual( read( '۴ عدد کولت استوک برای هاس' ), { n: 4, kind: 'استوک', make: 'HAAS', name: 'کولت' } );
+		assert.deepEqual( read( 'بوش x3 برای مازاک qt-15' ), { n: 3, make: 'MAZAK QT-15', name: 'بوش' } );
+		assert.deepEqual( read( 'هولدر ۴ تا ۶' ), { n: 1, name: 'هولدر ۴ تا ۶' }, 'a range is not a count' );
+		assert.deepEqual( read( 'نوار دی‌ام‌جی' ), { n: 1, make: 'DMG MORI', name: 'نوار' }, 'whole words only' );
+		assert.deepEqual( read( '۲ عدد' ), { n: 1, name: '۲ عدد' }, 'nothing left for a name' );
+
+		click( q( '[data-pod=quote]' ) );
+		assert.ok( dlg.open && ! dlg.wasModal && hd.dock.at === 'quote' );
+		click( q( '[data-pod=tel]' ) );
+		assert.ok( ! dlg.open && hd.dock.at === 'tel', 'one panel at a time' );
+		click( q( '[data-pod=quote]' ) );
+
+		const word = q( '.ck-q__word' );
+		word.value = 'بوش ۱،۵، ';
+		const paste = new w.Event( 'paste', { bubbles: true, cancelable: true } );
+		paste.clipboardData = { getData: () => '۲ عدد بوش ۱،۵\r\n<b>x</b>\n', files: [] };
+		word.dispatchEvent( paste );
+		assert.deepEqual( [ ...it.items ].map( ( e ) => [ e.name, e.n ] ), [ [ 'بوش ۱،۵', 3 ], [ '<b>x</b>', 1 ] ], 'twins add up' );
+		assert.equal( q( '.ck-q__list b' ), null, 'names are text, not html' );
+		assert.equal( q( '.ck-hd__badge' ).textContent, '۲' );
+		click( q( '.ck-card__ask' ) );
+		click( q( '.ck-card__ask' ) );
+		assert.equal( it.items.length, 3, 'a product is listed once' );
+		assert.ok( q( '.ck-card__ask' ).classList.contains( 'is-in' ) );
+		click( q( '.ck-q__list [data-id]:last-child [data-by="-1"]' ) );
+		assert.equal( JSON.parse( w.sessionStorage?.getItem?.( 'ck-quote' ) ?? '[0,0]' ).length, 2 );
+
+		let opened = '';
+		w.open = ( url ) => { opened = decodeURIComponent( url ); };
+		const form = q( '.ck-q__form' ), send = async () => { form.dispatchEvent( new w.Event( 'submit', { bubbles: true, cancelable: true } ) ); await tick( 5 ); };
+		form.elements.phone.value = '۰۹۱۲';
+		await send();
+		assert.ok( ! opened && form.querySelector( '.is-bad' ) );
+		form.elements.phone.value = '+۹۸۹۱۲۱۱۱۲۲۳۳';
+		await send();
+		assert.ok( opened.startsWith( 'https://wa.me/989121112233?text=' ) && opened.includes( '۱. بیس تارت VDI30، ۱ عدد' ) && opened.includes( 'تماس: ۰۹۱۲۱۱۱۲۲۳۳' ) );
+		assert.ok( form.hidden && ! q( '.ck-q__done' ).hidden );
+		click( q( '.ck-q__done button' ) );
+		assert.ok( ! it.items.length && ! form.hidden && q( '.ck-hd__badge' ).hidden );
+
+		q( '.ck-hd' ).remove();
+		w.cnckaranSiteHeader.init();
+		const ask = new w.MouseEvent( 'click', { bubbles: true, cancelable: true } );
+		q( '.ck-card__ask' ).dispatchEvent( ask );
+		assert.ok( ! ask.defaultPrevented, 'without the dialog the link works again' );
+	},
 };
 
 let failed = 0;

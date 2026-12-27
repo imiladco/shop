@@ -1,0 +1,179 @@
+/** پنجرهٔ استعلام زیر مرز موبایل: برگه‌ای از پایین صفحه، عکس بالا و قطعهٔ آبی زیرش؛ پشت ناو می‌ایستد. */
+
+.ck-hd .ck-q {
+	z-index: 49;
+	inset: auto 0 var(--kb, 0px);
+	width: 100%;
+	max-width: 560px;
+	height: auto;
+	max-height: calc(var(--vh, 100dvh) - 12px);
+	margin: 0 auto;
+	padding: 8px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-radius: 32px 32px 0 0;
+	background: var(--ck-q-frame);
+	scrollbar-width: none;
+}
+
+.ck-hd .ck-q::backdrop {
+	background: var(--ck-hd-veil, rgb(11 28 77 / 0.5));
+}
+
+.ck-hd button.ck-q__x:is(button, :hover, :focus) {
+	top: 14px;
+	left: 14px;
+	width: 46px;
+	height: 46px;
+}
+
+.ck-hd .ck-q__pic {
+	inset: 8px 8px auto;
+	height: var(--h);
+}
+
+.ck-hd .ck-q__pic > img {
+	width: 100%;
+	height: calc(var(--p) + 4px);
+}
+
+.ck-hd .ck-q__pic::after {
+	inset: 0 0 auto;
+	height: calc(var(--p) + 4px);
+}
+
+.ck-hd .ck-q__drop {
+	inset: 0 0 auto;
+	height: var(--p);
+	padding: 0 20px 14px;
+}
+
+.ck-hd .ck-q__list {
+	inset: 0 0 auto;
+	height: calc(var(--p) - 46px);
+	padding: 62px 10px 0;
+}
+
+.ck-hd .ck-q__list .ck-q__step input {
+	width: 32px;
+}
+
+.ck-hd .ck-q__nm small {
+	font-size: 12.5px;
+}
+
+.ck-hd .ck-q__list li input:not([data-n]) {
+	font-size: 16px;
+}
+
+.ck-hd .ck-q__part {
+	position: relative;
+}
+
+.ck-hd .ck-q__in {
+	position: relative;
+	padding: calc(var(--p) + 20px) 16px calc(104px + env(safe-area-inset-bottom));
+}
+
+.ck-hd:not(.ck-hd--dock) .ck-q__in {
+	padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+.ck-hd .ck-q.is-typing .ck-q__in {
+	padding-bottom: 6px;
+}
+
+.ck-hd .ck-q__sign {
+	top: calc(var(--p) - 40px);
+	left: 48px;
+	width: 104px;
+	height: 56px;
+}
+
+.ck-hd .ck-q__sign .ck-icon {
+	font-size: 34px;
+}
+
+.ck-hd .ck-q__sign p {
+	font-size: 13.5px;
+	line-height: 18px;
+}
+
+.ck-hd .ck-q__sign b {
+	--reel: 32px;
+	font-size: 28px;
+	line-height: 32px;
+}
+
+.ck-hd .ck-q__title {
+	font-size: 25px;
+	line-height: 38px;
+}
+
+.ck-hd .ck-q__lead {
+	margin: -8px 0 4px;
+	font-size: 14px;
+	line-height: 25px;
+}
+
+.ck-hd .ck-q__hint {
+	margin: 2px 0 0;
+	overflow: visible;
+	font-size: 14px;
+	line-height: 25px;
+	white-space: normal;
+}
+
+.ck-hd .ck-q__add :is(.ck-q__word, .ck-q__ink) {
+	font-size: 16px;
+}
+
+.ck-hd :is(.ck-q__machine, .ck-q__kind, .ck-q__pin, .ck-q__tel) {
+	display: none;
+}
+
+.ck-hd .ck-q__done {
+	padding: 8px 0 20px;
+}
+
+.ck-hd .ck-q__done b {
+	margin-top: 14px;
+	font-size: 24px;
+}
+
+.ck-hd .ck-q__ways {
+	margin: 12px 0 0;
+}
+
+.ck-hd .ck-q__say {
+	padding-inline: 2px;
+}
+
+.ck-hd .ck-q__ways a {
+	flex-direction: column;
+	gap: 3px;
+	height: 60px;
+	font-size: 13.5px;
+}
+
+.ck-hd .ck-q.is-typing :is(.ck-q__ways, .ck-q__title, .ck-q__lead) {
+	display: none;
+}
+
+@media (max-height: 739px) {
+	.ck-hd .ck-q__lead {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ck-hd .ck-q[open] {
+		animation: ck-q-climb 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+	}
+}
+
+@keyframes ck-q-climb {
+	from {
+		translate: 0 100%;
+	}
+}
