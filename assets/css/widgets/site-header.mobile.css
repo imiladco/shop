@@ -851,3 +851,13 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 		translate: 0 26px;
 	}
 }
+
+/* مقصد لینک‌های داخل صفحه زیر هدر چسبیده نماند */
+html:has(.ck-hd--sticky) {
+	scroll-padding-top: 88px;
+}
+
+/* نوار پایین WoodMart جای همین ناو را می‌گیرد؛ دو نوار روی هم می‌افتند */
+body:has(.ck-hd--dock) .wd-toolbar {
+	display: none;
+}

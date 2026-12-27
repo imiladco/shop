@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       CNC Karan Core
  * Description:       ویجت‌های اختصاصی المنتور برای سایت سی‌ان‌سی کاران، سازگار با ووکامرس.
- * Version:           0.6.0
+ * Version:           0.6.1
  * Author:            CNC Karan
  * Text Domain:       cnckaran-core
  * Domain Path:       /languages
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CNCKARAN_CORE_VERSION', '0.6.0' );
+define( 'CNCKARAN_CORE_VERSION', '0.6.1' );
 define( 'CNCKARAN_CORE_FILE', __FILE__ );
 define( 'CNCKARAN_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CNCKARAN_CORE_URL', plugin_dir_url( __FILE__ ) );
