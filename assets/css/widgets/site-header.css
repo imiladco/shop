@@ -78,11 +78,6 @@
 	font-size: 20px;
 }
 
-.ck-hd .ck-hd__reel,
-.ck-hd .ck-hd__reel i {
-	font-style: normal;
-}
-
 .ck-hd .ck-hd__reel {
 	display: inline-flex;
 	direction: ltr;
@@ -100,8 +95,10 @@
 	mask: linear-gradient(transparent, #000 13%, #000 87%, transparent);
 }
 
+/* وودمارت هر <i> بی‌کلاس را کج می‌کند؛ روی خود رقم خنثی می‌شود */
 .ck-hd .ck-hd__reel u {
 	display: block;
+	font-style: normal;
 	width: max-content;
 	text-decoration: none;
 	line-height: var(--reel);
