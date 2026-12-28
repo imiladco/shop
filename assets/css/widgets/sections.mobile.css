@@ -1,0 +1,96 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-qa {
+	--ck-small: 1;
+	--ck-qa-strip: 58px;
+	--ck-qa-pad: 12px;
+	--ck-qa-r: 22px;
+	--ck-qa-slot: 7px;
+	--ck-qa-nose: 0.5;
+}
+
+.ck-qa .ck-qa__tabs {
+	margin-inline: calc(-1 * var(--ck-qa-pad));
+}
+
+.ck-qa .ck-qa__tabs button {
+	padding: 0 13px;
+	font-size: 14px;
+}
+
+.ck-qa .ck-qa__tabs button[aria-pressed=true] {
+	translate: 0 -4px;
+}
+
+.ck-qa .ck-qa__item {
+	border-radius: 17px;
+}
+
+.ck-qa .ck-qa__title {
+	font-size: 15px;
+}
+
+.ck-qa .ck-qa__text {
+	font-size: 14.5px;
+	line-height: 1.95;
+}
+
+.ck-qa summary {
+	grid-template-columns: minmax(0, 1fr) 36px;
+	gap: 12px;
+	padding: 10px;
+	padding-inline-start: 16px;
+}
+
+.ck-qa .ck-qa__sign {
+	width: 36px;
+	height: 36px;
+	border-radius: 12px;
+}
+
+.ck-qa .ck-qa__sign::before,
+.ck-qa .ck-qa__sign::after {
+	top: 17px;
+	left: 11px;
+}
+
+.ck-qa details .ck-qa__text {
+	padding: 0 16px 18px;
+}
+
+.ck-qa.is-doc {
+	display: block;
+}
+
+/* بندها کوتاه‌اند و پشت هم؛ فقط تاریخ می‌ماند */
+.ck-qa .ck-qa__index {
+	position: relative;
+	top: 0;
+	padding: 0;
+}
+
+.ck-qa .ck-qa__index :is(b, ol) {
+	display: none;
+}
+
+.ck-qa .ck-qa__index small {
+	margin: 2px 0 10px;
+	padding: 0 6px;
+}
+
+.ck-qa section.ck-qa__item {
+	grid-template-columns: 38px minmax(0, 1fr);
+	gap: 8px 12px;
+	padding: 14px 14px 18px;
+}
+
+.ck-qa section .ck-qa__no {
+	width: 38px;
+	height: 38px;
+	border-radius: 12px;
+	font-size: 16px;
+}
+
+.ck-qa section .ck-qa__text {
+	grid-column: 1 / -1;
+}

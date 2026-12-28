@@ -25,6 +25,7 @@ show_count
 tabs_overflow
 section_cond
 show_cond
+cond_small
 cond_items
 section_skeleton
 skeleton

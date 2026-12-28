@@ -211,5 +211,45 @@
 		} );
 	}
 
-	window.cnckaranShape = { path: path, clip: clip, grow: grow, sideKey: sideKey, rings: rings, spark: spark, media: media, trace: trace, light: light, stand: stand, lie: lie, mirror: mirror, tongues: tongues, split: split, small: small, num: num, seat: seat, widget: widget };
+	/**
+	 * قطعه‌ای با زبانهٔ گرد کنار صفحه‌ای که آن را می‌گیرد؛ در موبایل روی هم و زبانه رو به پایین.
+	 * p نام کوتاه ویجت است: عناصر .ck-p__{part,plate,passes,say} و متغیرهای --ck-p-{slot,r}.
+	 */
+	function dock( el, p ) {
+		var q = function ( s ) {
+			return el.querySelector( '.ck-' + p + '__' + s );
+		};
+		var part = q( 'part' ), plate = q( 'plate' ), passes = q( 'passes' ), say = q( 'say' );
+		if ( ! plate ) {
+			return;
+		}
+		seat( el, function () {
+			var W = el.clientWidth, H = el.clientHeight;
+			if ( ! W ) {
+				return;
+			}
+			var side = ! small( el ), gap = num( el, '--ck-' + p + '-slot', 10 ), R = num( el, '--ck-' + p + '-r', 28 );
+			var flip = side && say.offsetLeft + say.offsetWidth / 2 < W / 2; // صفحهٔ چپ‌به‌راست: آینه
+			var x = side ? W - say.offsetWidth : H - say.offsetTop - say.offsetHeight;
+			var shapes = side ? split( W, H, x, tongues.boss( x, H / 2, 1 ), R, gap ) : split( H, W, x, tongues.boss( x, W / 2, 0.56 ), R, gap ).map( function ( pts ) {
+				return stand( pts, H );
+			} );
+			if ( flip ) {
+				shapes = shapes.map( function ( pts ) {
+					return mirror( pts, W );
+				} );
+			}
+			part.style.clipPath = clip( shapes[ 0 ] );
+			part.firstElementChild.style.clipPath = clip( grow( shapes[ 0 ], -1.5 ) );
+			plate.style.clipPath = clip( shapes[ 1 ] );
+			if ( passes ) {
+				passes.innerHTML = rings( shapes[ 0 ], gap, side ? 12 : 9, side ? 4 : 3, 0.5 );
+			}
+			el.style.setProperty( '--kx', ( side ? ( flip ? W - x + 28 : x - 28 ) : W / 2 ) + 'px' );
+			el.style.setProperty( '--ky', ( side ? H / 2 : H - x + 16 ) + 'px' );
+			el.classList.add( 'is-ready' );
+		} );
+	}
+
+	window.cnckaranShape = { dock: dock, path: path, clip: clip, grow: grow, sideKey: sideKey, rings: rings, spark: spark, media: media, trace: trace, light: light, stand: stand, lie: lie, mirror: mirror, tongues: tongues, split: split, small: small, num: num, seat: seat, widget: widget };
 }() );

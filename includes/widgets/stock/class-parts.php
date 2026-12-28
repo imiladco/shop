@@ -11,11 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** قطعه‌های استوک و کشورهایشان */
 final class Parts {
 
+	private const COUNT_LIMIT = 500;
+
 	/** @return array<int,array{land:string,mode:string,url:string,name:string,category:string,image:string,price:string,ask:string}> */
-	public static function items( Config $c ): array {
+	public static function items( Config $c, int $term = 0 ): array {
 		$card = new Card( $c->card );
 		$out  = [];
-		foreach ( Items::query( $c )->posts as $post ) {
+		foreach ( Items::query( $c, $term ? [ 'term' => $term ] : [] )->posts as $post ) {
 			$product = wc_get_product( $post->ID );
 			if ( ! $product instanceof \WC_Product ) {
 				continue;
@@ -44,14 +46,33 @@ final class Parts {
 		return is_array( $terms ) && $terms ? html_entity_decode( (string) $terms[0]->name, ENT_QUOTES, 'UTF-8' ) : '';
 	}
 
-	/** @return array<string,int> کشور => تعداد، پرترین اول */
-	public static function lands( array $items ): array {
-		$lands = [];
-		foreach ( array_filter( array_column( $items, 'land' ), 'strlen' ) as $land ) {
-			$lands[ $land ] = ( $lands[ $land ] ?? 0 ) + 1;
+	/**
+	 * شمار قطعه‌های هر کشور، از همهٔ محصول‌های همین سکشن نه فقط کارت‌های روی صفحه.
+	 *
+	 * @return array{total:int,lands:array<int,array{name:string,count:int}>} شناسهٔ ترم => کشور، پرترین اول
+	 */
+	public static function lands( Config $c ): array {
+		$out = [ 'total' => 0, 'lands' => [] ];
+		if ( ! $c->tabs || ! taxonomy_exists( $c->taxonomy ) ) {
+			return $out;
 		}
-		arsort( $lands ); // پایدار: هم‌تعدادها به ترتیب محصول‌ها
+		$all          = clone $c;
+		$all->count   = self::COUNT_LIMIT;
+		$all->orderby = 'date';
+		foreach ( Items::query( $all )->posts as $post ) {
+			$out['total']++;
+			foreach ( array_slice( (array) ( get_the_terms( $post->ID, $c->taxonomy ) ?: [] ), 0, 1 ) as $term ) {
+				$id                  = (int) $term->term_id;
+				$out['lands'][ $id ] = [
+					'name'  => html_entity_decode( (string) $term->name, ENT_QUOTES, 'UTF-8' ),
+					'count' => ( $out['lands'][ $id ]['count'] ?? 0 ) + 1,
+				];
+			}
+		}
+		uasort( $out['lands'], static function ( $a, $b ) {
+			return $b['count'] <=> $a['count']; // پایدار: هم‌تعدادها به ترتیب محصول‌ها
+		} );
 
-		return $lands;
+		return $out;
 	}
 }

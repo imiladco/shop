@@ -1,0 +1,91 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-pg {
+	--ck-small: 1;
+	--ck-pg-r: 22px;
+	--ck-pg-slot: 7.5px;
+
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ck-pg:not(.is-ready, .is-alone) .ck-pg__part {
+	inset-inline-end: 0;
+}
+
+.ck-pg .ck-pg__say {
+	min-height: 0;
+	padding: 30px 24px 26px;
+}
+
+.ck-pg .ck-pg__kicker {
+	font-size: 14px;
+}
+
+.ck-pg .ck-pg__title {
+	font-size: clamp(24px, 7vw, 32px);
+}
+
+.ck-pg .ck-pg__text {
+	margin-top: 8px;
+	font-size: 14.5px;
+	line-height: 1.9;
+}
+
+.ck-pg .ck-pg__acts {
+	margin-top: 20px;
+}
+
+.ck-pg .ck-pg__key {
+	font-size: 26px;
+}
+
+.ck-pg .ck-pg__nav {
+	padding: 64px 12px 12px;
+}
+
+.ck-pg .ck-pg__nav ul {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ck-pg .ck-pg__nav li:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+.ck-pg .ck-pg__link {
+	min-height: 48px;
+	padding-inline: 12px;
+	gap: 9px;
+	font-size: 13.5px;
+}
+
+.ck-pg .ck-pg__nav li:last-child:nth-child(odd) .ck-pg__link {
+	justify-content: center;
+}
+
+.ck-pg.has-photo {
+	padding-bottom: var(--ck-pg-photo, 220px);
+}
+
+.ck-pg .ck-pg__photo {
+	inset: auto 0 0;
+	width: 100%;
+	height: calc(var(--ck-pg-photo, 220px) + 4px);
+}
+
+@media (max-width: 640px) {
+	.ck-pg .ck-pg__button {
+		flex: 1 1 auto;
+	}
+}
+
+@media (max-width: 349px) {
+	.ck-pg .ck-pg__say {
+		padding-inline: 18px;
+	}
+
+	.ck-pg .ck-pg__link {
+		padding-inline: 9px;
+		gap: 7px;
+		font-size: 12.5px;
+	}
+}

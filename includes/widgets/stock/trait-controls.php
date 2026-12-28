@@ -49,7 +49,7 @@ trait Controls {
 			'options'     => Terms::editor_options( 'product_cat' ),
 			'default'     => [],
 		] );
-		$this->add_control( 'posts_per_page', [ 'label' => esc_html__( 'تعداد روی صفحه', 'cnckaran-core' ), 'type' => Controls_Manager::NUMBER, 'min' => 1, 'max' => 12, 'default' => 6 ] );
+		$this->add_control( 'posts_per_page', [ 'label' => esc_html__( 'تعداد قطعه در هر کشور', 'cnckaran-core' ), 'type' => Controls_Manager::NUMBER, 'min' => 1, 'max' => 12, 'default' => 6 ] );
 		$this->add_control( 'orderby', [
 			'label'   => esc_html__( 'مرتب‌سازی', 'cnckaran-core' ),
 			'type'    => Controls_Manager::SELECT,
@@ -107,6 +107,10 @@ trait Controls {
 	}
 
 	private function register_style_controls(): void {
+		$this->style_section( 'section_style_skeleton', esc_html__( 'اسکلتون (هنگام فیلتر)', 'cnckaran-core' ) );
+		$this->add_skeleton_look( '{{WRAPPER}} .ck-lt' );
+		$this->end_controls_section();
+
 		$root = '{{WRAPPER}} .ck-lt';
 		$px   = [ 'size_units' => [ 'px' ] ];
 

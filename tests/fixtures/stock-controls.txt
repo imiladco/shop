@@ -28,6 +28,11 @@ ask_text
 ask_link
 ask_note
 out_note
+section_style_skeleton
+skeleton_color
+skeleton_shine
+skeleton_motion
+skeleton_speed
 section_style_box
 heading_strip
 strip_bg

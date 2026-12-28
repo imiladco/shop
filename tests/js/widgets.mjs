@@ -15,7 +15,7 @@ const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 const demo = ( name, settings ) => { process.env.DEMO = '1'; try { return widget( name, settings ); } finally { delete process.env.DEMO; } };
 
 /** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
-const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust', 'PageHead', 'Sections' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only', url: 'https://shop.test/' } ).window;
@@ -213,27 +213,54 @@ const tests = {
 		assert.ok( ! open() && w.document.activeElement === mazak );
 	},
 
-	'stock: a country brings its parts to the front'() {
+	async 'stock: a country is fetched once, empty cards hold its place'() {
 		const { w, q, all } = page( demo( 'Stock\\Stock', { posts_per_page: 2 } ), [ 'shape', 'widgets/stock' ], { reduced: true } );
-		const land = () => all( '.ck-lt__item' ).map( ( li ) => li.dataset.land + ( li.classList.contains( 'is-off' ) ? '-' : '' ) + ( li.classList.contains( 'is-extra' ) ? '+' : '' ) );
+		const asked = [], names = () => all( '.ck-lt__list > *' ).map( ( li ) => ( li.classList.contains( 'is-wait' ) ? '…' : li.textContent.trim() ) );
+		let answer = ( n ) => Promise.resolve( { ok: true, json: () => Promise.resolve( { count: 1, html: `<li class="ck-lt__item"><i></i><span class="ck-lt__get"></span>${ n }</li>` } ) } );
 		w.HTMLElement.prototype.scrollTo = () => {};
+		w.fetch = ( url ) => {
+			const term = new URL( url ).searchParams.get( 'term' );
+			asked.push( term );
+			return answer( term );
+		};
 		q( '.ck-lt' ).ckReady || w.cnckaranStock.init();
 		assert.ok( q( '.ck-lt' ).classList.contains( 'is-ready' ) );
 		assert.ok( ! /NaN/.test( q( '.ck-lt__bed' ).getAttribute( 'style' ) ) );
-		assert.deepEqual( land(), [ 'ژاپن', 'آلمان', 'ژاپن+' ] );
-		q( '[data-from="آلمان"]' ).click();
-		assert.deepEqual( land(), [ 'آلمان', 'ژاپن-', 'ژاپن-+' ] );
+		const [ , one, two ] = all( '.ck-lt__from button' ), before = names(), t = one.dataset.term;
+		one.click();
+		assert.deepEqual( names(), Array( Math.min( 2, +one.dataset.n ) ).fill( '…' ) );
+		assert.equal( q( '.ck-lt' ).getAttribute( 'aria-busy' ), 'true' );
+		await tick( 380 );
+		assert.deepEqual( names(), [ t ] );
+		assert.ok( ! q( '.ck-lt' ).hasAttribute( 'aria-busy' ) && q( '.ck-lt__say' ).textContent );
+		all( '.ck-lt__from button' )[ 0 ].click();
+		assert.deepEqual( names(), before, 'all comes back without asking' );
+		one.click();
+		assert.deepEqual( [ names(), asked ], [ [ t ], [ t ] ], 'kept, not asked twice' );
+		answer = () => Promise.reject( new Error( 'offline' ) );
+		two.click();
+		await tick( 40 );
+		assert.deepEqual( [ names(), one.getAttribute( 'aria-pressed' ) ], [ [ t ], 'true' ], 'no network: the last country stays' );
 		assert.equal( all( '.ck-lt__from [aria-pressed=true]' ).length, 1 );
-		q( '[data-from="ژاپن"]' ).click();
-		assert.equal( land().slice( 0, 2 ).join(), 'ژاپن,ژاپن', 'the waiting one comes in' );
+	},
+
+	'sections: a group keeps its own questions'() {
+		const items = [ [ 'الف', 'خرید' ], [ 'ب', 'ارسال' ], [ 'ج', 'ارسال' ] ].map( ( [ item_title, item_group ] ) => ( { item_title, item_group, item_text: 'x' } ) );
+		const { q, all } = page( widget( 'Sections\\Sections', { items } ), [ 'shape', 'widgets/sections' ], { reduced: true } );
+		assert.ok( q( '.ck-qa' ).classList.contains( 'is-ready' ) );
+		all( '.ck-qa__tabs button' )[ 2 ].click();
+		assert.deepEqual( all( '.ck-qa__item' ).map( ( e ) => e.hidden ), [ true, false, false ] );
+		assert.ok( ! /NaN/.test( q( '.ck-qa__bed' ).getAttribute( 'style' ) ) );
+		all( '.ck-qa__tabs button' )[ 0 ].click();
+		assert.ok( all( '.ck-qa__item' ).every( ( e ) => ! e.hidden ) );
 	},
 
 	'make and trust: cut to fit, no NaN'() {
-		for ( const [ name, script ] of [ [ 'Make\\Make', 'make' ], [ 'Trust\\Trust', 'trust' ] ] ) {
+		for ( const [ name, script ] of [ [ 'Make\\Make', 'make' ], [ 'Trust\\Trust', 'trust' ], [ 'Page_Head\\Page_Head', 'page-head' ] ] ) {
 			const t = page( widget( name, {} ), [ 'shape', 'widgets/' + script ] );
-			const cells = t.all( '.ck-ma__part, .ck-ma__plate, .ck-tr__cell' );
+			const cells = t.all( '.ck-ma__part, .ck-ma__plate, .ck-tr__cell, .ck-pg__part, .ck-pg__plate' );
 			assert.ok( cells.length > 1 );
-			assert.ok( t.q( '.ck-ma.is-ready, .ck-tr.is-cut' ) );
+			assert.ok( t.q( '.ck-ma.is-ready, .ck-tr.is-cut, .ck-pg.is-ready' ) );
 			cells.forEach( ( e ) => assert.ok( ! /NaN|Infinity/.test( e.getAttribute( 'style' ) || '' ) ) );
 		}
 	},

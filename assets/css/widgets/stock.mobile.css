@@ -6,9 +6,10 @@
 	--ck-lt-r: 22px;
 	--ck-lt-slot: 7px;
 	--ck-lt-nose: 0.5;
-	--ck-lt-gap: 10px;
-	--ck-lt-media: min(27vw, 124px);
-	--ck-lt-get: 48px;
+	--ck-lt-gap: 8px;
+	--ck-lt-cr: 20px;
+	--ck-lt-media: min(26vw, 108px);
+	--ck-lt-get: 44px;
 
 	grid-template-columns: minmax(0, 1fr);
 	gap: 0;
@@ -61,17 +62,37 @@
 }
 
 .ck-lt .ck-lt__item {
-	min-height: 160px;
+	min-height: 124px;
 	scroll-snap-align: start;
 }
 
 .ck-lt .ck-lt__body {
-	padding: 16px 14px 14px;
+	padding: 11px 12px 9px;
+}
+
+.ck-lt .ck-lt__media {
+	margin: 6px;
+	margin-inline-end: 0;
+	border-radius: 15px;
+}
+
+.ck-lt .ck-lt__badge {
+	bottom: 6px;
+	padding: 0 8px;
+	border-radius: 8px;
+	font-size: 11.5px;
+	line-height: 23px;
+}
+
+.ck-lt .ck-lt__cat {
+	font-size: 12px;
+	line-height: 18px;
 }
 
 .ck-lt .ck-lt__name {
-	font-size: 15.5px;
-	line-height: 25px;
+	margin-top: 2px;
+	font-size: 15px;
+	line-height: 23px;
 }
 
 .ck-lt .ck-card__now {
@@ -83,12 +104,21 @@
 }
 
 .ck-lt .ck-lt__get {
-	border-radius: 16px;
+	border-radius: 15px;
 }
 
 .ck-lt a.ck-lt__get {
 	width: calc(var(--ck-lt-get) + 32px);
 	font-size: 13.5px;
+}
+
+.ck-lt .ck-lt__cost {
+	padding-top: 4px;
+	line-height: 28px;
+}
+
+.ck-lt .ck-card__now {
+	line-height: 28px;
 }
 
 .ck-lt .is-ask .ck-lt__cost {
@@ -108,7 +138,7 @@
 	}
 
 	.ck-lt .ck-lt__badge {
-		padding: 0 7px;
-		font-size: 11.5px;
+		padding: 0 6px;
+		font-size: 11px;
 	}
 }

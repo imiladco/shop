@@ -126,6 +126,12 @@ trait Tabs_Content_Controls {
 			'type'    => Controls_Manager::SWITCHER,
 			'default' => 'yes',
 		] );
+		$this->add_control( 'cond_small', [
+			'label'     => esc_html__( 'در موبایل هم بماند', 'cnckaran-core' ),
+			'type'      => Controls_Manager::SWITCHER,
+			'default'   => '',
+			'condition' => [ 'show_cond' => 'yes' ],
+		] );
 
 		$repeater = new Repeater();
 		$repeater->add_control( 'cond_label', [

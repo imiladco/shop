@@ -40,6 +40,9 @@ final class Config extends Base_Config {
 	/** @var bool کلید وضعیت (نو/استوک) */
 	public $show_cond = true;
 
+	/** @var bool کلید وضعیت در موبایل هم بماند؟ */
+	public $cond_small = false;
+
 	/** @var array<int,array{label:string,all:bool,term:int}> */
 	public $cond = [];
 
@@ -62,7 +65,8 @@ final class Config extends Base_Config {
 
 		$c->show_count = self::on( $s['show_count'] ?? 'yes' );
 
-		$c->show_cond = self::on( $s['show_cond'] ?? 'yes' );
+		$c->show_cond  = self::on( $s['show_cond'] ?? 'yes' );
+		$c->cond_small = self::on( $s['cond_small'] ?? '' );
 		foreach ( (array) ( $s['cond_items'] ?? [] ) as $item ) {
 			$label = is_array( $item ) ? self::text( $item['cond_label'] ?? '' ) : '';
 			if ( '' !== $label ) {

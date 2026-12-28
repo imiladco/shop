@@ -10,11 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** تنظیمات خام المنتور → پیکربندی معتبر سکشن استوک. */
 final class Config extends Query_Options {
 
-	/** کارت‌هایی که برای کشورها آماده می‌ماند؛ فقط show تای اول دیده می‌شود */
-	public const POOL = 24;
-
-	/** @var int تعداد کارت روی صفحه */
-	public $show = 6;
+	public const MAX_SHOW = 12;
 
 	/** @var string */
 	public $title = '';
@@ -52,8 +48,7 @@ final class Config extends Query_Options {
 	public static function from_settings( array $s ): self {
 		$c = new self();
 		self::fill_query( $c, $s );
-		$c->show        = min( 12, $c->count );
-		$c->count       = max( self::POOL, $c->show );
+		$c->count       = min( self::MAX_SHOW, $c->count );
 		$c->title       = self::text( $s['title'] ?? '' );
 		$c->title_tag   = in_array( $s['title_tag'] ?? '', [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div' ], true ) ? $s['title_tag'] : 'h2';
 		$c->description = self::text( $s['description'] ?? '' );

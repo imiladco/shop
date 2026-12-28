@@ -40,3 +40,7 @@
 	height: 38px;
 	padding: 0 14px;
 }
+
+.ck-sh .ck-sh__cond.is-wide {
+	display: none;
+}

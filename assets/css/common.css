@@ -82,6 +82,8 @@
 .ck-br,
 .ck-lt,
 .ck-ma,
+.ck-pg,
+.ck-qa,
 .ck-po,
 .ck-jo,
 .ck-id,
@@ -119,12 +121,12 @@
 	animation: var(--ck-sk-motion, ck-shimmer) var(--ck-sk-speed) linear infinite;
 }
 
-.ck-sk-pulse :is(.ck-sh, .ck-ps, .ck-he, .ck-br) {
+.ck-sk-pulse :is(.ck-sh, .ck-ps, .ck-he, .ck-br, .ck-lt) {
 	--ck-sk-motion: ck-pulse;
 	--ck-sk-shine-size: 0 0;
 }
 
-.ck-sk-none :is(.ck-sh, .ck-ps, .ck-he, .ck-br) {
+.ck-sk-none :is(.ck-sh, .ck-ps, .ck-he, .ck-br, .ck-lt) {
 	--ck-sk-motion: none;
 	--ck-sk-shine-size: 0 0;
 }
@@ -140,7 +142,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:is(.ck-sh, .ck-ps, .ck-he, .ck-br) {
+	:is(.ck-sh, .ck-ps, .ck-he, .ck-br, .ck-lt) {
 		--ck-sk-motion: none !important;
 	}
 }

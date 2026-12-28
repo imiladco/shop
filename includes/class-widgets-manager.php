@@ -30,6 +30,8 @@ final class Widgets_Manager {
 		Widgets\Brands\Brands::class                 => [],
 		Widgets\Stock\Stock::class                   => [ 'woocommerce' ],
 		Widgets\Make\Make::class                     => [],
+		Widgets\Page_Head\Page_Head::class           => [],
+		Widgets\Sections\Sections::class             => [],
 		Widgets\Posts\Posts::class                   => [],
 		Widgets\Joint\Joint::class                   => [ 'nested-elements' ],
 		Widgets\Identity\Identity::class             => [ 'nested-elements' ],

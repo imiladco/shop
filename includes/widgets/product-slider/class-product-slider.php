@@ -116,13 +116,6 @@ class Product_Slider extends Widget_Base {
 		return '' !== $config->empty_button && $attrs ? '<a class="ck-ps__empty-button"' . Attrs::html( $attrs ) . '>' . esc_html( $config->empty_button ) . '</a>' : '';
 	}
 
-	/** سندی که ویجت داخلش ذخیره شده؛ مسیر ایجکس تنظیمات را از همان می‌خواند */
-	private function document_id(): int {
-		$document = \Elementor\Plugin::$instance->documents->get_current();
-
-		return $document ? (int) $document->get_main_id() : (int) get_the_ID();
-	}
-
 	private function arrow_icon( string $type, array $icon, string $design, bool $original ): string {
 		$type = Icons::NONE === $type ? Icons::DESIGN : $type;
 

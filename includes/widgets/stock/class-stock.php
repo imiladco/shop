@@ -12,6 +12,7 @@ class Stock extends Widget_Base {
 
 	use \Cnckaran_Core\Support\Style_Kit;
 	use \Cnckaran_Core\Support\Item_Icon;
+	use \Cnckaran_Core\Support\Skeleton_Controls;
 	use Controls;
 
 	public function get_name(): string {
@@ -55,7 +56,7 @@ class Stock extends Widget_Base {
 				'icon'        => self::item_icon( $s, 'head_icon', 'ck-lt__icon' ),
 				'button_icon' => self::item_icon( $s, 'button_icon', 'ck-lt__all-icon' ),
 				'button'      => $this->link_attrs( 'ck_lt_button', $c->button_link ),
-			] );
+			], $items ? Parts::lands( $c ) : [ 'total' => 0, 'lands' => [] ], [ 'rest' => Rest::url(), 'post' => $this->document_id(), 'element' => $this->get_id() ] );
 		} );
 	}
 }
