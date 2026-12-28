@@ -123,6 +123,11 @@ const tests = {
 		assert.deepEqual( wide, [ '1.000', '1.000' ] );
 		const small = page( hero( PHOTOS ), HERO, { width: 300 } ); // متن ۲۰۰ پیکسلی در قطعهٔ کوچک
 		assert.deepEqual( small.all( '.ck-ht' ).map( ( e ) => Number( e.style.getPropertyValue( '--fit' ) ) < 1 ), [ true, false, true ], 'the full blue slide has room to spare' );
+
+		const deep = page( hero( PHOTOS, 2 ), HERO, { width: 1150 } ); // عنوانِ تو رفته جای کمتری دارد
+		deep.q( '.ck-he-part' ).style.right = '400px';
+		deep.q( '.ck-he' ).ckHero.redraw();
+		assert.ok( Number( deep.q( '.ck-ht' ).style.getPropertyValue( '--fit' ) ) < 1 );
 	},
 
 	'joint: tool paths, spark and the wrapped widget'() {

@@ -34,7 +34,6 @@
 	--ck-he-trim2: rgb(255 255 255 / 0.6);
 	--ck-he-line-h: 3px;
 	--ck-he-pager-w: 300px;
-	--ck-he-bottom: 36px;
 	/* تیره، تا متن سفید روی اسکلتون هم خوانا باشد */
 	--ck-sk-base: #1d2a57;
 	--ck-sk-shine: #2f4080;
@@ -46,7 +45,9 @@
 
 .ck-he__stage {
 	--u: calc(min(1px, 100cqw / 1150 + 0.1px) * var(--ck-he-scale));
-	--pad: calc(48 * var(--u));
+	/* فاصلهٔ همه‌چیز از لبهٔ قاب؛ برای هر اندازه یک عدد */
+	--pad: 40px;
+	--ck-wy-chip: 52px;
 	--move: 0.85s cubic-bezier(0.7, 0, 0.2, 1);
 	--soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -327,7 +328,7 @@
 	--ck-headline-desc: 16px;
 	--ck-headline-desc-lh: 28px;
 	right: var(--pad);
-	bottom: var(--ck-he-bottom);
+	bottom: var(--ck-he-bottom, var(--pad));
 }
 
 :where(.ck-he__slide) :not(i).e-con.ck-he-buttons {
@@ -375,9 +376,9 @@
 	--ck-wy-row: 0px;
 	--ck-wy-hover: #fff;
 	--ck-wy-hover-ink: #2447c6;
-	top: 44px;
-	bottom: 124px;
-	left: 48px;
+	top: var(--pad);
+	bottom: calc(var(--pad) + 80px);
+	left: var(--pad);
 }
 
 .ck-he .ck-he-side > .elementor-widget-cnckaran-ways {
@@ -402,8 +403,8 @@
 
 .ck-he__pager {
 	position: absolute;
-	bottom: var(--ck-he-bottom);
-	left: 36px;
+	bottom: var(--ck-he-bottom, var(--pad));
+	left: var(--pad);
 	z-index: 1;
 	display: flex;
 	align-items: center;
@@ -489,7 +490,7 @@
 .ck-he__ctls {
 	display: flex;
 	flex: none;
-	margin-inline: 2px -10px;
+	margin-inline: 2px -14px;
 }
 
 .ck-he .ck-he__ctl {
@@ -609,7 +610,8 @@
 	}
 
 	.ck-he__stage {
-		--tail: 14px;
+		--pad: 28px;
+		--tail: var(--pad);
 		--ck-bt-h: 50px;
 		--ck-bt-px: 16px;
 		--ck-bt-fs: 15px;
@@ -627,7 +629,7 @@
 
 	/* کنترل‌ها زیر متن می‌روند؛ --tail جایشان را نگه می‌دارد */
 	.ck-he--paged .ck-he__stage {
-		--tail: 70px;
+		--tail: calc(var(--pad) + 32px);
 	}
 
 	:where(.ck-he__slide) :not(i).e-con.ck-he-foot {
@@ -636,13 +638,12 @@
 		--ck-headline-lh: 34px;
 		--ck-headline-desc: 15px;
 		--ck-headline-desc-lh: 26px;
-		right: 28px;
 		bottom: var(--tail);
 	}
 
 	.ck-he__pager {
-		right: 28px;
-		bottom: 14px;
+		right: var(--pad);
+		bottom: max(0px, var(--pad) - 22px);
 		left: auto;
 		gap: 6px;
 		width: 300px;
@@ -655,9 +656,7 @@
 
 	:where(.ck-he__slide) :not(i).e-con.ck-he-side {
 		--width: var(--ck-he-list-w, 40%);
-		top: 24px;
-		bottom: 24px;
-		left: 28px;
+		bottom: var(--pad);
 	}
 }
 
@@ -667,7 +666,7 @@
 	.ck-he__stage {
 		--u: calc(min(1px, 100cqw / 800) * var(--ck-he-scale));
 
-		--tail: 0px;
+		--pad: 20px;
 		--ck-bt-fs: 15px;
 		--ck-wy-chip: 28px;
 		--ck-wy-chip-r: 8px;
@@ -677,10 +676,6 @@
 		--ck-wy-text-show: none;
 
 		height: var(--ck-he-h, clamp(390px, 100svh - 400px, 420px));
-	}
-
-	.ck-he--paged .ck-he__stage {
-		--tail: 52px;
 	}
 
 	.ck-he__veil {
@@ -693,36 +688,29 @@
 	}
 
 	:where(.ck-he__slide) :not(i).e-con.ck-he-foot {
-		--width: calc(100% - 2 * var(--rim));
+		--width: calc(100% - 2 * var(--pad));
 		--row-gap: var(--ck-he-say-gap, 14px);
 		--ck-headline: 18px;
 		--ck-headline-lh: 30px;
 		--ck-headline-desc: 14px;
 		--ck-headline-desc-lh: 24px;
-		right: var(--rim);
-	}
-
-	.ck-he__stage {
-		--rim: 20px;
 	}
 
 	.ck-he__pager {
-		right: var(--rim);
-		bottom: 0;
-		left: var(--rim);
+		left: var(--pad);
 		width: auto;
 	}
 
 	:where(.ck-he__slide) :not(i).e-con.ck-he-side {
 		--width: auto;
-		inset: calc(250 * var(--u)) 20px calc(134px + var(--tail));
+		inset: calc(250 * var(--u)) var(--pad) calc(134px + var(--tail));
 	}
 }
 
 @container ck-he (max-width: 320px) {
 	.ck-he__stage {
-		--rim: 14px;
-		--ck-bt-px: 12px;
+		--pad: 16px;
+		--ck-bt-px: 10px;
 		--ck-bt-fs: 14px;
 	}
 }
