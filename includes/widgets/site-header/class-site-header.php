@@ -68,7 +68,7 @@ class Site_Header extends Widget_Base {
 				'photo'       => $c->photo ? (string) wp_get_attachment_image( $c->photo, 'large', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '',
 				'quote'       => $c->quote_photo ? (string) wp_get_attachment_image( $c->quote_photo, 'large', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '',
 				'pages'       => $this->links( 'page', $c->pages ),
-				'depot_pages' => $this->links( 'depot', $c->depot_pages ),
+				'depot_pages' => $this->links( 'depot', $c->depot_pages, 'depot_page_icon' ),
 				'all'         => $this->link_attrs( 'ck_hd_all', $c->all_link ),
 				'items'       => $this->items( $c, $tally ),
 				'buttons'     => $this->buttons( $c, $s ),
@@ -95,10 +95,10 @@ class Site_Header extends Widget_Base {
 		return Logo\Renderer::render( $c, $image, [ 'href' => home_url( '/' ), 'rel' => 'home' ] );
 	}
 
-	private function links( string $key, array $rows ): array {
+	private function links( string $key, array $rows, string $icon = '' ): array {
 		$out = [];
 		foreach ( $rows as $i => $row ) {
-			$out[] = [ 'text' => $row['text'], 'attrs' => $this->link_attrs( 'ck_hd_' . $key . '_' . $i, $row['link'] ) ];
+			$out[] = [ 'text' => $row['text'], 'attrs' => $this->link_attrs( 'ck_hd_' . $key . '_' . $i, $row['link'] ), 'icon' => '' !== $icon ? self::item_icon( $row['raw'], $icon, 'ck-hd__page-icon' ) : '' ];
 		}
 
 		return $out;

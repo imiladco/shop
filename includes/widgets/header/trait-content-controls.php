@@ -143,7 +143,7 @@ trait Content_Controls {
 				'none'   => esc_html__( 'بدون آیکون', 'cnckaran-core' ),
 				'design' => $designs ? esc_html__( 'آیکون‌های طرح', 'cnckaran-core' ) : esc_html( $design_label ),
 				'custom' => esc_html__( 'انتخاب از کتابخانه / آپلود SVG', 'cnckaran-core' ),
-			],
+			] + ( $designs ? [ 'image' => esc_html__( 'تصویر', 'cnckaran-core' ) ] : [] ),
 			'condition' => $condition,
 		] );
 
@@ -154,6 +154,12 @@ trait Content_Controls {
 				'default'   => key( $designs ),
 				'options'   => $designs,
 				'condition' => $condition + [ $prefix . '_type' => 'design' ],
+			] );
+			$this->add_control( $prefix . '_image', [
+				'label'     => esc_html__( 'تصویر', 'cnckaran-core' ),
+				'type'      => Controls_Manager::MEDIA,
+				'dynamic'   => [ 'active' => true ],
+				'condition' => $condition + [ $prefix . '_type' => 'image' ],
 			] );
 		}
 

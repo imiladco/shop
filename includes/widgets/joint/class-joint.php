@@ -117,6 +117,9 @@ class Joint extends Widget_Nested_Base {
 	protected function render(): void {
 		$this->guard( function () {
 			$c = Config::from_settings( $this->get_settings_for_display() );
+			if ( $c->hide_on && ! $this->is_edit_mode() && is_page( $c->hide_on ) ) {
+				return;
+			}
 			echo Renderer::render( $c, $this->children_html( 2 ), $this->is_edit_mode() ); // phpcs:ignore WordPress.Security.EscapeOutput -- Renderer escapes; children are Elementor elements.
 		} );
 	}

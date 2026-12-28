@@ -89,7 +89,7 @@ trait Style_Controls {
 			'label'       => esc_html__( 'اندازه', 'cnckaran-core' ),
 			'type'        => Controls_Manager::SLIDER,
 			'range'       => [ 'px' => [ 'min' => 30, 'max' => 130 ] ],
-			'description' => esc_html__( 'اندازه در مقیاس کامل قطعه (پیش‌فرض ۸۴). اگر عنوان از قطعه بیرون بزند خودش کوچک می‌شود.', 'cnckaran-core' ),
+			'description' => esc_html__( 'اندازه در مقیاس کامل قطعه (پیش‌فرض ۷۲). اگر عنوان از قطعه بیرون بزند خودش کوچک می‌شود.', 'cnckaran-core' ),
 			'selectors'   => [ $root => '--ck-he-title: {{SIZE}};' ],
 		] );
 		$this->kit_number( 'title_ratio', esc_html__( 'نسبت سطر اول به دوم', 'cnckaran-core' ), $root, '--ck-he-line1: {{SIZE}};', [ 0.4, 1, 0.05 ] );

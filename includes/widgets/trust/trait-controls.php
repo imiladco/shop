@@ -68,9 +68,9 @@ trait Controls {
 			'fields'      => $item->get_controls(),
 			'title_field' => '{{{ item_label }}} · {{{ item_value }}}',
 			'default'     => [
-				$row( __( 'زمان ارسال', 'cnckaran-core' ), __( '۱ روز کاری', 'cnckaran-core' ), __( 'همزمان با تسویهٔ فاکتور', 'cnckaran-core' ), 'truck' ),
+				$row( __( 'زمان ارسال', 'cnckaran-core' ), __( '۱ روز کاری', 'cnckaran-core' ), __( 'پس از تسویهٔ فاکتور', 'cnckaran-core' ), 'truck' ),
 				$row( __( 'روش ارسال', 'cnckaran-core' ), __( 'پست پیشتاز', 'cnckaran-core' ), __( 'با کد رهگیری پست', 'cnckaran-core' ), 'box' ),
-				$row( __( 'ضمانت کالا', 'cnckaran-core' ), __( 'تعویض', 'cnckaran-core' ), __( 'بابت هر ایراد، پس از دریافت', 'cnckaran-core' ), 'rotate' ),
+				$row( __( 'ضمانت کالا', 'cnckaran-core' ), __( 'تعویض', 'cnckaran-core' ), __( 'قطعهٔ ایراددار، نو یا استوک', 'cnckaran-core' ), 'rotate' ),
 				$row( __( 'پشتیبانی', 'cnckaran-core' ), __( '۱۰ سال', 'cnckaran-core' ), __( 'تعمیر و تأمین قطعات', 'cnckaran-core' ), 'wrench', [
 					'item_main'          => 'yes',
 					'button_text'        => __( 'تماس با پشتیبانی', 'cnckaran-core' ),
@@ -92,6 +92,13 @@ trait Controls {
 			'description' => esc_html__( 'بار اولی که دیده می‌شوند یکی‌یکی سر جایشان می‌نشینند (فقط دسکتاپ).', 'cnckaran-core' ),
 		] );
 
+		$this->add_control( 'joints', [
+			'label'       => esc_html__( 'قاب‌های قفل‌شده', 'cnckaran-core' ),
+			'type'        => Controls_Manager::SWITCHER,
+			'default'     => 'yes',
+			'description' => esc_html__( 'هر قاب با زبانه‌ای در قاب کناری جا می‌افتد. در این حالت سایه و خط دور قاب دیده نمی‌شود.', 'cnckaran-core' ),
+		] );
+
 		$this->end_controls_section();
 	}
 
@@ -100,6 +107,7 @@ trait Controls {
 		$item   = $root . ' .ck-tr__item';
 		$main   = $root . ' .ck-tr__item.is-main';
 		$plain  = $root . ' .ck-tr__item:not(.is-main)';
+		$cell   = ' .ck-tr__cell';
 		$cells  = '"icon label button" "value value button" "text text button"';
 
 		$this->style_section( 'section_style_layout', esc_html__( 'چیدمان', 'cnckaran-core' ) );
@@ -140,20 +148,20 @@ trait Controls {
 
 		$this->style_section( 'section_style_item', esc_html__( 'قاب', 'cnckaran-core' ) );
 		$this->kit_states( 'item_tabs', [
-			'normal' => [ esc_html__( 'عادی', 'cnckaran-core' ), function () use ( $plain ) {
-				$this->kit_background( 'item_bg', $plain );
-				$this->kit_shadow( 'item_shadow', $plain );
+			'normal' => [ esc_html__( 'عادی', 'cnckaran-core' ), function () use ( $plain, $cell ) {
+				$this->kit_background( 'item_bg', $plain . $cell );
+				$this->kit_shadow( 'item_shadow', $plain . $cell );
 			} ],
-			'hover'  => [ esc_html__( 'هاور', 'cnckaran-core' ), function () use ( $plain ) {
-				$this->kit_background( 'item_bg_hover', $plain . ':hover' );
-				$this->kit_shadow( 'item_shadow_hover', $plain . ':hover' );
+			'hover'  => [ esc_html__( 'هاور', 'cnckaran-core' ), function () use ( $plain, $cell ) {
+				$this->kit_background( 'item_bg_hover', $plain . ':hover' . $cell );
+				$this->kit_shadow( 'item_shadow_hover', $plain . ':hover' . $cell );
 			} ],
-			'main'   => [ esc_html__( 'شاخص', 'cnckaran-core' ), function () use ( $main ) {
-				$this->kit_background( 'item_bg_main', $main );
-				$this->kit_shadow( 'item_shadow_main', $main );
+			'main'   => [ esc_html__( 'شاخص', 'cnckaran-core' ), function () use ( $main, $cell ) {
+				$this->kit_background( 'item_bg_main', $main . $cell );
+				$this->kit_shadow( 'item_shadow_main', $main . $cell );
 			} ],
 		] );
-		$this->kit_border( 'item_border', $item );
+		$this->kit_border( 'item_border', $item . $cell );
 		$this->kit_color( 'line_color', esc_html__( 'خط بین آیتم‌ها در فهرست', 'cnckaran-core' ), $root, '--ck-tr-line: {{VALUE}};' );
 		$this->end_controls_section();
 

@@ -22,7 +22,7 @@ final class Renderer {
 	public static function render( Config $c, array $tabs, array $icons, array $link_attrs, bool $edit = false ): string {
 		$tabs_html = self::tabs( $c, $tabs, $link_attrs['href'] ?? '' );
 		$cond      = self::cond_items( $c, $edit );
-		$cond_html = self::cond( $cond );
+		$cond_html = self::cond( $cond, $c->cond_small );
 
 		// گزینهٔ اول «همه» نیست، پس اسلایدر باید از همان اول با آن هماهنگ شود
 		$apply = '' !== $c->sync_id && ( ( '' !== $tabs_html && ! $c->show_all ) || ( $cond && $cond[0]['term'] > 0 ) );
@@ -73,12 +73,12 @@ final class Renderer {
 		return count( $items ) > 1 ? $items : [];
 	}
 
-	private static function cond( array $items ): string {
+	private static function cond( array $items, bool $small ): string {
 		if ( ! $items ) {
 			return '';
 		}
 
-		$html = '<div class="ck-sh__cond" role="group" aria-label="' . esc_attr__( 'وضعیت', 'cnckaran-core' ) . '">';
+		$html = '<div class="ck-sh__cond' . ( $small ? '' : ' is-wide' ) . '" role="group" aria-label="' . esc_attr__( 'وضعیت', 'cnckaran-core' ) . '">';
 		foreach ( $items as $i => $item ) {
 			$html .= '<button type="button" class="ck-sh__cond-item" aria-pressed="' . ( 0 === $i ? 'true' : 'false' ) . '" data-filters="' . esc_attr( (string) wp_json_encode( [ 'term' => $item['term'] ] ) ) . '">' . esc_html( $item['label'] ) . '</button>';
 		}

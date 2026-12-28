@@ -55,7 +55,7 @@ class Brands extends Widget_Base {
 			if ( ! $items ) {
 				$this->editor_notice( __( 'برندی برای نمایش نیست.', 'cnckaran-core' ) );
 			}
-			echo Renderer::render( $c, $items, $links, $this->is_edit_mode() ); // phpcs:ignore WordPress.Security.EscapeOutput -- Renderer escapes.
+			echo Renderer::render( $c, $items, $links, $this->is_edit_mode(), Fits::find( $c, $items ), $this->link_attrs( 'ck_br_ask', $c->ask_link ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Renderer escapes.
 		} );
 	}
 }

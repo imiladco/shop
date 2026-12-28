@@ -321,8 +321,8 @@
 
 .ck-hd .ck-hd__sugg b {
 	display: block;
-	font-size: 13.5px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 	line-height: 1.6;
 }
 
@@ -354,7 +354,7 @@
 	align-items: center;
 	gap: 6px;
 	padding: 8px 12px 6px;
-	font-size: 12.5px;
+	font-size: 13px;
 	color: var(--ck-t3);
 }
 
@@ -366,7 +366,7 @@
 	border-radius: 10px;
 	background: var(--ck-soft);
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 600;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	color: var(--ck-ink);
@@ -380,7 +380,7 @@
 
 .ck-hd .ck-hd__none {
 	padding: 16px 8px;
-	font-size: 13.5px;
+	font-size: 14px;
 	color: var(--ck-t2);
 	text-align: center;
 }
@@ -391,7 +391,7 @@
 	padding: 0;
 	border-radius: 12px;
 	background: var(--ck-brand);
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 44px;
 	color: #fff;
 }
@@ -428,7 +428,7 @@
 	position: absolute;
 	top: 7px;
 	right: 16px;
-	font-size: 12.5px;
+	font-size: 13px;
 	font-weight: 600;
 	line-height: 20px;
 	white-space: nowrap;
@@ -445,7 +445,7 @@
 	background: none;
 	box-shadow: none;
 	font-size: 16px;
-	font-weight: 700;
+	font-weight: 600;
 	color: inherit;
 	text-align: right;
 }
@@ -479,8 +479,8 @@
 	height: var(--fld, 58px);
 	border-radius: var(--ck-hd-fld-r, var(--fld-r, 16px));
 	background: var(--ck-hd-send-bg, var(--ck-hd-amber));
-	font-size: 17px;
-	font-weight: 900;
+	font-size: 16px;
+	font-weight: 800;
 	color: var(--ck-hd-send-color, var(--ck-hd-navy));
 	transition: background-color 0.15s;
 }
@@ -498,7 +498,7 @@
 	z-index: 1;
 	display: block;
 	background: var(--ck-hd-badge, var(--ck-hd-amber));
-	font-weight: 800;
+	font-weight: 700;
 	text-align: center;
 	color: var(--ck-hd-navy);
 }

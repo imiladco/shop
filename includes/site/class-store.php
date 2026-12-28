@@ -21,7 +21,7 @@ final class Store {
 	public const OPTION = 'cnckaran_site';
 
 	/** روزها از شنبه؛ نام انگلیسی برای schema.org */
-	public const DAYS = [ 'Saturday' => 'شنبه', 'Sunday' => 'یکشنبه', 'Monday' => 'دوشنبه', 'Tuesday' => 'سه‌شنبه', 'Wednesday' => 'چهارشنبه', 'Thursday' => 'پنجشنبه', 'Friday' => 'جمعه' ];
+	public const DAYS = [ 'Saturday' => 'شنبه', 'Sunday' => 'یکشنبه', 'Monday' => 'دوشنبه', 'Tuesday' => 'سه‌شنبه', 'Wednesday' => 'چهارشنبه', 'Thursday' => 'پنج‌شنبه', 'Friday' => 'جمعه' ];
 
 	/** @var array|null */
 	private static $data = null;
@@ -113,7 +113,7 @@ final class Store {
 		return self::all()['messages'][ $key ] ?? '';
 	}
 
-	/** «شنبه تا چهارشنبه ۹ تا ۱۷، پنجشنبه ۹ تا ۱۳» */
+	/** «شنبه تا چهارشنبه ۹ تا ۱۷، پنج‌شنبه ۹ تا ۱۳» */
 	public static function hours_text(): string {
 		$names = array_values( self::DAYS );
 		$runs  = [];
@@ -134,7 +134,16 @@ final class Store {
 		} ) ) );
 	}
 
-	private static function hour( string $time ): string {
+	/** @return array<int,array{0:int,1:int}|null> از شنبه؛ دقیقهٔ شروع و پایان، روز تعطیل null. برای clock.js */
+	public static function hours_minutes(): array {
+		return array_map( static function ( $day ) {
+			return $day['on'] && $day['from'] < $day['to'] ? array_map( static function ( $time ) {
+				return (int) substr( $time, 0, 2 ) * 60 + (int) substr( $time, 3 );
+			}, [ $day['from'], $day['to'] ] ) : null;
+		}, array_values( self::all()['hours'] ) );
+	}
+
+	public static function hour( string $time ): string {
 		[ $h, $m ] = explode( ':', $time );
 
 		return strtr( (int) $h . ( '00' !== $m ? ':' . $m : '' ), [ '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ] );

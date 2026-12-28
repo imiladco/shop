@@ -8,3 +8,7 @@
 	--ck-tr-label: var(--ck-ink);
 	--ck-tr-button: stretch;
 }
+
+.ck-tr.has-joints {
+	--ck-tr-gap: 7px;
+}

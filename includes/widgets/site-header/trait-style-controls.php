@@ -76,9 +76,12 @@ trait Style_Controls {
 			'call_bg'       => [ esc_html__( 'پس‌زمینه', 'cnckaran-core' ), '--ck-hd-call-bg' ],
 			'call_bg_hover' => [ esc_html__( 'پس‌زمینهٔ هاور', 'cnckaran-core' ), '--ck-hd-call-bg-hover' ],
 		] );
-		$this->kit_heading( 'heading_style_used', esc_html__( 'کنار لوگو (موبایل)', 'cnckaran-core' ) );
-		$this->kit_typography( 'used_typography', $root . ' .ck-hd__used' );
-		$this->hd_colors( [ 'used_color' => [ esc_html__( 'رنگ متن', 'cnckaran-core' ), '--ck-hd-used-color' ], 'used_bg' => [ esc_html__( 'پس‌زمینه', 'cnckaran-core' ), '--ck-hd-used-bg' ] ] );
+		$this->kit_heading( 'heading_style_menu', esc_html__( 'منو و جستجو (موبایل)', 'cnckaran-core' ) );
+		$this->hd_colors( [
+			'menu_color' => [ esc_html__( 'خط‌های منو', 'cnckaran-core' ), '--ck-hd-menu-color' ],
+			'menu_bg'    => [ esc_html__( 'پس‌زمینهٔ منو', 'cnckaran-core' ), '--ck-hd-menu-bg' ],
+			'find_color' => [ esc_html__( 'آیکون جستجو', 'cnckaran-core' ), '--ck-hd-find-color' ],
+		] );
 		$this->end_controls_section();
 
 		$this->style_section( 'section_style_parts', esc_html__( 'قطعهٔ آبی و نارنجی', 'cnckaran-core' ) );

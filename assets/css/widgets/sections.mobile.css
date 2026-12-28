@@ -1,0 +1,120 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-qa {
+	--ck-small: 1;
+	--ck-qa-pad: 14px;
+}
+
+.ck-qa.has-aside {
+	display: block;
+}
+
+.ck-qa .ck-qa__head .ck-qa__heading {
+	font-size: 20px;
+}
+
+.ck-qa .ck-qa__head p {
+	margin-top: 4px;
+	font-size: 15px;
+}
+
+.ck-qa .ck-qa__head {
+	margin-bottom: 8px;
+}
+
+.ck-qa .ck-qa__topics {
+	position: static;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 16px;
+	margin-bottom: 26px;
+	padding: 0;
+}
+
+.ck-qa .ck-qa__topics::before,
+.ck-qa .ck-qa__topics :is(i, small) {
+	display: none;
+}
+
+.ck-qa .ck-qa__topics .ck-qa__icon {
+	font-size: 18px;
+}
+
+/* در موبایل فهرست با خواننده نمی‌آید؛ فقط پرش است */
+.ck-qa .ck-qa__topics a,
+.ck-qa .ck-qa__topics a[aria-current] {
+	gap: 7px;
+	height: 46px;
+	color: #0b1c4d;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ck-qa .ck-qa__group + .ck-qa__group {
+	margin-top: 38px;
+}
+
+.ck-qa .ck-qa__text {
+	font-size: 15px;
+}
+
+.ck-qa .ck-qa__index ol,
+.ck-qa .ck-qa__index ol:not(:has(> :nth-child(10))) {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 20px;
+}
+
+.ck-qa .ck-qa__index a {
+	padding-block: 12px;
+	font-size: 14px;
+	line-height: 24px;
+}
+
+.ck-qa.is-doc .ck-qa__list {
+	margin-top: 28px;
+}
+
+.ck-qa section.ck-qa__item {
+	display: block;
+	padding-block: calc(var(--ck-qa-pad) + 12px);
+}
+
+.ck-qa section > .ck-qa__title {
+	position: static;
+	font-size: 18px;
+}
+
+.ck-qa .ck-qa__link {
+	display: none;
+}
+
+.ck-qa section > .ck-qa__text {
+	margin-top: 8px;
+	font-size: 15px;
+	line-height: 2;
+}
+
+.ck-qa section > .ck-qa__text > ol {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ck-qa section > .ck-qa__text > ol > li,
+.ck-qa section > .ck-qa__text > ol > li + li {
+	flex-direction: row;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 18px 18px;
+	font-size: 14px;
+	line-height: 25px;
+}
+
+.ck-qa section > .ck-qa__text > ol > li + li {
+	padding-top: 26px;
+}
+
+.ck-qa .ck-qa__memory {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 14px;
+	padding: 16px;
+}

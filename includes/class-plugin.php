@@ -44,6 +44,7 @@ final class Plugin {
 		Products\Live_Price::hook();
 		Products\Buy_Box::hook();
 		Widgets\Product_Slider\Rest::hook();
+		Widgets\Stock\Rest::hook();
 		Widgets\Site_Header\Search::hook();
 		Widgets\Product_Slider\Listing_Styles::hook();
 		add_action( 'init', [ self::class, 'refresh_css' ], 99 );

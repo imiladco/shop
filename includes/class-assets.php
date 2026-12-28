@@ -29,6 +29,18 @@ final class Assets {
 		'cnckaran-trust'          => 'assets/css/widgets/trust.css',
 		'cnckaran-brands'         => 'assets/css/widgets/brands.css',
 		'cnckaran-joint'          => 'assets/css/widgets/joint.css',
+		'cnckaran-stock'          => 'assets/css/widgets/stock.css',
+		'cnckaran-make'           => 'assets/css/widgets/make.css',
+		'cnckaran-post-list'      => 'assets/css/widgets/post-list.css', // نه cnckaran-posts؛ پوسته استایل بلاگ را با همان نام دارد
+		'cnckaran-page-head'      => 'assets/css/widgets/page-head.css',
+		'cnckaran-sections'       => 'assets/css/widgets/sections.css',
+		'cnckaran-showcase'        => 'assets/css/widgets/showcase.css',
+		'cnckaran-assembly'        => 'assets/css/widgets/assembly.css',
+		'cnckaran-blueprint'       => 'assets/css/widgets/blueprint.css',
+		'cnckaran-intro'          => 'assets/css/widgets/intro.css',
+		'cnckaran-facts'          => 'assets/css/widgets/facts.css',
+		'cnckaran-hours'          => 'assets/css/widgets/hours.css',
+		'cnckaran-starts'         => 'assets/css/widgets/starts.css',
 		'cnckaran-logo'           => 'assets/css/widgets/logo.css',
 		'cnckaran-identity'       => 'assets/css/widgets/identity.css',
 		'cnckaran-social'         => 'assets/css/widgets/social.css',
@@ -44,9 +56,9 @@ final class Assets {
 	 * شروع کند، ویجت‌ها هم همان‌جا عوض می‌شوند.
 	 */
 	private const DEVICE_STYLES = [
-		'desktop' => [ 'site-header', 'quote', 'craft' ], // بالاتر از مرز موبایل
+		'desktop' => [ 'site-header', 'quote', 'craft', 'post-list' ], // بالاتر از مرز موبایل
 		'tablet' => [ 'trust', 'brands' ],
-		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links', 'site-header', 'quote', 'craft' ],
+		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'stock', 'make', 'post-list', 'page-head', 'sections', 'showcase', 'assembly', 'blueprint', 'intro', 'facts', 'hours', 'starts', 'joint', 'identity', 'social', 'links', 'site-header', 'quote', 'craft' ],
 	];
 
 	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */
@@ -64,8 +76,21 @@ final class Assets {
 		'cnckaran-icon-header'    => [ 'assets/js/widgets/icon-header.js', [] ],
 		'cnckaran-shape'          => [ 'assets/js/shape.js', [] ],
 		'cnckaran-hero'           => [ 'assets/js/widgets/hero.js', [ 'cnckaran-shape' ] ],
-		'cnckaran-trust'          => [ 'assets/js/widgets/trust.js', [] ],
-		'cnckaran-brands'         => [ 'assets/js/widgets/brands.js', [] ],
+		'cnckaran-trust'          => [ 'assets/js/widgets/trust.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-brands'         => [ 'assets/js/widgets/brands.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-stock'          => [ 'assets/js/widgets/stock.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-make'           => [ 'assets/js/widgets/make.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-posts'          => [ 'assets/js/widgets/posts.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-page-head'      => [ 'assets/js/widgets/page-head.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-sections'       => [ 'assets/js/widgets/sections.js', [ 'cnckaran-shape', 'cnckaran-copy' ] ],
+		'cnckaran-showcase'        => [ 'assets/js/widgets/showcase.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-assembly'        => [ 'assets/js/widgets/assembly.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-blueprint'       => [ 'assets/js/widgets/blueprint.js', [ 'cnckaran-cut' ] ],
+		'cnckaran-cut'            => [ 'assets/js/cut.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-clock'          => [ 'assets/js/clock.js', [] ],
+		'cnckaran-copy'           => [ 'assets/js/copy.js', [] ],
+		'cnckaran-intro'          => [ 'assets/js/widgets/intro.js', [ 'cnckaran-cut', 'cnckaran-clock', 'cnckaran-copy' ] ],
+		'cnckaran-hours'          => [ 'assets/js/widgets/hours.js', [ 'cnckaran-shape', 'cnckaran-clock' ] ],
 		'cnckaran-joint'          => [ 'assets/js/widgets/joint.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-identity'       => [ 'assets/js/widgets/identity.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-links'          => [ 'assets/js/widgets/links.js', [] ],

@@ -12,8 +12,10 @@ const source = ( name ) => readFileSync( root + 'assets/js/' + name + '.js', 'ut
 const widget = ( name, settings = {}, children = [] ) => execFileSync( 'php', [ root + 'tests/js/widget-fixture.php', name, JSON.stringify( settings ), JSON.stringify( children ) ], { encoding: 'utf8' } );
 const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 
+const demo = ( name, settings ) => { process.env.DEMO = '1'; try { return widget( name, settings ); } finally { delete process.env.DEMO; } };
+
 /** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
-const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust', 'PageHead', 'Sections', 'Showcase', 'Assembly', 'Blueprint', 'Intro', 'Hours' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only', url: 'https://shop.test/' } ).window;
@@ -121,6 +123,11 @@ const tests = {
 		assert.deepEqual( wide, [ '1.000', '1.000' ] );
 		const small = page( hero( PHOTOS ), HERO, { width: 300 } ); // متن ۲۰۰ پیکسلی در قطعهٔ کوچک
 		assert.deepEqual( small.all( '.ck-ht' ).map( ( e ) => Number( e.style.getPropertyValue( '--fit' ) ) < 1 ), [ true, false, true ], 'the full blue slide has room to spare' );
+
+		const deep = page( hero( PHOTOS, 2 ), HERO, { width: 1150 } ); // عنوانِ تو رفته جای کمتری دارد
+		deep.q( '.ck-he-part' ).style.right = '400px';
+		deep.q( '.ck-he' ).ckHero.redraw();
+		assert.ok( Number( deep.q( '.ck-ht' ).style.getPropertyValue( '--fit' ) ) < 1 );
 	},
 
 	'joint: tool paths, spark and the wrapped widget'() {
@@ -182,13 +189,185 @@ const tests = {
 
 	'brands: a tile waits only for its own logo'() {
 		const html = widget( 'Brands\\Brands', { brands: [ { brand_name: 'A', brand_image: { id: 1, url: 'x' } }, { brand_name: 'B' } ] } );
-		const t = page( html, [] );
+		const t = page( html, [ 'shape' ] );
 		Object.defineProperty( t.w.HTMLImageElement.prototype, 'complete', { get: () => false } );
 		t.w.eval( source( 'widgets/brands' ) );
 		start( t.w );
 		assert.deepEqual( t.all( '.ck-br__item' ).map( ( e ) => e.classList.contains( 'is-loading' ) ), [ true, false ] );
 		t.q( 'img' ).dispatchEvent( new t.w.Event( 'error' ) );
 		assert.equal( t.all( '.is-loading' ).length, 0, 'a broken logo does not shimmer forever' );
+	},
+
+	'brands: a tile opens its parts, again or Escape closes them'() {
+		const html = demo( 'Brands\\Brands', { brands: [ { brand_name: 'Mazak', brand_link: { url: 'https://shop.test/mazak' } }, { brand_name: 'EMAG' } ], fits_max: 1 } );
+		const { w, q, all } = page( html, [ 'shape', 'widgets/brands' ], { reduced: true } );
+		const [ mazak, emag ] = all( '.ck-br__tile' ), click = ( e, o = {} ) => { const ev = new w.MouseEvent( 'click', { bubbles: true, cancelable: true, ...o } ); e.dispatchEvent( ev ); return ev.defaultPrevented; };
+		const open = () => q( '.ck-br__fits' ).classList.contains( 'is-in' );
+		assert.ok( click( mazak ) && open() );
+		assert.equal( all( '.ck-br__parts li' ).length, 1 );
+		assert.ok( ! q( '.ck-br__all' ).hidden, 'two parts, one shown' );
+		assert.equal( q( '.ck-br__ask' ).dataset.want, 'قطعه برای Mazak' );
+		assert.equal( mazak.getAttribute( 'aria-expanded' ), 'true' );
+		click( emag );
+		assert.ok( open() && ! all( '.ck-br__parts li' ).length && q( '.ck-br__all' ).hidden );
+		assert.equal( mazak.getAttribute( 'aria-expanded' ), 'false' );
+		click( emag );
+		assert.ok( ! open() );
+		click( mazak );
+		mazak.dispatchEvent( new w.KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true } ) );
+		assert.ok( ! open() && w.document.activeElement === mazak );
+	},
+
+	async 'stock: a country is fetched once, empty cards hold its place'() {
+		const { w, q, all } = page( demo( 'Stock\\Stock', { posts_per_page: 2 } ), [ 'shape', 'widgets/stock' ], { reduced: true } );
+		const asked = [], names = () => all( '.ck-lt__list > *' ).map( ( li ) => ( li.classList.contains( 'is-wait' ) ? '…' : li.textContent.trim() ) );
+		let answer = ( n ) => Promise.resolve( { ok: true, json: () => Promise.resolve( { count: 1, html: `<li class="ck-lt__item"><i></i><span class="ck-lt__get"></span>${ n }</li>` } ) } );
+		w.HTMLElement.prototype.scrollTo = () => {};
+		w.fetch = ( url ) => {
+			const term = new URL( url ).searchParams.get( 'term' );
+			asked.push( term );
+			return answer( term );
+		};
+		q( '.ck-lt' ).ckReady || w.cnckaranStock.init();
+		assert.ok( q( '.ck-lt' ).classList.contains( 'is-ready' ) );
+		assert.ok( ! /NaN/.test( q( '.ck-lt__bed' ).getAttribute( 'style' ) ) );
+		const [ , one, two ] = all( '.ck-lt__from button' ), before = names(), t = one.dataset.term;
+		one.click();
+		assert.deepEqual( names(), Array( Math.min( 2, +one.dataset.n ) ).fill( '…' ) );
+		assert.equal( q( '.ck-lt' ).getAttribute( 'aria-busy' ), 'true' );
+		await tick( 380 );
+		assert.deepEqual( names(), [ t ] );
+		assert.ok( ! q( '.ck-lt' ).hasAttribute( 'aria-busy' ) && q( '.ck-lt__say' ).textContent );
+		all( '.ck-lt__from button' )[ 0 ].click();
+		assert.deepEqual( names(), before, 'all comes back without asking' );
+		one.click();
+		assert.deepEqual( [ names(), asked ], [ [ t ], [ t ] ], 'kept, not asked twice' );
+		answer = () => Promise.reject( new Error( 'offline' ) );
+		two.click();
+		await tick( 40 );
+		assert.deepEqual( [ names(), one.getAttribute( 'aria-pressed' ) ], [ [ t ], 'true' ], 'no network: the last country stays' );
+		assert.equal( all( '.ck-lt__from [aria-pressed=true]' ).length, 1 );
+	},
+
+	'sections: search leaves the questions that match'() {
+		const items = [ [ 'قیمت قطعهٔ كولت؟', 'خرید', 'پیش‌فاکتور' ], [ 'کی می‌رسد؟', 'ارسال', 'تا ۲ روز' ], [ 'با چه؟', 'ارسال', 'پست' ] ].map( ( [ item_title, item_group, item_text ] ) => ( { item_title, item_group, item_text } ) );
+		const { w, q, all } = page( widget( 'Intro\\Intro', { kind: 'search', object: 'question' } ) + widget( 'Sections\\Sections', { items } ), [ 'shape', 'cut', 'clock', 'widgets/intro', 'widgets/sections' ], { reduced: true } );
+		const ask = ( text ) => {
+			q( '.ck-in__find input' ).value = text;
+			q( '.ck-in__find input' ).dispatchEvent( new w.Event( 'input' ) );
+			return all( '.ck-qa__item' ).map( ( e ) => ( e.hidden ? 0 : e.open ? 2 : 1 ) ).join( '' );
+		};
+		assert.equal( ask( 'کولت' ), '200', 'arabic kaf' );
+		assert.ok( all( '.ck-qa__group' )[ 1 ].hidden );
+		assert.equal( ask( '2 روز' ).slice( 1 ), '20' );
+		assert.equal( ask( 'ارسال' ), '022', 'the topic counts' );
+		assert.equal( ask( 'هیچ' ), '000' );
+		assert.match( q( '.ck-in__told' ).textContent, /اینجا نیست/ );
+		assert.equal( ask( '' ), '111' );
+		assert.equal( q( '.ck-in__told' ).textContent, '' );
+	},
+
+	'sections: steps lock together, browser memory counts and clears'() {
+		const html = widget( 'Sections\\Sections', { look: 'doc', items: [ { item_title: 'الف', item_text: '<ol><li>یک</li><li>دو</li><li>سه</li></ol>', item_memory: 'yes' } ] } );
+		const t = page( html, [ 'shape' ], { reduced: true } );
+		t.w.sessionStorage.setItem( 'ck-quote', '[{"name":"x"},{"name":"y"}]' );
+		let forgot = 0;
+		t.w.addEventListener( 'cnckaran:forget', () => forgot++ );
+		t.w.eval( source( 'widgets/sections' ) );
+		start( t.w );
+		t.all( '.ck-qa__text > ol > li' ).forEach( ( li ) => assert.match( li.getAttribute( 'style' ) || '', /ck-qa-step: ?path\((?!.*NaN)/ ) );
+		const says = () => t.all( '[data-key]' ).map( ( e ) => e.textContent );
+		assert.deepEqual( says(), [ 'خالی', '۲' ] );
+		t.q( '.ck-qa__memory button' ).click();
+		assert.deepEqual( [ says(), forgot, t.q( '.ck-qa__memory button' ).disabled, t.w.sessionStorage.length ], [ [ 'خالی', 'خالی' ], 1, true, 0 ] );
+	},
+
+	'clock: open, closed and the next working day, in Tehran'() {
+		const { w } = page( '', [ 'clock' ] );
+		const day = [ 540, 1050 ], hours = [ day, day, day, day, day, null, null ];
+		const at = ( iso ) => w.cnckaranClock.state( hours, new Date( iso + '+03:30' ) );
+		assert.deepEqual( [ at( '2026-12-28T10:00' ).day, at( '2026-12-28T10:00' ).text ], [ 2, 'دفتر باز است، تا ساعت ۱۷:۳۰' ] );
+		assert.match( at( '2026-12-28T08:00' ).text, /امروز از ساعت ۹$/ );
+		assert.match( at( '2026-12-28T18:00' ).text, /فردا از/ );
+		assert.match( at( '2026-12-30T18:00' ).text, /؛ شنبه از/ );
+		assert.match( at( '2027-01-01T10:00' ).text, /فردا از/ );
+		assert.equal( w.cnckaranClock.state( Array( 7 ).fill( null ) ).text, '' );
+	},
+
+	async 'copy: the text, the link of a clause, a phone only by mouse'() {
+		const { w, q } = page( '<button data-ck-copy="الف"></button><a id="l" href="#c2" data-ck-copy></a><a id="t" href="tel:+98" data-ck-copy="021"></a>', [ 'copy' ] );
+		const got = [];
+		Object.defineProperty( w.navigator, 'clipboard', { value: { writeText: async ( t ) => got.push( t ) } } );
+		q( 'button' ).click();
+		q( '#l' ).click();
+		const tap = new w.MouseEvent( 'click', { bubbles: true, cancelable: true, detail: 1 } );
+		let left;
+		w.addEventListener( 'click', ( e ) => {
+			left = ! e.defaultPrevented;
+			e.preventDefault();
+		} );
+		q( '#t' ).dispatchEvent( tap );
+		await tick( 5 );
+		assert.deepEqual( got, [ 'الف', 'https://shop.test/#c2' ] );
+		assert.ok( left, 'a tap without a mouse still calls' );
+		assert.ok( q( '.ck-toast.is-on' ) );
+	},
+
+	'about: still without motion; the cut line turns the drawing to metal'() {
+		for ( const [ name, script ] of [ [ 'Showcase\\Showcase', 'showcase' ], [ 'Assembly\\Assembly', 'assembly' ], [ 'Blueprint\\Blueprint', 'blueprint' ] ] ) {
+			const t = page( widget( name, {} ), [ 'shape', 'cut', 'widgets/' + script ], { reduced: true } );
+			assert.ok( ! /(--p|--grow|--d|stroke-dash)/.test( t.w.document.body.innerHTML ), name );
+		}
+		const t = page( widget( 'Blueprint\\Blueprint', {} ), [ 'shape', 'cut' ] );
+		let see;
+		const frames = [];
+		t.w.IntersectionObserver = class { constructor( fn ) { see = fn; } observe() {} disconnect() {} };
+		t.w.requestAnimationFrame = ( fn ) => frames.push( fn );
+		t.w.eval( source( 'widgets/blueprint' ) );
+		start( t.w );
+		const metal = t.q( '.ck-bp-win-metal' );
+		assert.equal( metal.getAttribute( 'width' ), '70' );
+		see( [ { isIntersecting: true } ] );
+		frames.shift()( 1 );
+		frames.shift()( 5000 );
+		assert.equal( metal.getAttribute( 'width' ), '400' );
+		assert.equal( t.q( '.ck-bp-late' ).style.opacity, '' );
+		assert.equal( frames.length, 0 );
+	},
+
+	'make and trust: cut to fit, no NaN'() {
+		for ( const [ name, script ] of [ [ 'Make\\Make', 'make' ], [ 'Trust\\Trust', 'trust' ], [ 'Page_Head\\Page_Head', 'page-head' ] ] ) {
+			const t = page( widget( name, {} ), [ 'shape', 'widgets/' + script ] );
+			const cells = t.all( '.ck-ma__part, .ck-ma__plate, .ck-tr__cell, .ck-pg__part, .ck-pg__plate' );
+			assert.ok( cells.length > 1 );
+			assert.ok( t.q( '.ck-ma.is-ready, .ck-tr.is-cut, .ck-pg.is-ready' ) );
+			cells.forEach( ( e ) => assert.ok( ! /NaN|Infinity/.test( e.getAttribute( 'style' ) || '' ) ) );
+		}
+	},
+
+	async 'posts: focus opens a post, its category and time follow'() {
+		const { w, q, all } = page( demo( 'Posts\\Posts', {} ), [ 'shape', 'widgets/posts' ], { reduced: true } );
+		assert.equal( q( '.ck-po__float .is-min b' ).textContent, '۱' );
+		assert.ok( q( '.ck-po__ink' ).inert && ! q( '.ck-po__ink a[href]' ), 'the white copy is only for the eye' );
+		all( '.ck-po__list .ck-po__item' )[ 1 ].querySelector( 'a' ).dispatchEvent( new w.FocusEvent( 'focusin', { bubbles: true } ) );
+		assert.deepEqual( all( '.ck-po__list .ck-po__item' ).map( ( e ) => e.classList.contains( 'is-at' ) ), [ false, true ] );
+		assert.equal( q( '.ck-po__float .is-min b' ).textContent, '۵' );
+		assert.ok( ! /NaN/.test( q( '.ck-po' ).getAttribute( 'style' ) ) );
+	},
+
+	async 'site header: the search grows over the row on phones'() {
+		const { w, q } = page( widget( 'Site_Header\\Site_Header', {} ), [ 'shape', 'widgets/site-header' ], { reduced: true, small: true } );
+		const row = q( '.ck-hd__row' ), on = () => row.classList.contains( 'is-find' );
+		q( '.ck-hd__find' ).click();
+		assert.ok( on() && w.document.activeElement === q( '.ck-hd__q' ) );
+		q( '.ck-hd__back' ).click();
+		assert.ok( ! on() && w.document.activeElement === q( '.ck-hd__find' ) );
+		assert.equal( q( '.ck-hd__find' ).getAttribute( 'aria-expanded' ), 'false' );
+		q( '.ck-hd__find' ).click();
+		w.document.body.click();
+		assert.ok( ! on(), 'outside closes it' );
+		q( '.ck-hd__menu' ).click();
+		assert.ok( q( '.ck-hd__depot' ).classList.contains( 'is-in' ) );
 	},
 
 	async 'site header: panel, search, dock and call form'() {

@@ -24,6 +24,9 @@ abstract class Base_Config {
 	/** @var array */
 	public $icon = [];
 
+	/** @var int تصویر به‌جای آیکون؛ فقط وقتی icon_type = image */
+	public $icon_image = 0;
+
 	/** @var string نام آیکون طرح */
 	public $icon_design = 'flame';
 
@@ -63,7 +66,8 @@ abstract class Base_Config {
 	protected static function fill_header( self $c, array $s ): void {
 		$c->title        = self::text( $s['title'] ?? '' );
 		$c->title_tag    = in_array( $s['title_tag'] ?? '', [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p' ], true ) ? $s['title_tag'] : 'h2';
-		$c->icon_type    = Icons::type( $s['icon_type'] ?? '' );
+		$c->icon_type    = Icons::IMAGE === ( $s['icon_type'] ?? '' ) ? Icons::IMAGE : Icons::type( $s['icon_type'] ?? '' );
+		$c->icon_image   = Icons::IMAGE === $c->icon_type ? absint( $s['icon_image']['id'] ?? 0 ) : 0;
 		$c->icon         = is_array( $s['icon'] ?? null ) ? $s['icon'] : [];
 		$c->icon_design  = in_array( $s['icon_design'] ?? '', Icons::names(), true ) ? $s['icon_design'] : 'flame';
 		$c->description  = self::text( $s['description'] ?? '' );
@@ -79,6 +83,13 @@ abstract class Base_Config {
 		$c->sync_id          = sanitize_key( (string) ( $s['sync_id'] ?? '' ) );
 		$c->link_follows_tab = self::on( $s['link_follows_tab'] ?? 'yes' );
 		$c->original_colors  = self::on( $s['icons_original_colors'] ?? '' );
+	}
+
+	/** آیکون یا تصویرِ کنار عنوان */
+	public function icon_html(): string {
+		return Icons::IMAGE === $this->icon_type
+			? Icons::wrap( Icons::image( $this->icon_image ), 'ck-sh__icon is-image' )
+			: Icons::wrap( Icons::inner( $this->icon_type, $this->icon, $this->icon_design ), 'ck-sh__icon', $this->original_colors );
 	}
 
 	protected static function on( $value ): bool {

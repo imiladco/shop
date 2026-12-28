@@ -22,12 +22,6 @@ call_link
 call_icon_type
 call_icon_design
 call_icon
-heading_used
-used_text
-used_link
-used_icon_type
-used_icon_design
-used_icon
 section_rail
 all_text
 all_link
@@ -53,6 +47,9 @@ stock_photo
 depot_pages
 depot_pages.depot_page_text
 depot_pages.depot_page_link
+depot_pages.depot_page_icon_type
+depot_pages.depot_page_icon_design
+depot_pages.depot_page_icon
 section_dock
 show_dock
 dock_home
@@ -133,10 +130,10 @@ call_radius
 call_color
 call_bg
 call_bg_hover
-heading_style_used
-used_typography
-used_color
-used_bg
+heading_style_menu
+menu_color
+menu_bg
+find_color
 section_style_parts
 blue_1
 blue_2

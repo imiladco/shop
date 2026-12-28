@@ -146,7 +146,7 @@
 		var scale = this.number( this.probe && this.probe.firstElementChild, 'width', 100 ) / 100;
 		var small = W <= SMALL;
 		var k = Math.min(
-			Math.min( 1, small ? W / 715 : W / CORNER + 0.1 ) * scale,
+			Math.min( 1, small ? W / 800 : W / CORNER + 0.1 ) * scale,
 			( W - 12 ) / 625,
 			Math.max( 0.2, ( H - this.footSpace( H ) - ( small ? 16 : 20 ) ) / 350 )
 		);
@@ -191,6 +191,9 @@
 	Hero.prototype.fitTitles = function ( W, k, small ) {
 		this.slides.forEach( function ( slide ) {
 			var full = W / k - 96;
+			var part = slide.querySelector( '.ck-he-part' );
+			// قطعهٔ کوچک، فاصلهٔ ثابت: هر چه عنوان بیشتر از ۴۸ واحد طرح تو نشسته از جایش کم می‌شود
+			var inset = Math.max( 0, this.number( part, 'right', 0 ) / k - 48 );
 			var room = ROOM[ slide.dataset.form ] || [ slide.querySelector( '.ck-he-side' ) && ! small ? full / 2 : full ];
 			slide.querySelectorAll( '.ck-ht' ).forEach( function ( title ) {
 				title.style.setProperty( '--fit', 1 );
@@ -198,14 +201,14 @@
 				var fit = 1;
 				lines.forEach( function ( line, i ) {
 					var width = line.firstElementChild.offsetWidth / k;
-					var space = 1 === lines.length || room.length < 2 ? room[ room.length - 1 ] : room[ i ];
+					var space = ( 1 === lines.length || room.length < 2 ? room[ room.length - 1 ] : room[ i ] ) - inset;
 					if ( width > space ) {
 						fit = Math.min( fit, space / width );
 					}
 				} );
 				title.style.setProperty( '--fit', Math.max( 0.3, fit ).toFixed( 3 ) );
 			} );
-		} );
+		}, this );
 	};
 
 	/** رسم بدون انیمیشن (تغییر اندازه، شروع) */

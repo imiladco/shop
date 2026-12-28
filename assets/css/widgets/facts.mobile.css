@@ -1,0 +1,55 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-fc .ck-fc__head {
+	display: block;
+	margin-bottom: 26px;
+}
+
+.ck-fc .ck-fc__title {
+	font-size: 20px;
+}
+
+.ck-fc .ck-fc__text {
+	margin-top: 6px;
+	font-size: 15px;
+}
+
+.ck-fc .ck-fc__acts {
+	gap: 10px;
+	margin-top: 18px;
+}
+
+.ck-fc .ck-fc__button {
+	flex: 1;
+	padding-inline: 12px;
+	font-size: 14px;
+}
+
+.ck-fc .ck-fc__list {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	justify-content: stretch;
+	gap: 20px 28px;
+	padding-top: 22px;
+}
+
+.ck-fc .ck-fc__list > li + li::before {
+	inset-inline-start: -14px;
+}
+
+.ck-fc .ck-fc__list > li:nth-child(odd)::before {
+	display: none;
+}
+
+/* خانهٔ آخرِ تک، تمام عرض */
+.ck-fc .ck-fc__list > li:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+.ck-fc :is(.ck-fc__label, .ck-fc__note) {
+	font-size: 13px;
+	line-height: 22px;
+}
+
+.ck-fc .ck-fc__value {
+	font-size: 16px;
+}

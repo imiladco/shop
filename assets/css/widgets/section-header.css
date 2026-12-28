@@ -64,7 +64,10 @@
 	color: var(--ck-brand);
 }
 
+/* قاب خودش اندازه ندارد؛ تصویر به آیکون نسبت داده می‌شود */
 .ck-sh-icon-plain .ck-sh__icon {
+	--ck-img-fit: 2em;
+
 	width: auto;
 	height: auto;
 	color: var(--ck-brand);
@@ -77,8 +80,8 @@
 	margin: 0;
 	padding: 0;
 	color: var(--ck-ink);
-	font-size: clamp(22px, 2.2vw, 28px);
-	font-weight: 900;
+	font-size: clamp(20px, 2.1vw, 30px);
+	font-weight: 800;
 	line-height: 1.5;
 	white-space: nowrap;
 }
@@ -121,7 +124,7 @@
 	padding-block: 6px;
 	color: var(--ck-ink);
 	font-size: 14px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.6;
 	text-decoration: none;
 	white-space: nowrap;
@@ -205,7 +208,7 @@
 	box-shadow: none;
 	color: var(--ck-sh-idle);
 	font: inherit;
-	font-size: 14.5px;
+	font-size: 14px;
 	font-weight: 600;
 	letter-spacing: normal;
 	line-height: 1.5;
@@ -226,7 +229,7 @@
 
 .ck-sh .ck-sh__option.is-active {
 	color: var(--ck-sh-active);
-	font-weight: 800;
+	font-weight: 700;
 }
 
 .ck-sh .ck-sh__option::before {
@@ -340,7 +343,7 @@
 	background-color: var(--ck-brand);
 	color: #fff;
 	font-size: 12px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1;
 	animation: ck-sh-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 	transition: opacity 0.2s;
@@ -398,7 +401,7 @@
 	color: var(--ck-t2);
 	font: inherit;
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1;
 	white-space: nowrap;
 	cursor: pointer;

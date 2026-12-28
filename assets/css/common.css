@@ -23,6 +23,15 @@
 	stroke-width: var(--ck-icon-stroke, 1.7);
 }
 
+.ck-icon.is-image img {
+	display: block;
+	width: var(--ck-img, var(--ck-img-fit, 100%));
+	max-width: none;
+	height: var(--ck-img, var(--ck-img-fit, 100%));
+	border-radius: 0;
+	object-fit: contain;
+}
+
 .ck-icon i {
 	font-size: 1em;
 	line-height: 1;
@@ -80,6 +89,18 @@
 .ck-wy,
 .ck-tr,
 .ck-br,
+.ck-lt,
+.ck-ma,
+.ck-pg,
+.ck-qa,
+.ck-sw,
+.ck-as,
+.ck-bp,
+.ck-in,
+.ck-fc,
+.ck-hr,
+.ck-gt,
+.ck-po,
 .ck-jo,
 .ck-id,
 .ck-lg,
@@ -101,6 +122,33 @@
 	--ck-sk-speed: 1.5s;
 }
 
+/* ---------- پیام کوتاه copy.js ---------- */
+
+.ck-toast {
+	position: fixed;
+	z-index: 99999;
+	bottom: max(110px, env(safe-area-inset-bottom));
+	left: 50%;
+	padding: 11px 20px;
+	border-radius: 14px;
+	background: #0b1c4d;
+	box-shadow: 0 14px 34px -12px rgb(11 28 77 / 0.6);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.7;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	translate: -50% 12px;
+	transition: opacity 0.2s, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ck-toast.is-on {
+	opacity: 1;
+	translate: -50% 0;
+}
+
 /* ---------- اسکلتون ---------- */
 
 .ck-sk__part,
@@ -116,12 +164,12 @@
 	animation: var(--ck-sk-motion, ck-shimmer) var(--ck-sk-speed) linear infinite;
 }
 
-.ck-sk-pulse :is(.ck-sh, .ck-ps, .ck-he, .ck-br) {
+.ck-sk-pulse :is(.ck-sh, .ck-ps, .ck-he, .ck-br, .ck-lt) {
 	--ck-sk-motion: ck-pulse;
 	--ck-sk-shine-size: 0 0;
 }
 
-.ck-sk-none :is(.ck-sh, .ck-ps, .ck-he, .ck-br) {
+.ck-sk-none :is(.ck-sh, .ck-ps, .ck-he, .ck-br, .ck-lt) {
 	--ck-sk-motion: none;
 	--ck-sk-shine-size: 0 0;
 }
@@ -137,7 +185,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:is(.ck-sh, .ck-ps, .ck-he, .ck-br) {
+	:is(.ck-sh, .ck-ps, .ck-he, .ck-br, .ck-lt) {
 		--ck-sk-motion: none !important;
 	}
 }

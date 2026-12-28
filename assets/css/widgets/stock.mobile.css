@@ -1,0 +1,144 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-lt {
+	--ck-small: 1;
+	--ck-lt-pad: 14px;
+	--ck-lt-r: 22px;
+	--ck-lt-slot: 7px;
+	--ck-lt-nose: 0.5;
+	--ck-lt-gap: 8px;
+	--ck-lt-cr: 20px;
+	--ck-lt-media: min(26vw, 108px);
+	--ck-lt-get: 44px;
+
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 0 0 var(--ck-lt-pad);
+}
+
+.ck-lt .ck-lt__head {
+	height: auto;
+	padding: 16px 16px 6px;
+}
+
+.ck-lt :is(.ck-lt__sep, .ck-lt__desc) {
+	display: none;
+}
+
+.ck-lt .ck-lt__from {
+	justify-content: flex-start;
+	gap: 0;
+	padding-inline: 22px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.ck-lt :is(.ck-lt__from, .ck-lt__list)::-webkit-scrollbar {
+	display: none;
+}
+
+.ck-lt .ck-lt__from button {
+	flex: none;
+	height: 62px;
+	padding: 0 min(3vw, 14px);
+	font-size: 14px;
+}
+
+.ck-lt .ck-lt__from button[aria-pressed=true] {
+	translate: 0 -4px;
+}
+
+.ck-lt .ck-lt__list {
+	grid-area: auto;
+	grid-template: repeat(var(--ck-lt-lines), auto) / none;
+	grid-auto-columns: min(92%, 380px);
+	grid-auto-flow: column;
+	padding: calc(var(--ck-lt-pad) + var(--ck-lt-slot) + 3px) var(--ck-lt-pad) var(--ck-lt-pad);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-padding-inline: var(--ck-lt-pad);
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.ck-lt .ck-lt__item {
+	min-height: 124px;
+	scroll-snap-align: start;
+}
+
+.ck-lt .ck-lt__body {
+	padding: 11px 12px 9px;
+}
+
+.ck-lt .ck-lt__media {
+	margin: 6px;
+	margin-inline-end: 0;
+	border-radius: 15px;
+}
+
+.ck-lt .ck-lt__badge {
+	bottom: 6px;
+	padding: 0 8px;
+	border-radius: 8px;
+	font-size: 12px;
+	line-height: 23px;
+}
+
+.ck-lt .ck-lt__cat {
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.ck-lt .ck-lt__name {
+	margin-top: 2px;
+	font-size: 15px;
+	line-height: 23px;
+}
+
+.ck-lt .ck-card__now {
+	font-size: 16px;
+}
+
+.ck-lt :is(.ck-card__currency, .ck-card__from) {
+	font-size: 11px;
+}
+
+.ck-lt .ck-lt__get {
+	border-radius: 15px;
+}
+
+.ck-lt a.ck-lt__get {
+	width: calc(var(--ck-lt-get) + 32px);
+	font-size: 14px;
+}
+
+.ck-lt .ck-lt__cost {
+	padding-top: 4px;
+	line-height: 28px;
+}
+
+.ck-lt .ck-card__now {
+	line-height: 28px;
+}
+
+.ck-lt .is-ask .ck-lt__cost {
+	padding-inline-end: calc(var(--ck-lt-get) + 25px);
+}
+
+.ck-lt .ck-lt__all {
+	grid-area: auto;
+	justify-content: center;
+	height: 50px;
+	margin-inline: var(--ck-lt-pad);
+}
+
+@media (max-width: 349px) {
+	.ck-lt .ck-lt__list {
+		grid-auto-columns: 100%;
+	}
+
+	.ck-lt .ck-lt__badge {
+		padding: 0 6px;
+		font-size: 11px;
+	}
+}

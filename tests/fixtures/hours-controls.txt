@@ -1,0 +1,14 @@
+section_hours
+title
+title_tag
+closed
+today
+section_style_hours
+title_typography
+title_color
+day_typography
+day_color
+time_typography
+time_color
+bar_color
+now_color

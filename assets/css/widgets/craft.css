@@ -19,7 +19,7 @@
 }
 
 .ck-hd .ck-q--make .ck-q__lead {
-	font-size: 15.5px;
+	font-size: 15px;
 	font-weight: 500;
 	opacity: 1;
 }
@@ -38,14 +38,14 @@
 
 .ck-hd .ck-q--make .ck-mk__what > span {
 	font-size: 14px;
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--ck-hd-fld-label, var(--ck-hd-navy));
 }
 
 .ck-hd .ck-mk__what :is(textarea, .ck-mk__ink) {
 	padding: 34px 16px 6px;
-	font-size: 17px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 600;
 	line-height: 30px;
 	text-align: start;
 }
@@ -164,7 +164,7 @@
 
 .ck-hd .ck-mk__drop b {
 	max-width: 13em;
-	font-weight: 900;
+	font-weight: 800;
 	text-wrap: balance;
 }
 
@@ -212,7 +212,7 @@
 
 .ck-hd .ck-mk__draw text {
 	fill: var(--line);
-	font-weight: 800;
+	font-weight: 700;
 	text-anchor: middle;
 }
 
@@ -295,8 +295,8 @@
 	padding: 0 14px;
 	border-radius: 12px;
 	background: var(--ck-hd-navy);
-	font-size: 17px;
-	font-weight: 800;
+	font-size: 16px;
+	font-weight: 700;
 	line-height: 40px;
 	color: #fff;
 }
@@ -305,7 +305,7 @@
 	overflow: hidden;
 	max-width: 136px;
 	margin-top: 8px;
-	font-size: 13.5px;
+	font-size: 14px;
 	font-weight: 600;
 	line-height: 22px;
 	text-overflow: ellipsis;
@@ -320,7 +320,7 @@
 	border-radius: 9px;
 	background: #ffe7b3;
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 28px;
 }
 
@@ -355,7 +355,7 @@
 	border-radius: 14px;
 	background: rgb(255 255 255 / 0.16);
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 	color: inherit;
 	cursor: pointer;
 }

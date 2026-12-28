@@ -47,7 +47,7 @@ class Ways extends Widget_Base {
 
 		return [
 			$row( __( 'قطعهٔ نو', 'cnckaran-core' ), __( 'هولدر، بوش و کولت از انبار', 'cnckaran-core' ), 'box' ),
-			$row( __( 'استوک وارداتی', 'cnckaran-core' ), __( 'دست‌دوم، با ضمانت تعویض', 'cnckaran-core' ), 'globe' ),
+			$row( __( 'استوک وارداتی', 'cnckaran-core' ), __( 'قطعهٔ اصل دست‌دوم، با ضمانت تعویض', 'cnckaran-core' ), 'globe' ),
 			$row( __( 'ساخت سفارشی', 'cnckaran-core' ), __( 'از روی نمونه یا نقشهٔ شما', 'cnckaran-core' ), 'cog' ),
 		];
 	}

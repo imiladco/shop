@@ -1,0 +1,131 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-po {
+	--ck-small: 1;
+	--ck-po-slot: 7px;
+	--ck-po-r: 22px;
+	--ck-po-line: var(--ck-line);
+}
+
+.ck-po :is(.ck-po__ink, .ck-po__wave) {
+	display: none;
+}
+
+.ck-po .ck-po__item + .ck-po__item + .ck-po__item {
+	border-top: 1px solid var(--ck-po-line);
+}
+
+.ck-po .ck-po__item:nth-child(2) {
+	margin-top: 8px;
+}
+
+.ck-po .ck-po__item + .ck-po__item > a {
+	display: grid;
+	grid-template-columns: 104px minmax(0, 1fr);
+	gap: 14px;
+	align-items: center;
+	padding-block: 12px;
+}
+
+.ck-po .ck-po__item + .ck-po__item .ck-po__shot {
+	height: 88px;
+	border-radius: 16px;
+}
+
+.ck-po .ck-po__item + .ck-po__item :is(.ck-po__sum, .ck-po__go) {
+	display: none;
+}
+
+.ck-po .ck-po__item + .ck-po__item .ck-po__title {
+	font-size: 15px;
+	line-height: 26px;
+}
+
+/* مطلب اول: عکس بزرگ، و متنش روی قطعهٔ آبی زیر آن */
+.ck-po.is-ready .ck-po__item:first-child {
+	position: relative;
+	color: var(--ck-po-on);
+}
+
+.ck-po.is-ready .ck-po__item:first-child .ck-po__shot {
+	display: block;
+	height: clamp(290px, 60vw, 440px);
+	clip-path: var(--cut);
+}
+
+.ck-po.is-ready .ck-po__item:first-child .ck-po__text {
+	padding: 14px 22px 20px;
+}
+
+.ck-po.is-ready .ck-po__item:first-child .ck-po__title {
+	font-size: 18px;
+	line-height: 32px;
+}
+
+.ck-po.is-ready .ck-po__item:first-child .ck-po__sum {
+	margin-block: 4px 8px;
+}
+
+.ck-po .ck-po__item:first-child .ck-po__sum > span {
+	-webkit-line-clamp: 3;
+}
+
+.ck-po.is-ready .ck-po__item:first-child .ck-po__meta {
+	color: inherit;
+	opacity: 0.85;
+}
+
+.ck-po.has-tag .ck-po__item:first-child .ck-po__meta {
+	display: none;
+}
+
+.ck-po.has-tag .ck-po__item:first-child .ck-po__sum {
+	margin-bottom: 0;
+}
+
+.ck-po .ck-po__item:first-child .ck-po__go {
+	top: calc(var(--mid) - 8px);
+	left: calc(50% - 11px);
+	rotate: 90deg;
+}
+
+.ck-po .ck-po__tag {
+	top: 16px;
+	bottom: auto;
+	left: 50%;
+	height: 40px;
+	translate: -50%;
+}
+
+.ck-po .ck-po__tag .is-text {
+	font-size: 13px;
+}
+
+.ck-po .ck-po__tag .is-min {
+	left: 12px;
+	gap: 7px;
+}
+
+.ck-po .ck-po__tag .is-kind {
+	right: 12px;
+	gap: 8px;
+}
+
+.ck-po .ck-po__tag .ck-icon {
+	font-size: 22px;
+}
+
+.ck-po .ck-po__clock {
+	width: 20px;
+	height: 20px;
+}
+
+@media (max-width: 389px) {
+	.ck-po .ck-po__tag .is-text {
+		font-size: 12px;
+	}
+
+	.ck-po .ck-po__tag :is(.ck-po__clock, .ck-icon) {
+		display: none;
+	}
+}

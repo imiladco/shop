@@ -44,7 +44,7 @@ test( 'site header: design defaults, usable without script', function () {
 } );
 
 test( 'site header: parts switch off', function () {
-	$html = widget_html( Site_Header::class, [ 'show_band' => '', 'show_search' => '', 'show_dock' => '', 'stick_top' => '', 'make_text' => '', 'call_text' => '', 'used_text' => '' ] );
+	$html = widget_html( Site_Header::class, [ 'show_band' => '', 'show_search' => '', 'show_dock' => '', 'stick_top' => '', 'make_text' => '', 'call_text' => '' ] );
 	foreach ( [ 'ck-hd__band', 'ck-hd__search', 'ck-hd__pod', 'ck-hd__depot', 'ck-hd__make', 'ck-hd__end', 'ck-hd--sticky' ] as $part ) {
 		T::not_contains( $part, $html );
 	}
@@ -53,6 +53,18 @@ test( 'site header: parts switch off', function () {
 		T::not_contains( $part, $html );
 	}
 	T::not_contains( '--say:', widget_html( Site_Header::class, [ 'band_texts' => [ [ 'band_text' => 'یکی' ] ] ] ), 'one sentence stands still' );
+} );
+
+test( 'site header: phone tools and page pills', function () {
+	$html = widget_html( Site_Header::class );
+	T::contains( 'ck-hd__tools is-pair', $html );
+	T::contains( 'class="ck-hd__back"', $html );
+	preg_match( '/<nav class="ck-hd__depot-pages".*?<\/nav>/s', $html, $m );
+	T::eq( 3, substr_count( $m[0], 'ck-hd__page-icon' ) );
+	$html = widget_html( Site_Header::class, [ 'show_dock' => '' ] );
+	T::not_contains( 'is-pair', $html );
+	T::not_contains( 'ck-hd__menu', $html, 'nothing to open without the dock' );
+	T::not_contains( 'ck-hd__find', widget_html( Site_Header::class, [ 'show_search' => '' ] ) );
 } );
 
 test( 'site header: stock per category, new and used', function () {

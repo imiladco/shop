@@ -52,7 +52,7 @@ final class Config {
 	/** @var int */
 	public $photo = 0;
 
-	/** @var array<string,array{text:string,link:array}> call، used، make */
+	/** @var array<string,array{text:string,link:array}> call، make */
 	public $buttons = [];
 
 	/** @var string شمارهٔ واتساپ به‌صورت لینک، یا خالی */
@@ -143,7 +143,7 @@ final class Config {
 			}
 		}
 
-		foreach ( [ 'call', 'used', 'make' ] as $key ) {
+		foreach ( [ 'call', 'make' ] as $key ) {
 			$c->buttons[ $key ] = [ 'text' => self::text( $s[ $key . '_text' ] ?? '' ), 'link' => self::link( $s[ $key . '_link' ] ?? [] ) ];
 		}
 
@@ -194,7 +194,7 @@ final class Config {
 		foreach ( self::rows( $s, $key ) as $row ) {
 			$text = self::text( $row[ $prefix . '_text' ] ?? '' );
 			if ( '' !== $text ) {
-				$out[] = [ 'text' => $text, 'link' => self::link( $row[ $prefix . '_link' ] ?? [] ) ];
+				$out[] = [ 'text' => $text, 'link' => self::link( $row[ $prefix . '_link' ] ?? [] ), 'raw' => $row ];
 			}
 		}
 

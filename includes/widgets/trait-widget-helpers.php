@@ -53,6 +53,13 @@ trait Widget_Helpers {
 		return $attrs;
 	}
 
+	/** سندی که ویجت داخلش ذخیره شده؛ مسیر ایجکس تنظیمات را از همان می‌خواند */
+	protected function document_id(): int {
+		$document = \Elementor\Plugin::$instance->documents->get_current();
+
+		return $document ? (int) $document->get_main_id() : (int) get_the_ID();
+	}
+
 	/** خطای یک ویجت هرگز صفحه را نمی‌خواباند: لاگ می‌شود و مدیر در ویرایشگر می‌بیند */
 	protected function guard( callable $render ): void {
 		$level = ob_get_level();

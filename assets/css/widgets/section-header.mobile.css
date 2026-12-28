@@ -27,16 +27,20 @@
 }
 
 .ck-sh .ck-sh__desc {
-	font-size: 13.5px;
+	font-size: 14px;
 	line-height: 22px;
 }
 
 .ck-sh .ck-sh__option {
 	height: 46px;
-	font-size: 13.5px;
+	font-size: 14px;
 }
 
 .ck-sh .ck-sh__cond-item {
 	height: 38px;
 	padding: 0 14px;
+}
+
+.ck-sh .ck-sh__cond.is-wide {
+	display: none;
 }

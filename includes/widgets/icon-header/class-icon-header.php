@@ -60,7 +60,7 @@ class Icon_Header extends Widget_Base {
 			}
 
 			$icons = [
-				'icon'      => Icons::wrap( Icons::inner( $c->icon_type, $c->icon, $c->icon_design ), 'ck-sh__icon', $c->original_colors ),
+				'icon'      => $c->icon_html(),
 				'link_icon' => Icons::wrap( Icons::inner( $c->link_icon_type, $c->link_icon, 'chevron-left' ), 'ck-sh__link-icon', $c->original_colors ),
 			];
 

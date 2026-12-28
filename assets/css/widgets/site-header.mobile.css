@@ -24,8 +24,8 @@
 }
 
 .ck-hd .ck-hd__says {
-	font-size: 14.5px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 }
 
 .ck-hd .ck-hd__band-img.is-1 {
@@ -59,6 +59,11 @@
 }
 
 .ck-hd .ck-hd__end {
+	order: -1;
+}
+
+.ck-hd .ck-hd__row > .ck-lg {
+	order: 1;
 	margin-inline-start: auto;
 }
 
@@ -67,99 +72,177 @@
 	font-size: 16px;
 }
 
-.ck-hd .ck-hd__used {
+/* ---------- منو و جستجو ---------- */
+
+.ck-hd .ck-hd__tools {
 	display: flex;
-	align-items: center;
-	gap: 8px;
-	height: 46px;
-	padding: 0 14px;
+	gap: 5px;
+}
+
+.ck-hd .ck-hd__tools button {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
 	border-radius: 14px;
-	background: var(--ck-hd-used-bg, #eef2fd);
-	font-size: 14.5px;
-	font-weight: 800;
-	white-space: nowrap;
-	color: var(--ck-hd-used-color, var(--ck-brand));
 }
 
-.ck-hd a.ck-hd__used:hover {
-	color: var(--ck-hd-used-color, var(--ck-brand));
+.ck-hd .ck-hd__tools button:active {
+	scale: 0.97;
 }
 
-@media (max-width: 640px) {
-	.ck-hd .ck-hd__row {
-		flex-wrap: wrap;
-		height: auto;
-		padding-block: 12px;
-	}
-
-	.ck-hd .ck-lg {
-		padding-block: 4px;
-	}
-
-	.ck-hd .ck-hd__end {
-		order: 1;
-	}
-
-	.ck-hd .ck-hd__search {
-		order: 2;
-		flex-basis: 100%;
-	}
-
-	/* رو به پایین فقط جستجو می‌ماند؛ رو به بالا بقیه برمی‌گردد */
-	.ck-hd .ck-hd__bar {
-		transition: translate 0.3s var(--ck-ease);
-	}
-
-	.ck-hd--sticky.is-tuck .ck-hd__bar:not(:focus-within) {
-		translate: 0 calc(-1 * var(--ck-hd-lift, 68px));
-	}
+.ck-hd button.ck-hd__menu {
+	background: var(--ck-hd-menu-bg, #eef2fd);
 }
 
-@media (max-width: 389px) {
-	.ck-hd {
-		--ck-lg-mark-h: 45px;
-		--ck-lg-word-w: 138px;
-	}
-
-	.ck-hd .ck-hd__row {
-		--ck-hd-gap: 10px;
-	}
-
-	.ck-hd .ck-hd__used {
-		gap: 6px;
-		padding: 0 10px;
-		font-size: 13px;
-	}
-
-	.ck-hd .ck-hd__used .ck-icon {
-		font-size: 17px;
-	}
+.ck-hd button.ck-hd__find {
+	background: linear-gradient(150deg, var(--ck-hd-c1, #3560ee), var(--ck-hd-c2, #2447c6) 45%, var(--ck-hd-c3, #1b389f));
+	color: var(--ck-hd-find-color, #fff);
+	font-size: 22px;
 }
 
-@media (max-width: 369px) {
-	.ck-hd {
-		--ck-lg-mark-h: 42px;
-		--ck-lg-word-w: 130px;
-	}
+.ck-hd .ck-hd__menu i,
+.ck-hd .ck-hd__menu i::before {
+	display: block;
+	width: 20px;
+	height: 2.4px;
+	border-radius: 2px;
+	background: var(--ck-hd-menu-color, var(--ck-brand));
+}
 
-	.ck-hd .ck-hd__used .ck-icon {
+.ck-hd .ck-hd__menu i {
+	position: relative;
+	translate: 0 -4px;
+}
+
+.ck-hd .ck-hd__menu i::before {
+	content: "";
+	position: absolute;
+	top: 8px;
+	inset-inline-start: 0;
+	width: 13px;
+}
+
+/* جا برای جستجوی باز هست؛ فقط منو می‌ماند */
+@media (min-width: 641px) {
+	.ck-hd .ck-hd__tools .ck-hd__find,
+	.ck-hd .ck-hd__end:not(:has(.ck-hd__menu)) {
 		display: none;
 	}
 }
 
-@media (max-width: 339px) {
+.ck-hd .ck-hd__back {
+	display: none;
+}
+
+@media (max-width: 640px) {
+	.ck-hd .ck-hd__row {
+		position: relative;
+		height: var(--ck-hd-top-h, 68px);
+	}
+
+	/* زبانهٔ آبی در صفحهٔ منو می‌نشیند؛ کادر هر دکمه به اندازهٔ شکل خودش است (همان sideKey در shape.js) */
+	.ck-hd .ck-hd__tools.is-pair {
+		position: relative;
+		width: 101px;
+		height: 48px;
+	}
+
+	.ck-hd .is-pair button {
+		position: absolute;
+		inset: 0 auto 0 0;
+		border-radius: 0;
+	}
+
+	.ck-hd .is-pair button:active {
+		scale: none;
+		filter: brightness(0.94);
+	}
+
+	.ck-hd .is-pair .ck-hd__menu {
+		left: 48px;
+		width: 53px;
+		padding-left: 5px;
+		clip-path: path(evenodd, "M53.00 34.00C53.00 41.73 46.73 48.00 39.00 48.00L9.23 48.00C6.34 48.00 4.00 45.66 4.00 42.77L4.00 38.94C4.00 38.25 4.67 37.77 5.32 37.99L8.50 39.05C10.71 39.79 13.00 38.14 13.00 35.81L13.00 12.19C13.00 9.86 10.71 8.21 8.50 8.95L5.32 10.01C4.67 10.23 4.00 9.75 4.00 9.06L4.00 5.23C4.00 2.34 6.34 0.00 9.23 0.00L39.00 0.00C46.73 0.00 53.00 6.27 53.00 14.00Z");
+	}
+
+	.ck-hd .is-pair .ck-hd__find {
+		width: 57px;
+		padding-right: 9px;
+		clip-path: path(evenodd, "M48.00 11.26C48.00 13.59 50.29 15.24 52.50 14.50L52.50 14.50C54.71 13.76 57.00 15.41 57.00 17.74L57.00 30.26C57.00 32.59 54.71 34.24 52.50 33.50L52.50 33.50C50.29 32.76 48.00 34.41 48.00 36.74L48.00 40.00C48.00 44.42 44.42 48.00 40.00 48.00L14.00 48.00C6.27 48.00 0.00 41.73 0.00 34.00L0.00 14.00C0.00 6.27 6.27 0.00 14.00 0.00L40.00 0.00C44.42 0.00 48.00 3.58 48.00 8.00Z");
+	}
+
+	/* لبهٔ بُریده خط فوکوس را می‌خورد؛ خط دور هر دو می‌آید و همان دکمه تیره می‌شود */
+	.ck-hd .is-pair button:focus-visible {
+		outline: 0;
+		filter: brightness(0.86);
+	}
+
+	.ck-hd .is-pair:has(:focus-visible) {
+		border-radius: 14px;
+		outline: 2px solid var(--ck-brand);
+		outline-offset: 3px;
+	}
+
+	/* جستجو از همان دکمه روی لوگو باز می‌شود */
+	.ck-hd .ck-hd__search {
+		position: absolute;
+		z-index: 3;
+		top: calc(50% - var(--ck-hd-q-h, 48px) / 2);
+		inset-inline: var(--ck-hd-side);
+		visibility: hidden;
+		clip-path: inset(0 0 0 calc(100% - 48px) round 14px);
+		transition: clip-path 0.32s var(--ck-ease), visibility 0.32s;
+	}
+
+	.ck-hd .ck-hd__row:has(.is-pair) .ck-hd__search {
+		clip-path: inset(0 53px 0 calc(100% - 101px) round 14px);
+	}
+
+	.ck-hd .ck-hd__row.is-find .ck-hd__search {
+		visibility: visible;
+		clip-path: inset(-8px -16px -100vh);
+		transition: clip-path 0.32s var(--ck-ease);
+	}
+
+	.ck-hd input.ck-hd__q {
+		padding: 0 48px 0 84px;
+	}
+
+	.ck-hd input.ck-hd__q,
+	.ck-hd input.ck-hd__q:focus {
+		box-shadow: inset 0 0 0 1.5px var(--ck-hd-q-focus, var(--ck-brand));
+	}
+
+	.ck-hd .ck-hd__row > :is(.ck-lg, .ck-hd__end) {
+		transition: opacity 0.18s;
+	}
+
+	.ck-hd .is-find > :is(.ck-lg, .ck-hd__end) {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.ck-hd button.ck-hd__back {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		display: grid;
+		place-items: center;
+		width: 46px;
+		color: var(--ck-ink);
+		font-size: 20px;
+	}
+}
+
+@media (max-width: 349px) {
 	.ck-hd {
-		--ck-lg-mark-h: 38px;
-		--ck-lg-word-w: 114px;
+		--ck-lg-mark-h: 41px;
+		--ck-lg-word-w: 120px;
 	}
 
 	.ck-hd .ck-lg .ck-lg__tagline {
-		font-size: 10.5px;
-	}
-
-	.ck-hd .ck-hd__used {
-		padding: 0 8px;
-		font-size: 12px;
+		font-size: 11px;
 	}
 }
 
@@ -216,8 +299,8 @@ html:has(.ck-hd__veil.is-in) {
 	padding: 6px;
 	border-radius: var(--ck-hd-pod-r, 26px);
 	background: var(--ck-hd-pod-frame, #fff);
-	font-size: 12.5px;
-	font-weight: 700;
+	font-size: 13px;
+	font-weight: 600;
 }
 
 .ck-hd .ck-hd__pod-in::before {
@@ -301,7 +384,7 @@ html:has(.ck-hd__veil.is-in) {
 	margin: 0 5px;
 	padding: 0 5px 9px;
 	font-size: 13px;
-	font-weight: 800;
+	font-weight: 700;
 	white-space: nowrap;
 	color: var(--ck-hd-navy);
 	-webkit-tap-highlight-color: transparent;
@@ -357,7 +440,7 @@ html:has(.ck-hd__veil.is-in) {
 	min-width: 20px;
 	padding: 0 5px;
 	border-radius: 10px;
-	font-size: 12.5px;
+	font-size: 13px;
 	line-height: 20px;
 }
 
@@ -446,8 +529,8 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 .ck-hd .ck-hd__form-title {
 	grid-column: 1 / -1;
 	margin-bottom: 4px;
-	font-size: 19px;
-	font-weight: 900;
+	font-size: 18px;
+	font-weight: 800;
 	line-height: 32px;
 }
 
@@ -478,13 +561,13 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	gap: 10px;
 	height: 46px;
 	border-radius: 14px;
-	font-size: 17px;
-	font-weight: 800;
+	font-size: 16px;
+	font-weight: 700;
 	white-space: nowrap;
 }
 
 .ck-hd .ck-hd__phones li:first-child:nth-last-child(odd) a {
-	font-size: 21px;
+	font-size: 20px;
 }
 
 .ck-hd .ck-hd__hail a:hover {
@@ -508,8 +591,8 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	justify-content: center;
 	gap: 4px;
 	height: 64px;
-	font-size: 13.5px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 }
 
 .ck-hd .ck-hd__chats .ck-icon {
@@ -640,15 +723,15 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	justify-items: center;
 	width: 112px;
 	font-size: 14px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 20px;
 	white-space: nowrap;
 }
 
 .ck-hd .ck-hd__depot-sum b {
 	--reel: 52px;
-	font-size: 48px;
-	font-weight: 900;
+	font-size: 40px;
+	font-weight: 800;
 	line-height: 52px;
 }
 
@@ -705,8 +788,8 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	gap: 7px;
 	height: 44px;
 	border-radius: 14px;
-	font-size: 15.5px;
-	font-weight: 700;
+	font-size: 15px;
+	font-weight: 600;
 	transition: background-color 0.15s, color 0.15s;
 }
 
@@ -728,7 +811,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 .ck-hd .ck-hd__depot ul {
 	display: grid;
 	flex: 1;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	grid-auto-rows: minmax(84px, 1fr);
 	gap: 10px;
 }
@@ -765,13 +848,13 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	position: absolute;
 	top: 14px;
 	left: 14px;
-	font-size: 40px;
+	font-size: 34px;
 }
 
 .ck-hd .ck-hd__depot li b {
 	--reel: 42px;
-	font-size: 37px;
-	font-weight: 900;
+	font-size: 32px;
+	font-weight: 800;
 	line-height: 42px;
 }
 
@@ -784,7 +867,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 .ck-hd .ck-hd__depot li a > span:not(.ck-icon) {
 	overflow: hidden;
 	font-size: 16px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 26px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -813,13 +896,35 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: minmax(max-content, 1fr);
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.ck-hd .ck-hd__depot-pages:has(> :nth-child(3):last-child) {
+	grid-template-columns: 1.25fr 0.85fr 1fr;
+	grid-auto-columns: auto;
 }
 
 .ck-hd .ck-hd__depot-pages a {
-	font-size: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	height: 50px;
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+	font-size: min(3.7vw, 14px);
 	font-weight: 700;
-	line-height: 46px;
-	text-align: center;
+	white-space: nowrap;
+}
+
+.ck-hd .ck-hd__page-icon {
+	font-size: 20px;
+}
+
+@media (max-width: 349px) {
+	.ck-hd .ck-hd__page-icon {
+		display: none;
+	}
 }
 
 .ck-hd .ck-hd__depot :is(a, button):focus-visible {
@@ -841,7 +946,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	}
 
 	.ck-hd .ck-hd__depot ul {
-		grid-template-columns: repeat(6, 1fr);
+		grid-template-columns: repeat(6, minmax(0, 1fr));
 		grid-auto-rows: 132px;
 	}
 
@@ -880,7 +985,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 	.ck-hd .ck-hd__depot li b {
 		--reel: 34px;
-		font-size: 30px;
+		font-size: 28px;
 		line-height: 34px;
 	}
 }
@@ -910,7 +1015,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 	.ck-hd .ck-hd__depot-sum b {
 		--reel: 44px;
-		font-size: 40px;
+		font-size: 34px;
 		line-height: 44px;
 	}
 
@@ -931,7 +1036,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 	.ck-hd .ck-hd__depot li b {
 		--reel: 28px;
-		font-size: 25px;
+		font-size: 24px;
 		line-height: 28px;
 	}
 
@@ -947,7 +1052,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	}
 
 	.ck-hd .ck-hd__depot-pages a {
-		line-height: 42px;
+		height: 44px;
 	}
 
 	/* پیام‌رسان‌ها در یک خط: آیکون کنار نام */
@@ -1040,17 +1145,17 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 @media (max-width: 359px) {
 	.ck-hd .ck-hd__stop {
-		font-size: 11.5px;
+		font-size: 12px;
 	}
 
 	.ck-hd button.ck-hd__send:is(button, :hover, :focus) {
 		padding: 0 6px;
-		font-size: 14.5px;
+		font-size: 14px;
 	}
 
 	.ck-hd .ck-hd__phones a {
 		gap: 6px;
-		font-size: 14.5px;
+		font-size: 14px;
 	}
 
 	.ck-hd .ck-hd__phones .ck-icon {
@@ -1062,6 +1167,10 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 .ck-hd :is(.ck-hd__phones, .ck-hd__chats, .ck-hd__depot-pages, .ck-q__ways) a {
 	border-radius: 14px;
 	-webkit-tap-highlight-color: transparent;
+}
+
+.ck-hd .ck-hd__depot-pages a {
+	border-radius: 16px;
 }
 
 .ck-hd :is(.ck-hd__phones, .ck-hd__chats, .ck-hd__depot-pages) a:active {

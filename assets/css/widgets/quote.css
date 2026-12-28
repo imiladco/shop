@@ -81,13 +81,13 @@ html:has(.ck-q[open]) {
 }
 
 .ck-hd .ck-q__drop b {
-	font-size: 19px;
-	font-weight: 900;
+	font-size: 18px;
+	font-weight: 800;
 	line-height: 32px;
 }
 
 .ck-hd .ck-q__drop small {
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 26px;
 	color: rgb(255 255 255 / 0.9);
 }
@@ -201,7 +201,7 @@ html:has(.ck-q[open]) {
 	background: none;
 	box-shadow: none;
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 	color: inherit;
 	text-overflow: ellipsis;
 }
@@ -232,7 +232,7 @@ html:has(.ck-q[open]) {
 	height: 34px;
 	padding: 3px 0 0;
 	font-size: 16px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 31px;
 	text-align: center;
 }
@@ -272,7 +272,7 @@ html:has(.ck-q[open]) {
 	display: block;
 	overflow: hidden;
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 28px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -281,7 +281,7 @@ html:has(.ck-q[open]) {
 .ck-hd .is-draft > output {
 	padding-inline: 12px;
 	font-size: 20px;
-	font-weight: 900;
+	font-weight: 800;
 }
 
 /* ---------- قطعهٔ آبی ---------- */
@@ -297,13 +297,13 @@ html:has(.ck-q[open]) {
 
 .ck-hd .ck-q__sign p {
 	display: none;
-	font-weight: 700;
+	font-weight: 600;
 	text-align: center;
 }
 
 .ck-hd .ck-q__sign b {
 	display: block;
-	font-weight: 900;
+	font-weight: 800;
 }
 
 .ck-hd .ck-q.is-some .ck-q__sign .ck-icon {
@@ -329,7 +329,7 @@ html:has(.ck-q[open]) {
 	margin: 0;
 	outline: 0;
 	font-size: 28px;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 42px;
 	color: inherit;
 }
@@ -359,8 +359,8 @@ html:has(.ck-q[open]) {
 }
 
 .ck-hd .ck-q__add :is(.ck-q__word, .ck-q__ink) {
-	font-size: 17px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 600;
 }
 
 .ck-hd .ck-q__add > input {
@@ -496,7 +496,7 @@ html:has(.ck-q[open]) {
 
 .ck-hd .ck-q__pick b {
 	overflow: hidden;
-	font-weight: 700;
+	font-weight: 600;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -505,7 +505,7 @@ html:has(.ck-q[open]) {
 	margin-inline-start: auto;
 	padding-inline-end: 8px;
 	font-size: 15px;
-	font-weight: 800;
+	font-weight: 700;
 	white-space: nowrap;
 	color: var(--ck-brand);
 }
@@ -518,7 +518,7 @@ html:has(.ck-q[open]) {
 	border-radius: 8px;
 	background: #ffe7b3;
 	font-size: 13px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 24px;
 	color: var(--ck-hd-navy);
 }
@@ -558,8 +558,8 @@ html:has(.ck-q[open]) {
 	place-items: center;
 	height: 50px;
 	border-radius: 13px;
-	font-size: 15.5px;
-	font-weight: 700;
+	font-size: 15px;
+	font-weight: 600;
 	line-height: 1.85;
 	transition: background-color 0.15s, color 0.15s;
 }
@@ -607,7 +607,7 @@ html:has(.ck-q[open]) {
 .ck-hd .ck-q__done b {
 	margin-top: 18px;
 	font-size: 28px;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 42px;
 }
 
@@ -624,7 +624,7 @@ html:has(.ck-q[open]) {
 	padding: 0 20px;
 	border-radius: 14px;
 	background: rgb(255 255 255 / 0.16);
-	font-weight: 800;
+	font-weight: 700;
 }
 
 .ck-hd .ck-q__done button:is(button):hover {
@@ -658,8 +658,8 @@ html:has(.ck-q[open]) {
 	gap: 9px;
 	height: 52px;
 	border-radius: 16px;
-	font-size: 15.5px;
-	font-weight: 800;
+	font-size: 15px;
+	font-weight: 700;
 	white-space: nowrap;
 	color: inherit;
 	transition: color 0.15s;

@@ -5,6 +5,7 @@ show_entrance
 show_trace
 show_light
 aria_label
+hide_on
 section_style_layout
 part_width
 headline

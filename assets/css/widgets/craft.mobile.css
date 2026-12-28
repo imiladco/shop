@@ -32,7 +32,7 @@
 	margin: 0;
 	border-radius: 13px;
 	background: var(--ck-tint);
-	font-size: 23px;
+	font-size: 22px;
 	line-height: 1;
 	color: var(--ck-brand);
 	cursor: pointer;
@@ -53,7 +53,7 @@
 
 .ck-hd .ck-mk__drop b {
 	max-width: none;
-	font-size: 17px;
+	font-size: 16px;
 	line-height: 27px;
 }
 

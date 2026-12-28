@@ -1,0 +1,55 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-bp {
+	--ck-small: 1;
+
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ck-bp::before {
+	width: 100%;
+}
+
+.ck-bp .ck-bp__title {
+	margin-top: 8px;
+	font-size: 20px;
+}
+
+.ck-bp .ck-bp__text {
+	margin-top: 12px;
+	font-size: 15px;
+}
+
+.ck-bp .ck-bp__sheet {
+	grid-area: auto;
+	justify-self: center;
+	max-width: 520px;
+	margin-top: 26px;
+}
+
+.ck-bp__sheet text {
+	font-size: 25px;
+}
+
+.ck-bp .ck-bp__points {
+	grid-area: auto;
+	grid-template-columns: minmax(0, 1fr);
+	justify-content: stretch;
+	margin-top: 26px;
+}
+
+.ck-bp .ck-bp__points > li {
+	padding-block: 16px;
+}
+
+.ck-bp .ck-bp__points > li + li::before {
+	inset: 0 0 auto;
+	width: auto;
+	height: 1px;
+}
+
+.ck-bp .ck-bp__points p {
+	max-width: none;
+	margin-top: 2px;
+	font-size: 14px;
+}

@@ -46,15 +46,15 @@
 
 .ck-wy .ck-wy__title {
 	display: block;
-	font-size: var(--ck-wy-title, 20px);
-	font-weight: 800;
+	font-size: var(--ck-wy-title, 18px);
+	font-weight: 700;
 	line-height: var(--ck-wy-title-lh, 1.7);
 }
 
 .ck-wy .ck-wy__text {
 	display: var(--ck-wy-text-show, block);
 	color: color-mix(in srgb, currentColor 82%, transparent);
-	font-size: var(--ck-wy-text, 14.5px);
+	font-size: var(--ck-wy-text, 14px);
 	line-height: var(--ck-wy-text-lh, 26px);
 }
 

@@ -1,14 +1,65 @@
 /* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
 
 .ck-br {
-	--ck-br-w: 116px;
-	--ck-br-gap: 8px;
+	--ck-small: 1;
 }
 
-.ck-br .ck-br__tile {
-	height: 76px;
+.ck-br .ck-br__fits section {
+	display: grid;
+	padding: 14px;
+	border-radius: 22px;
 }
 
-.ck-br .ck-br__logo {
-	max-height: 44px;
+.ck-br .ck-br__head {
+	display: contents;
+}
+
+.ck-br .ck-br__title {
+	grid-area: 1 / 1;
+	align-self: center;
+}
+
+.ck-br .ck-br__close {
+	grid-area: 1 / 2;
+	justify-self: end;
+}
+
+.ck-br .ck-br__parts {
+	grid-area: 2 / 1 / 3 / 3;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	gap: 8px;
+	margin-block: 12px 8px;
+}
+
+.ck-br .ck-br__parts:empty {
+	margin-block: 0 12px;
+}
+
+.ck-br .ck-br__ask {
+	grid-area: 3 / 1 / 4 / 3;
+	height: 50px;
+	margin: 0;
+}
+
+.ck-br .ck-br__all {
+	grid-area: 4 / 1 / 5 / 3;
+}
+
+@media (max-width: 640px) {
+	.ck-br {
+		--ck-br-w: 116px;
+		--ck-br-gap: 8px;
+	}
+
+	.ck-br .ck-br__tile {
+		height: 76px;
+	}
+
+	.ck-br.has-fits .ck-br__tile {
+		height: 96px;
+	}
+
+	.ck-br .ck-br__logo {
+		max-height: 44px;
+	}
 }

@@ -1,0 +1,227 @@
+/** سربرگ برگه: قطعهٔ آبی و صفحهٔ کنارش. page-head.js مفصل را می‌بُرد؛ بدون آن دو قاب ساده‌اند. */
+
+.ck-pg {
+	--ck-pg-r: 28px;
+	--ck-pg-slot: 10px;
+
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+	align-items: center;
+	color: #fff;
+}
+
+.ck-pg.is-alone {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ck-pg > :is(.ck-pg__say, .ck-pg__nav) {
+	position: relative;
+}
+
+.ck-pg > :is(.ck-pg__plate, .ck-pg__part) {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: var(--ck-pg-r);
+}
+
+.ck-pg .ck-pg__plate {
+	background: linear-gradient(200deg, #d9e4fd, #edf2ff);
+}
+
+.ck-pg .ck-pg__photo {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	width: 56%;
+	max-width: none;
+	height: 100%;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+.ck-pg .ck-pg__part {
+	background: linear-gradient(200deg, #6d8dfa, #1b389f);
+}
+
+.ck-pg:not(.is-ready, .is-alone) .ck-pg__part {
+	inset-inline-end: 46.2%;
+}
+
+.ck-pg .ck-pg__part > i {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(200deg, #3560ee, #2447c6 55%, #1f3fb4);
+}
+
+.ck-pg .ck-pg__passes {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: var(--ck-brand);
+}
+
+.ck-pg .ck-pg__passes path {
+	stroke-opacity: var(--a);
+}
+
+.ck-pg .ck-pg__key {
+	position: absolute;
+	top: var(--ky, 50%);
+	left: var(--kx, 50%);
+	width: 1em;
+	height: 1em;
+	margin: -0.5em;
+	color: #fff;
+	font-size: 34px;
+}
+
+.ck-pg:not(.is-ready) .ck-pg__key {
+	display: none;
+}
+
+.ck-pg .ck-pg__say {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 292px;
+	padding: 44px 48px;
+}
+
+.ck-pg .ck-pg__kicker {
+	margin: 0 0 6px;
+	color: #ffc64f;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.8;
+}
+
+.ck-pg .ck-pg__title {
+	margin: 0;
+	color: #fff;
+	font-size: clamp(26px, 2.5vw, 36px);
+	font-weight: 800;
+	line-height: 1.45;
+	text-wrap: balance;
+}
+
+.ck-pg .ck-pg__text {
+	max-width: 54ch;
+	margin: 12px 0 0;
+	color: rgb(255 255 255 / 0.88);
+	font-size: 15px;
+	line-height: 1.95;
+	text-wrap: pretty;
+}
+
+.ck-pg .ck-pg__acts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 26px;
+}
+
+.ck-pg .ck-pg__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	box-sizing: border-box;
+	min-height: 48px;
+	padding: 4px 20px;
+	border-radius: 14px;
+	background-color: #fff;
+	color: #0b1c4d;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.6;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.18s, color 0.18s, scale 0.18s var(--ck-ease);
+}
+
+.ck-pg .ck-pg__button.is-ghost {
+	background-color: rgb(255 255 255 / 0.16);
+	color: #fff;
+}
+
+.ck-pg a.ck-pg__button:hover {
+	background-color: #ffb21a;
+	color: #0b1c4d;
+}
+
+.ck-pg :is(.ck-pg__button, a.ck-pg__link):active {
+	scale: 0.97;
+}
+
+.ck-pg a:focus-visible {
+	outline: 2px solid #ffb21a;
+	outline-offset: 2px;
+}
+
+.ck-pg .ck-pg__button-icon {
+	font-size: 19px;
+}
+
+/* ---------- برگه‌ها ---------- */
+
+.ck-pg .ck-pg__nav {
+	padding: 20px;
+	padding-inline-start: 116px; /* جای زبانه */
+}
+
+.ck-pg .ck-pg__nav ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-pg .ck-pg__nav li {
+	margin: 0;
+}
+
+.ck-pg .ck-pg__link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-sizing: border-box;
+	min-height: 46px;
+	padding: 6px 16px;
+	border-radius: 15px;
+	background-color: #fff;
+	color: #0b1c4d;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.6;
+	text-decoration: none;
+	transition: background-color 0.18s, color 0.18s, scale 0.18s var(--ck-ease);
+}
+
+.ck-pg .ck-pg__link-icon {
+	color: var(--ck-brand);
+	font-size: 20px;
+	transition: color 0.18s;
+}
+
+.ck-pg :is(a.ck-pg__link:hover, .ck-pg__link[aria-current]) {
+	background-color: #0b1c4d;
+	color: #fff;
+}
+
+.ck-pg :is(a.ck-pg__link:hover, .ck-pg__link[aria-current]) .ck-pg__link-icon {
+	color: #ffb21a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-pg * {
+		transition: none !important;
+	}
+}

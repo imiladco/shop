@@ -26,6 +26,15 @@ trait Controls {
 			$this->add_control( $id, [ 'label' => $label, 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ] );
 		}
 		$this->add_control( 'aria_label', [ 'label' => esc_html__( 'نام بخش برای صفحه‌خوان', 'cnckaran-core' ), 'type' => Controls_Manager::TEXT, 'default' => '' ] );
+		$this->add_control( 'hide_on', [
+			'label'       => esc_html__( 'در این برگه‌ها نباشد', 'cnckaran-core' ),
+			'type'        => Controls_Manager::SELECT2,
+			'multiple'    => true,
+			'label_block' => true,
+			'default'     => [],
+			'options'     => is_admin() ? wp_list_pluck( get_pages(), 'post_title', 'ID' ) : [],
+			'description' => esc_html__( 'برای فوتر؛ مثلاً در «تماس با ما» که همین شماره‌ها را خودش دارد.', 'cnckaran-core' ),
+		] );
 		$this->end_controls_section();
 	}
 

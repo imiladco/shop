@@ -57,7 +57,7 @@ class Section_Header extends Widget_Base {
 			$config = Config::from_settings( $this->get_settings_for_display() );
 			$edit   = $this->is_edit_mode();
 			$icons  = [
-				'icon'      => Icons::wrap( Icons::inner( $config->icon_type, $config->icon, $config->icon_design ), 'ck-sh__icon', $config->original_colors ),
+				'icon'      => $config->icon_html(),
 				'link_icon' => Icons::wrap( Icons::inner( $config->link_icon_type, $config->link_icon, 'chevron-left' ), 'ck-sh__link-icon', $config->original_colors ),
 			];
 

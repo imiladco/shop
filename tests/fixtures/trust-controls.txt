@@ -14,6 +14,7 @@ items.button_icon_design
 items.button_icon
 title_tag
 entrance
+joints
 section_style_layout
 layout
 columns
