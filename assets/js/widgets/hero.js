@@ -146,7 +146,7 @@
 		var scale = this.number( this.probe && this.probe.firstElementChild, 'width', 100 ) / 100;
 		var small = W <= SMALL;
 		var k = Math.min(
-			Math.min( 1, small ? W / 715 : W / CORNER + 0.1 ) * scale,
+			Math.min( 1, small ? W / 800 : W / CORNER + 0.1 ) * scale,
 			( W - 12 ) / 625,
 			Math.max( 0.2, ( H - this.footSpace( H ) - ( small ? 16 : 20 ) ) / 350 )
 		);

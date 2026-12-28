@@ -51,7 +51,7 @@
 	--soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 	position: relative;
-	height: var(--ck-he-h, clamp(430px, 100svh - 222px, 580px));
+	height: var(--ck-he-h, clamp(380px, 100svh - 380px, 460px));
 	color: #fff;
 	isolation: isolate;
 	touch-action: pan-y;
@@ -316,10 +316,10 @@
 
 :where(.ck-he__slide) :not(i).e-con.ck-he-foot {
 	--position: absolute;
-	--width: max(calc(440 * var(--u) - 2 * var(--pad)), 320px);
+	--width: max(calc(440 * var(--u) - 2 * var(--pad)), 420px);
 	--row-gap: var(--ck-he-say-gap, 16px);
 	--column-gap: var(--ck-he-say-gap, 16px);
-	--ck-headline: 25px;
+	--ck-headline: 24px;
 	--ck-headline-weight: 800;
 	--ck-headline-lh: 1.6;
 	--ck-headline-gap: 0;
@@ -601,7 +601,7 @@
 
 @container ck-he (max-width: 868px) {
 	.ck-he__stage {
-		height: var(--ck-he-h, clamp(400px, 100svh - 222px, 460px));
+		height: var(--ck-he-h, clamp(370px, 100svh - 400px, 410px));
 	}
 
 	.ck-he__pic::after {
@@ -612,7 +612,7 @@
 		--tail: 14px;
 		--ck-bt-h: 50px;
 		--ck-bt-px: 16px;
-		--ck-bt-fs: 14.5px;
+		--ck-bt-fs: 14px;
 		--ck-wy-cols: auto minmax(0, 1fr);
 		--ck-wy-gap: 14px;
 		--ck-wy-chip: 46px;
@@ -665,15 +665,18 @@
 
 @container ck-he (max-width: 608px) {
 	.ck-he__stage {
-		--u: calc(min(1px, 100cqw / 715) * var(--ck-he-scale));
+		--u: calc(min(1px, 100cqw / 800) * var(--ck-he-scale));
 
 		--tail: 0px;
 		--ck-bt-fs: 15px;
-		--ck-wy-chip: 44px;
-		--ck-wy-title: 15.5px;
+		--ck-wy-chip: 28px;
+		--ck-wy-chip-r: 8px;
+		--ck-wy-icon: 16px;
+		--ck-wy-title: 15px;
 		--ck-wy-title-lh: 25px;
+		--ck-wy-text-show: none;
 
-		height: var(--ck-he-h, clamp(420px, 100svh - 250px, min(570px, 100vw + 200px)));
+		height: var(--ck-he-h, clamp(390px, 100svh - 400px, 420px));
 	}
 
 	.ck-he--paged .ck-he__stage {
@@ -683,7 +686,7 @@
 	.ck-he__veil {
 		inset: auto 0 0;
 		width: auto;
-		height: 280px;
+		height: 250px;
 		background: linear-gradient(to top, color-mix(in srgb, var(--ck-he-veil) 92%, transparent) 10%, color-mix(in srgb, var(--ck-he-veil) 70%, transparent) 52%, transparent);
 		-webkit-mask: linear-gradient(to top, #000 50%, transparent);
 		mask: linear-gradient(to top, #000 50%, transparent);
@@ -718,17 +721,6 @@
 		--rim: 14px;
 		--ck-bt-px: 12px;
 		--ck-bt-fs: 14px;
-	}
-}
-
-@media (max-height: 730px) {
-	@container ck-he (max-width: 608px) {
-		.ck-he__stage {
-			--ck-wy-chip: 28px;
-			--ck-wy-chip-r: 8px;
-			--ck-wy-icon: 16px;
-			--ck-wy-text-show: none;
-		}
 	}
 }
 
