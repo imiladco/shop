@@ -35,8 +35,8 @@
 			this.items = this.recall();
 			this.listenWords();
 			this.listenList();
-			this.opens( '.ck-card__ask, [data-want], a[href="#quote"]', '.ck-hd__call', ( a ) => {
-				const it = a.matches( '.ck-card__ask' ) ? Quote.card( a ) : a.dataset.want ? this.read( a.dataset.want ) : null;
+			this.opens( '.ck-card__ask, [data-ck-ask], [data-want], a[href="#quote"]', '.ck-hd__call', ( a ) => {
+				const it = a.matches( '.ck-card__ask, [data-ck-ask]' ) ? Quote.card( a ) : a.dataset.want ? this.read( a.dataset.want ) : null;
 				this.open( it && it.name ? it : null );
 			} );
 			this.draw();
@@ -435,7 +435,7 @@
 		}
 
 		static card( ask ) {
-			const card = ask.closest( '.ck-card' ), title = card && card.querySelector( '.ck-card__title a' ), img = card && card.querySelector( 'img' );
+			const card = ask.closest( '.ck-card, [data-ck-item]' ), title = card && card.querySelector( '.ck-card__title a, [data-ck-name]' ), img = card && card.querySelector( 'img' );
 			return title ? { name: title.textContent.trim(), n: 1, page: title.href, img: img ? img.currentSrc || img.src : '' } : {};
 		}
 

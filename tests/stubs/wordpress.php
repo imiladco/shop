@@ -81,7 +81,7 @@ function get_transient( $key ) { return $GLOBALS['wp_transients'][ $key ] ?? fal
 function set_transient( $key, $value, $ttl = 0 ) { $GLOBALS['wp_transients'][ $key ] = $value; $GLOBALS['wp_transient_ttl'][ $key ] = $ttl; return true; }
 function add_action( $hook, $cb ) { $GLOBALS['wp_actions'][ $hook ][] = $cb; }
 function do_action( $hook, ...$args ) { foreach ( $GLOBALS['wp_actions'][ $hook ] ?? [] as $cb ) { $cb( ...$args ); } }
-function taxonomy_exists( $t ) { return true; }
+function taxonomy_exists( $t ) { return 'nope' !== $t; }
 function post_type_exists( $t ) { return true; }
 function get_post( $id ) { return $GLOBALS['wp_posts'][ (int) $id ] ?? null; }
 function get_post_meta( $id, $key, $single = false ) { return $GLOBALS['wp_meta'][ $id ][ $key ] ?? ''; }

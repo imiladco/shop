@@ -29,6 +29,9 @@ final class Assets {
 		'cnckaran-trust'          => 'assets/css/widgets/trust.css',
 		'cnckaran-brands'         => 'assets/css/widgets/brands.css',
 		'cnckaran-joint'          => 'assets/css/widgets/joint.css',
+		'cnckaran-stock'          => 'assets/css/widgets/stock.css',
+		'cnckaran-make'           => 'assets/css/widgets/make.css',
+		'cnckaran-posts'          => 'assets/css/widgets/posts.css',
 		'cnckaran-logo'           => 'assets/css/widgets/logo.css',
 		'cnckaran-identity'       => 'assets/css/widgets/identity.css',
 		'cnckaran-social'         => 'assets/css/widgets/social.css',
@@ -44,9 +47,9 @@ final class Assets {
 	 * شروع کند، ویجت‌ها هم همان‌جا عوض می‌شوند.
 	 */
 	private const DEVICE_STYLES = [
-		'desktop' => [ 'site-header', 'quote', 'craft' ], // بالاتر از مرز موبایل
+		'desktop' => [ 'site-header', 'quote', 'craft', 'posts' ], // بالاتر از مرز موبایل
 		'tablet' => [ 'trust', 'brands' ],
-		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'joint', 'identity', 'social', 'links', 'site-header', 'quote', 'craft' ],
+		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'stock', 'make', 'posts', 'joint', 'identity', 'social', 'links', 'site-header', 'quote', 'craft' ],
 	];
 
 	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */
@@ -64,8 +67,11 @@ final class Assets {
 		'cnckaran-icon-header'    => [ 'assets/js/widgets/icon-header.js', [] ],
 		'cnckaran-shape'          => [ 'assets/js/shape.js', [] ],
 		'cnckaran-hero'           => [ 'assets/js/widgets/hero.js', [ 'cnckaran-shape' ] ],
-		'cnckaran-trust'          => [ 'assets/js/widgets/trust.js', [] ],
-		'cnckaran-brands'         => [ 'assets/js/widgets/brands.js', [] ],
+		'cnckaran-trust'          => [ 'assets/js/widgets/trust.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-brands'         => [ 'assets/js/widgets/brands.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-stock'          => [ 'assets/js/widgets/stock.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-make'           => [ 'assets/js/widgets/make.js', [ 'cnckaran-shape' ] ],
+		'cnckaran-posts'          => [ 'assets/js/widgets/posts.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-joint'          => [ 'assets/js/widgets/joint.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-identity'       => [ 'assets/js/widgets/identity.js', [ 'cnckaran-shape' ] ],
 		'cnckaran-links'          => [ 'assets/js/widgets/links.js', [] ],

@@ -25,6 +25,8 @@
 }
 
 .ck-tr .ck-tr__list {
+	position: relative;
+	isolation: isolate;
 	display: grid;
 	grid-template-columns: var(--ck-tr-cols);
 	gap: calc(var(--ck-tr-gap) * (1 - var(--ck-tr-join))) var(--ck-tr-gap);
@@ -47,9 +49,17 @@
 	min-width: 0;
 	margin: 0;
 	padding: calc(20px - 6px * var(--ck-tr-join)) calc(24px - 8px * var(--ck-tr-join));
+	color: var(--ck-ink);
+}
+
+/* زمینهٔ آیتم، زیر متن همهٔ آیتم‌ها */
+.ck-tr .ck-tr__cell {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	box-sizing: border-box;
 	border-radius: var(--ck-tr-top) var(--ck-tr-top) var(--ck-tr-bottom) var(--ck-tr-bottom);
 	background-color: var(--ck-soft);
-	color: var(--ck-ink);
 	transition: background-color 0.2s, box-shadow 0.2s;
 }
 
@@ -78,8 +88,60 @@
 
 .ck-tr .ck-tr__item.is-main {
 	grid-column: var(--ck-tr-span);
-	background-color: #0b1c4d;
 	color: #fff;
+}
+
+.ck-tr .is-main .ck-tr__cell {
+	background: radial-gradient(120% 160% at 40% 0, #1d3c97, transparent 62%), #0b1c4d;
+}
+
+/* ---------- قاب‌های قفل‌شده ---------- */
+
+.ck-tr.has-joints {
+	--ck-tr-gap: 8px;
+}
+
+.ck-tr.has-joints .ck-tr__list {
+	row-gap: var(--ck-tr-gap);
+}
+
+.ck-tr.has-joints .ck-tr__item {
+	--ck-tr-top: var(--ck-tr-radius);
+	--ck-tr-bottom: var(--ck-tr-radius);
+
+	margin-top: 0;
+	padding-block: calc(22px - 4px * var(--ck-tr-join));
+	padding-inline: calc(34px - 18px * var(--ck-tr-join)) calc(24px - 8px * var(--ck-tr-join)); /* جای زبانهٔ آیتم قبلی */
+}
+
+.ck-tr.has-joints .ck-tr__item::after {
+	display: none;
+}
+
+.ck-tr.has-joints :nth-child(3n + 1 of .ck-tr__item:not(.is-main)) .ck-tr__cell {
+	background-color: #f4f6fb;
+}
+
+.ck-tr.has-joints :nth-child(3n + 2 of .ck-tr__item:not(.is-main)) .ck-tr__cell {
+	background-color: #eaf0fd;
+}
+
+.ck-tr.has-joints :nth-child(3n of .ck-tr__item:not(.is-main)) .ck-tr__cell {
+	background-color: #dce6fc;
+}
+
+/* بُریده که شد، هر زمینه هم‌اندازهٔ کل ردیف است و شکلش جایش را می‌گوید */
+.ck-tr.is-cut .ck-tr__item {
+	position: static;
+}
+
+.ck-tr.is-cut .ck-tr__cell {
+	border-radius: 0;
+}
+
+/* پلهٔ زیر این آیتم سمت همین متن بالا می‌آید */
+.ck-tr.is-cut .is-step .ck-tr__value {
+	translate: 0 calc(-7px * var(--ck-tr-join));
 }
 
 .ck-tr .ck-tr__icon {
@@ -217,11 +279,12 @@
 
 /* ---------- ورود پله‌ای ---------- */
 
+/* خود آیتم حرکت نمی‌کند: transform روی آن زمینهٔ بُریده را جابه‌جا می‌کند */
 .ck-tr.is-waiting .ck-tr__item {
 	opacity: 0;
 }
 
-.ck-tr.is-seated .ck-tr__item {
+.ck-tr.is-seated :is(.ck-tr__item > :not(.ck-tr__head), .ck-tr__head > *) {
 	animation: ck-tr-seat 0.75s calc(var(--i) * 110ms) both, ck-tr-show 0.3s calc(var(--i) * 110ms) both;
 }
 
@@ -235,7 +298,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.ck-tr :is(.ck-tr__item, .ck-tr__icon, .ck-tr__button, .ck-tr__button-icon) {
+	.ck-tr :is(.ck-tr__cell, .ck-tr__label, .ck-tr__value, .ck-tr__text, .ck-tr__icon, .ck-tr__button, .ck-tr__button-icon) {
 		animation: none !important;
 		transition: none;
 	}

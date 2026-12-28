@@ -1,0 +1,329 @@
+/**
+ * مطالب بلاگ: فهرستی کنار یک عکس. مطلبِ باز قطعه‌ای آبی است که در عکسش جا افتاده.
+ * --w هر ردیف می‌گوید چقدر باز است (صفر تا یک) و جمعشان همیشه یک است، پس ارتفاع
+ * فهرست ثابت می‌ماند. شکل‌ها را posts.js می‌بُرد؛ بدون آن فهرستی ساده با عکس کوچک است.
+ */
+
+.ck-po {
+	--ck-po-row: 88px;
+	--ck-po-full: 144px;
+	--ck-po-side: 44;
+	--ck-po-slot: 9px;
+	--ck-po-r: 24px;
+	--ck-po-line: var(--ck-line-2);
+	--ck-po-on: #fff;
+	--ck-po-title: var(--ck-ink);
+	--ck-po-meta: var(--ck-t3);
+
+	position: relative;
+	direction: rtl;
+	color: var(--ck-po-title);
+}
+
+.ck-po :is(.ck-po__list, .ck-po__ink) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-po .ck-po__item {
+	margin: 0;
+}
+
+.ck-po a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ck-po .ck-po__item > :is(a, .ck-po__link) {
+	display: block;
+}
+
+.ck-po .ck-po__shot {
+	overflow: hidden;
+}
+
+.ck-po .ck-po__roll {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: linear-gradient(rgb(36 71 198 / 0.055) 1px, transparent 1px) 0 -1px / 100% 24px, linear-gradient(90deg, rgb(36 71 198 / 0.055) 1px, transparent 1px) -1px 0 / 24px 100%, radial-gradient(90% 90% at 40% 30%, #fafbff, #d6e0f9);
+}
+
+.ck-po .ck-po__img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+.ck-po .ck-po__text {
+	position: relative;
+	display: block;
+}
+
+.ck-po .ck-po__title {
+	margin: 0;
+	color: inherit;
+	font-size: 17px;
+	font-weight: 800;
+	line-height: 28px;
+	text-wrap: balance;
+}
+
+.ck-po .ck-po__sum {
+	font-size: 14.5px;
+	line-height: 26px;
+}
+
+.ck-po .ck-po__sum > span {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	text-wrap: balance;
+}
+
+.ck-po .ck-po__meta {
+	display: flex;
+	gap: 10px;
+	color: var(--ck-po-meta);
+	font-size: 13px;
+	line-height: 24px;
+}
+
+.ck-po .ck-po__meta span + span::before {
+	content: "";
+	display: inline-block;
+	width: 1px;
+	height: 11px;
+	margin-inline-end: 10px;
+	background: currentColor;
+	opacity: 0.4;
+}
+
+.ck-po .ck-po__go {
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	color: var(--ck-po-on);
+	font-size: 22px;
+}
+
+/* ---------- قطعهٔ آبی ---------- */
+
+.ck-po .ck-po__part,
+.ck-po .ck-po__part > i,
+.ck-po .ck-po__ink {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.ck-po .ck-po__part {
+	background: linear-gradient(200deg, #7e9bff, #1b36a0);
+}
+
+.ck-po .ck-po__part > i {
+	overflow: hidden;
+	background: linear-gradient(200deg, #3560ee, #2447c6 55%, #1d3aa6);
+}
+
+/* نوری که دنبال ماوس می‌آید */
+.ck-po .ck-po__part > i::before {
+	content: "";
+	position: absolute;
+	top: -260px;
+	left: -260px;
+	width: 520px;
+	height: 520px;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgb(150 178 255 / 0.42), transparent);
+	translate: var(--lx, 80%) var(--ly, 40px);
+	transition: translate 0.45s var(--ck-ease);
+}
+
+.ck-po :is(.ck-po__lit, .ck-po__wave) {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	pointer-events: none;
+}
+
+.ck-po .ck-po__lit path {
+	opacity: 0;
+	stroke: #ffb21a;
+	stroke-dasharray: 0 100;
+	stroke-linecap: round;
+	stroke-width: 3;
+}
+
+.ck-po .ck-po__wave {
+	clip-path: var(--cut);
+}
+
+.ck-po .ck-po__wave path {
+	stroke: var(--ck-brand);
+	stroke-width: 1.5;
+}
+
+.ck-po .ck-po__wave path:first-child {
+	stroke: #fff;
+	stroke-width: 9;
+}
+
+.ck-po:not(.is-ready) :is(.ck-po__part, .ck-po__lit, .ck-po__wave, .ck-po__go) {
+	display: none;
+}
+
+/* ---------- برچسب شناور: دسته و زمان مطالعه ---------- */
+
+.ck-po .ck-po__tag {
+	position: absolute;
+	z-index: 8;
+	bottom: 24px;
+	left: 24px;
+	height: 50px;
+	filter: drop-shadow(0 1px 1px rgb(11 28 77 / 0.16)) drop-shadow(0 14px 16px rgb(11 28 77 / 0.26));
+	pointer-events: none;
+	transition: translate 0.6s var(--ck-ease), scale 0.7s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.32s;
+}
+
+.ck-po .ck-po__tag:not(.is-in) {
+	opacity: 0;
+	scale: 0.5;
+}
+
+.ck-po .ck-po__float {
+	position: relative;
+	height: 100%;
+}
+
+.ck-po .ck-po__float > i {
+	position: absolute;
+	inset: 0;
+}
+
+.ck-po .is-min-bg {
+	background: linear-gradient(#ffc64f, #ffae12);
+}
+
+.ck-po .is-kind-bg {
+	background: linear-gradient(#fff, #f1f5ff);
+}
+
+.ck-po .ck-po__tag .is-text {
+	position: absolute;
+	top: 0;
+	display: flex;
+	align-items: center;
+	height: 100%;
+	color: #0b1c4d;
+	font-size: 14.5px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+.ck-po .ck-po__tag .is-min {
+	left: 16px;
+	gap: 9px;
+}
+
+.ck-po .ck-po__tag .is-kind {
+	right: 16px;
+	gap: 10px;
+}
+
+.ck-po .ck-po__tag b {
+	display: grid;
+	height: 28px;
+	overflow: hidden;
+	font-weight: inherit;
+	line-height: 28px;
+}
+
+.ck-po .ck-po__tag b > u {
+	grid-area: 1 / 1;
+	width: max-content;
+	text-decoration: none;
+}
+
+.ck-po .ck-po__tag .ck-icon {
+	display: block;
+	width: 1em;
+	height: 1em;
+	color: var(--ck-brand);
+	font-size: 26px;
+}
+
+.ck-po .ck-po__clock {
+	width: 24px;
+	height: 24px;
+	fill: none;
+	rotate: -90deg;
+	stroke-width: 3;
+}
+
+.ck-po .ck-po__clock circle {
+	stroke: rgb(11 28 77 / 0.18);
+}
+
+.ck-po .ck-po__clock circle + circle {
+	stroke: #0b1c4d;
+	stroke-dasharray: var(--arc, 0) 100;
+	stroke-linecap: round;
+	transition: stroke-dasharray 0.9s 0.1s var(--ck-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ck-po.is-lit .ck-po__lit path {
+		animation: ck-po-lit 1.1s ease-out;
+	}
+
+	.ck-po .ck-po__tag.is-in .ck-po__float {
+		animation: ck-po-float 3.4s ease-in-out 4 alternate;
+	}
+}
+
+@keyframes ck-po-lit {
+	0% { opacity: 0; stroke-dasharray: 0 100; stroke-dashoffset: -62; }
+	12% { opacity: 1; }
+	55% { stroke-dasharray: 18 82; }
+	100% { opacity: 0; stroke-dasharray: 0 100; stroke-dashoffset: -150; }
+}
+
+@keyframes ck-po-float {
+	from { translate: 0 -3px; }
+	to { translate: 0 4px; }
+}
+
+/* ---------- بدون اسکریپت: فهرست ساده ---------- */
+
+.ck-po:not(.is-ready) .ck-po__item > a {
+	display: grid;
+	grid-template-columns: 104px minmax(0, 1fr);
+	gap: 14px;
+	align-items: center;
+	padding-block: 12px;
+}
+
+.ck-po:not(.is-ready) .ck-po__shot {
+	height: 88px;
+	border-radius: 16px;
+}
+
+.ck-po:not(.is-ready) .ck-po__sum {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-po * {
+		transition: none !important;
+	}
+}

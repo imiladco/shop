@@ -15,7 +15,7 @@
 	font-size: 13px;
 }
 
-.ck-hd :is(.ck-hd__veil, .ck-hd__depot, .ck-hd__pod, .ck-hd__used) {
+.ck-hd :is(.ck-hd__veil, .ck-hd__depot, .ck-hd__pod, .ck-hd__tools, .ck-hd__back) {
 	display: none;
 }
 

@@ -1,0 +1,133 @@
+/* بالاتر از مرز موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-po.is-ready {
+	height: calc(var(--ck-po-row) * (var(--ck-po-n) - 1) + var(--ck-po-full));
+}
+
+.ck-po .ck-po__part { z-index: 5; }
+.ck-po .ck-po__lit { z-index: 6; }
+.ck-po .ck-po__wave { z-index: 4; }
+
+/* همان فهرست به رنگ سفید، بُریده به شکل قطعه: حرف درست همان‌جا که قطعه رویش است سفید می‌شود */
+.ck-po .ck-po__ink {
+	z-index: 7;
+	clip-path: var(--blue);
+	color: var(--ck-po-on);
+}
+
+.ck-po.is-ready .ck-po__text {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--side);
+	height: calc(var(--ck-po-row) + (var(--ck-po-full) - var(--ck-po-row)) * var(--w, 0));
+	padding-inline: 30px 20px;
+}
+
+.ck-po.is-ready .ck-po__text::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	inset-inline: 30px 20px;
+	height: 1px;
+	background: var(--ck-po-line);
+}
+
+.ck-po.is-ready :is(.ck-po__item:last-child, .ck-po__ink) .ck-po__text::after {
+	display: none;
+}
+
+.ck-po.is-ready .ck-po__title {
+	width: max-content;
+	max-width: 84%;
+	transform: scale(calc(1 + 0.18 * var(--w, 0)));
+	transform-origin: 100% 50%;
+}
+
+.ck-po.is-ready .is-still .ck-po__text {
+	color: var(--ck-po-on);
+}
+
+.ck-po .ck-po__ink .ck-po__meta {
+	color: inherit;
+	opacity: 0.85;
+}
+
+/* آنچه ردیف باز پس می‌دهد، روی برچسب نوشته می‌شود */
+.ck-po.has-tag .ck-po__meta {
+	height: calc(24px * (1 - var(--w, 0)));
+	opacity: calc(1 - var(--w, 0) * 2.2);
+	translate: calc(var(--w, 0) * -70px);
+}
+
+.ck-po.is-ready .ck-po__sum {
+	box-sizing: border-box;
+	height: calc((var(--s, 52px) + 10px) * var(--w, 0));
+	padding-top: calc(10px * var(--w, 0));
+	overflow: hidden;
+}
+
+.ck-po .ck-po__sum > span {
+	max-width: 400px;
+}
+
+.ck-po .ck-po__word {
+	--o: calc((var(--w, 0) - 0.3) * 4.4 - var(--k) * 1.9);
+
+	display: inline-block;
+	opacity: clamp(0, var(--o), 1);
+	translate: 0 calc((1 - clamp(0, var(--o), 1)) * 16px);
+}
+
+/* عکس‌ها روی هم‌اند و هیچ‌وقت جابه‌جا نمی‌شوند */
+.ck-po.is-ready .ck-po__shot {
+	position: absolute;
+	inset: 0;
+	clip-path: var(--cut);
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.ck-po .is-under .ck-po__shot {
+	z-index: 1;
+	visibility: visible;
+}
+
+.ck-po .is-top .ck-po__shot {
+	z-index: 2;
+	visibility: visible;
+}
+
+.ck-po .is-at .ck-po__shot {
+	pointer-events: auto;
+}
+
+.ck-po.is-ready .ck-po__roll {
+	width: calc(100% - var(--side) - var(--ck-po-slot));
+	margin-inline-start: auto;
+}
+
+.ck-po .is-top .ck-po__roll {
+	clip-path: var(--open);
+}
+
+.ck-po .ck-po__go {
+	top: calc(var(--mid) - 11px);
+	left: calc(100% - var(--side) - 26px);
+}
+
+.ck-po .ck-po__item:not(.is-at) .ck-po__go,
+.ck-po .ck-po__list .ck-po__go {
+	display: none;
+}
+
+.ck-po.is-ready a:focus-visible {
+	outline: 0;
+}
+
+.ck-po:has(a:focus-visible) .ck-po__ink .is-at .ck-po__title {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 6px;
+}

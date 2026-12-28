@@ -66,6 +66,99 @@
 		return [ part, [ [ 0, 0, o.R ], [ g[ 0 ][ 0 ], 0, o.R * 0.7 ], g[ 7 ], g[ 6 ], g[ 5 ], g[ 4 ], [ g[ 3 ][ 0 ], o.H, o.R * 0.7 ], [ 0, o.H, o.R ] ] ];
 	}
 
+	/** شکلی که خوابیده حساب شده، ایستاده: زبانه رو به پایین */
+	function stand( pts, H ) {
+		return pts.map( function ( p ) {
+			return [ p[ 1 ], H - p[ 0 ] ].concat( p.slice( 2 ) );
+		} );
+	}
+
+	/** همان، ولی زبانه رو به بالا */
+	function lie( pts ) {
+		return pts.map( function ( p ) {
+			return [ p[ 1 ], p[ 0 ] ].concat( p.slice( 2 ) );
+		} ).reverse();
+	}
+
+	function mirror( pts, W ) {
+		return pts.map( function ( p ) {
+			return [ W - p[ 0 ] ].concat( p.slice( 1 ) );
+		} ).reverse();
+	}
+
+	/** زبانه‌ها، از ریشه تا ریشه روی خط x و دور مرکز c؛ k بزرگ‌نمایی */
+	var tongues = {
+		nose: function ( x, c, k ) {
+			return [ [ x, c + 58 * k, 10 * k, 1 ], [ x - 30 * k, c + 29 * k, 9 * k ], [ x - 30 * k, c - 29 * k, 9 * k ], [ x, c - 58 * k, 10 * k, 1 ] ];
+		},
+		boss: function ( x, c, k ) {
+			return [ [ x, c + 64 * k, 18 * k, 1 ], [ x - 78 * k, c + 64 * k, 63 * k ], [ x - 78 * k, c - 64 * k, 63 * k ], [ x, c - 64 * k, 18 * k, 1 ] ];
+		},
+		pin: function ( x, c, k ) {
+			return [ [ x, c + 13 * k, 4, 1 ], [ x - 17 * k, c + 13 * k, 12.5 * k ], [ x - 17 * k, c - 13 * k, 12.5 * k ], [ x, c - 13 * k, 4, 1 ] ];
+		},
+		tail: function ( x, c, k ) {
+			return [ [ x, c + 13 * k, 6 * k, 1 ], [ x - 17 * k, c + 19 * k, 6 * k ], [ x - 17 * k, c - 19 * k, 6 * k ], [ x, c - 13 * k, 6 * k, 1 ] ];
+		},
+	};
+
+	/** یک صفحهٔ W×H که از x دو تکه می‌شود: [ قطعهٔ راست با زبانه، صفحهٔ چپ با جای آن ] */
+	function split( W, H, x, tongue, R, gap ) {
+		var part = [ [ x, 0, R ], [ W, 0, R ], [ W, H, R ], [ x, H, R ] ].concat( tongue ), g = grow( part, gap );
+		return [ part, [ [ 0, 0, R ], [ g[ 0 ][ 0 ], 0, R * 0.7 ], g[ 7 ], g[ 6 ], g[ 5 ], g[ 4 ], [ g[ 3 ][ 0 ], H, R * 0.7 ], [ 0, H, R ] ] ];
+	}
+
+	/** آیا چیدمان موبایل برقرار است؟ مرزش را استایل موبایلِ ویجت می‌گوید، نه عدد ثابت */
+	function small( el ) {
+		return getComputedStyle( el ).getPropertyValue( '--ck-small' ).trim() === '1';
+	}
+
+	/** متغیر عددی CSS */
+	function num( el, name, fallback ) {
+		var value = parseFloat( getComputedStyle( el ).getPropertyValue( name ) );
+		return isFinite( value ) ? value : fallback;
+	}
+
+	/** حالا، بعد از رسیدن فونت، و با هر تغییر اندازه؛ خروجی = ناظر، برای قطع کردن */
+	function seat( el, fn ) {
+		var ro = window.ResizeObserver ? new window.ResizeObserver( function () {
+			requestAnimationFrame( fn );
+		} ) : null;
+		fn();
+		if ( ro ) {
+			ro.observe( el );
+		}
+		if ( document.fonts && document.fonts.ready ) {
+			document.fonts.ready.then( fn );
+		}
+		return ro;
+	}
+
+	/** راه‌اندازی ویجت: صفحهٔ عادی و ویرایشگر المنتور؛ make( el ) برای هر المان یک بار */
+	function widget( name, selector, make ) {
+		function init( root ) {
+			( root || document ).querySelectorAll( selector ).forEach( function ( el ) {
+				if ( ! el.ckReady ) {
+					el.ckReady = true;
+					make( el );
+				}
+			} );
+		}
+		window.addEventListener( 'elementor/frontend/init', function () {
+			window.elementorFrontend.hooks.addAction( 'frontend/element_ready/cnckaran-' + name + '.default', function ( $scope ) {
+				init( $scope[ 0 ] );
+			} );
+		} );
+		if ( document.readyState === 'loading' ) {
+			document.addEventListener( 'DOMContentLoaded', function () {
+				init();
+			} );
+		} else {
+			init();
+		}
+		return { init: init };
+	}
+
 	/** خط‌های موازی دور قطعه که دورتر کم‌رنگ‌تر می‌شوند */
 	function rings( part, gap, step, count, strength ) {
 		var html = '';
@@ -118,5 +211,5 @@
 		} );
 	}
 
-	window.cnckaranShape = { path: path, clip: clip, grow: grow, sideKey: sideKey, rings: rings, spark: spark, media: media, trace: trace, light: light };
+	window.cnckaranShape = { path: path, clip: clip, grow: grow, sideKey: sideKey, rings: rings, spark: spark, media: media, trace: trace, light: light, stand: stand, lie: lie, mirror: mirror, tongues: tongues, split: split, small: small, num: num, seat: seat, widget: widget };
 }() );

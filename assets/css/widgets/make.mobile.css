@@ -1,0 +1,102 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-ma {
+	--ck-small: 1;
+	--ck-ma-r: 22px;
+	--ck-ma-slot: 7.5px;
+
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ck-ma:not(.is-ready, .is-alone) .ck-ma__part {
+	display: none;
+}
+
+.ck-ma .ck-ma__say {
+	padding: 32px 32px 30px;
+}
+
+/* ردیف‌های پایین همین کار را می‌کنند */
+.ck-ma .ck-ma__button.is-wide {
+	display: none;
+}
+
+.ck-ma .ck-ma__rows {
+	margin: 66px 16px 16px;
+}
+
+@media (max-width: 640px) {
+	.ck-ma .ck-ma__say {
+		padding: 26px 20px 20px;
+	}
+
+	.ck-ma .ck-ma__button {
+		flex: 1 1 100%;
+	}
+
+	.ck-ma .ck-ma__rows {
+		margin: 64px 10px 10px;
+	}
+
+	.ck-ma .ck-ma__row {
+		grid-template-columns: 84px minmax(0, 1fr) 44px;
+		gap: 12px;
+		padding-inline-end: 10px;
+	}
+
+	.ck-ma .ck-ma__go {
+		justify-content: center;
+		height: 44px;
+		padding: 0;
+		background-color: var(--ck-brand);
+		color: #fff;
+	}
+
+	/* فقط پیکان؛ متنش برای صفحه‌خوان می‌ماند */
+	.ck-ma .ck-ma__go > span:first-child {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.ck-ma .ck-ma__go-icon {
+		font-size: 20px;
+	}
+
+	.ck-ma .ck-ma__row b {
+		font-size: 16px;
+		line-height: 26px;
+	}
+
+	.ck-ma .ck-ma__row small {
+		font-size: 13.5px;
+		line-height: 22px;
+	}
+
+	.ck-ma .ck-ma__art {
+		width: 84px;
+		height: 68px;
+	}
+}
+
+@media (max-width: 349px) {
+	.ck-ma .ck-ma__row {
+		grid-template-columns: 72px minmax(0, 1fr) 40px;
+		gap: 10px;
+	}
+
+	.ck-ma .ck-ma__row b {
+		font-size: 15px;
+	}
+
+	.ck-ma .ck-ma__row small {
+		font-size: 12px;
+	}
+
+	.ck-ma .ck-ma__art {
+		width: 72px;
+		height: 60px;
+	}
+}

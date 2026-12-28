@@ -12,8 +12,10 @@ const source = ( name ) => readFileSync( root + 'assets/js/' + name + '.js', 'ut
 const widget = ( name, settings = {}, children = [] ) => execFileSync( 'php', [ root + 'tests/js/widget-fixture.php', name, JSON.stringify( settings ), JSON.stringify( children ) ], { encoding: 'utf8' } );
 const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 
+const demo = ( name, settings ) => { process.env.DEMO = '1'; try { return widget( name, settings ); } finally { delete process.env.DEMO; } };
+
 /** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
-const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only', url: 'https://shop.test/' } ).window;
@@ -182,13 +184,83 @@ const tests = {
 
 	'brands: a tile waits only for its own logo'() {
 		const html = widget( 'Brands\\Brands', { brands: [ { brand_name: 'A', brand_image: { id: 1, url: 'x' } }, { brand_name: 'B' } ] } );
-		const t = page( html, [] );
+		const t = page( html, [ 'shape' ] );
 		Object.defineProperty( t.w.HTMLImageElement.prototype, 'complete', { get: () => false } );
 		t.w.eval( source( 'widgets/brands' ) );
 		start( t.w );
 		assert.deepEqual( t.all( '.ck-br__item' ).map( ( e ) => e.classList.contains( 'is-loading' ) ), [ true, false ] );
 		t.q( 'img' ).dispatchEvent( new t.w.Event( 'error' ) );
 		assert.equal( t.all( '.is-loading' ).length, 0, 'a broken logo does not shimmer forever' );
+	},
+
+	'brands: a tile opens its parts, again or Escape closes them'() {
+		const html = demo( 'Brands\\Brands', { brands: [ { brand_name: 'Mazak', brand_link: { url: 'https://shop.test/mazak' } }, { brand_name: 'EMAG' } ], fits_max: 1 } );
+		const { w, q, all } = page( html, [ 'shape', 'widgets/brands' ], { reduced: true } );
+		const [ mazak, emag ] = all( '.ck-br__tile' ), click = ( e, o = {} ) => { const ev = new w.MouseEvent( 'click', { bubbles: true, cancelable: true, ...o } ); e.dispatchEvent( ev ); return ev.defaultPrevented; };
+		const open = () => q( '.ck-br__fits' ).classList.contains( 'is-in' );
+		assert.ok( click( mazak ) && open() );
+		assert.equal( all( '.ck-br__parts li' ).length, 1 );
+		assert.ok( ! q( '.ck-br__all' ).hidden, 'two parts, one shown' );
+		assert.equal( q( '.ck-br__ask' ).dataset.want, 'قطعه برای Mazak' );
+		assert.equal( mazak.getAttribute( 'aria-expanded' ), 'true' );
+		click( emag );
+		assert.ok( open() && ! all( '.ck-br__parts li' ).length && q( '.ck-br__all' ).hidden );
+		assert.equal( mazak.getAttribute( 'aria-expanded' ), 'false' );
+		click( emag );
+		assert.ok( ! open() );
+		click( mazak );
+		mazak.dispatchEvent( new w.KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true } ) );
+		assert.ok( ! open() && w.document.activeElement === mazak );
+	},
+
+	'stock: a country brings its parts to the front'() {
+		const { w, q, all } = page( demo( 'Stock\\Stock', { posts_per_page: 2 } ), [ 'shape', 'widgets/stock' ], { reduced: true } );
+		const land = () => all( '.ck-lt__item' ).map( ( li ) => li.dataset.land + ( li.classList.contains( 'is-off' ) ? '-' : '' ) + ( li.classList.contains( 'is-extra' ) ? '+' : '' ) );
+		w.HTMLElement.prototype.scrollTo = () => {};
+		q( '.ck-lt' ).ckReady || w.cnckaranStock.init();
+		assert.ok( q( '.ck-lt' ).classList.contains( 'is-ready' ) );
+		assert.ok( ! /NaN/.test( q( '.ck-lt__bed' ).getAttribute( 'style' ) ) );
+		assert.deepEqual( land(), [ 'ژاپن', 'آلمان', 'ژاپن+' ] );
+		q( '[data-from="آلمان"]' ).click();
+		assert.deepEqual( land(), [ 'آلمان', 'ژاپن-', 'ژاپن-+' ] );
+		assert.equal( all( '.ck-lt__from [aria-pressed=true]' ).length, 1 );
+		q( '[data-from="ژاپن"]' ).click();
+		assert.equal( land().slice( 0, 2 ).join(), 'ژاپن,ژاپن', 'the waiting one comes in' );
+	},
+
+	'make and trust: cut to fit, no NaN'() {
+		for ( const [ name, script ] of [ [ 'Make\\Make', 'make' ], [ 'Trust\\Trust', 'trust' ] ] ) {
+			const t = page( widget( name, {} ), [ 'shape', 'widgets/' + script ] );
+			const cells = t.all( '.ck-ma__part, .ck-ma__plate, .ck-tr__cell' );
+			assert.ok( cells.length > 1 );
+			assert.ok( t.q( '.ck-ma.is-ready, .ck-tr.is-cut' ) );
+			cells.forEach( ( e ) => assert.ok( ! /NaN|Infinity/.test( e.getAttribute( 'style' ) || '' ) ) );
+		}
+	},
+
+	async 'posts: focus opens a post, its category and time follow'() {
+		const { w, q, all } = page( demo( 'Posts\\Posts', {} ), [ 'shape', 'widgets/posts' ], { reduced: true } );
+		assert.equal( q( '.ck-po__float .is-min b' ).textContent, '۱' );
+		assert.ok( q( '.ck-po__ink' ).inert && ! q( '.ck-po__ink a[href]' ), 'the white copy is only for the eye' );
+		all( '.ck-po__list .ck-po__item' )[ 1 ].querySelector( 'a' ).dispatchEvent( new w.FocusEvent( 'focusin', { bubbles: true } ) );
+		assert.deepEqual( all( '.ck-po__list .ck-po__item' ).map( ( e ) => e.classList.contains( 'is-at' ) ), [ false, true ] );
+		assert.equal( q( '.ck-po__float .is-min b' ).textContent, '۵' );
+		assert.ok( ! /NaN/.test( q( '.ck-po' ).getAttribute( 'style' ) ) );
+	},
+
+	async 'site header: the search grows over the row on phones'() {
+		const { w, q } = page( widget( 'Site_Header\\Site_Header', {} ), [ 'shape', 'widgets/site-header' ], { reduced: true, small: true } );
+		const row = q( '.ck-hd__row' ), on = () => row.classList.contains( 'is-find' );
+		q( '.ck-hd__find' ).click();
+		assert.ok( on() && w.document.activeElement === q( '.ck-hd__q' ) );
+		q( '.ck-hd__back' ).click();
+		assert.ok( ! on() && w.document.activeElement === q( '.ck-hd__find' ) );
+		assert.equal( q( '.ck-hd__find' ).getAttribute( 'aria-expanded' ), 'false' );
+		q( '.ck-hd__find' ).click();
+		w.document.body.click();
+		assert.ok( ! on(), 'outside closes it' );
+		q( '.ck-hd__menu' ).click();
+		assert.ok( q( '.ck-hd__depot' ).classList.contains( 'is-in' ) );
 	},
 
 	async 'site header: panel, search, dock and call form'() {

@@ -77,11 +77,11 @@ final class Renderer {
 		return $this->c->items ? '<button type="button" class="ck-hd__recall" aria-label="' . esc_attr( $this->c->all_text ) . '" aria-expanded="false" aria-controls="' . $this->id . '-store">' . self::icon( 'nav-hall' ) . self::icon( 'chevron-down', 'ck-hd__chev' ) . '</button>' : '';
 	}
 
-	/** @param array<int,array{text:string,attrs:array}> $links */
+	/** @param array<int,array{text:string,attrs:array,icon:string}> $links */
 	private function pages( array $links, string $class ): string {
 		$html = '';
 		foreach ( $links as $link ) {
-			$html .= '<a' . self::href( $link['attrs'] ) . '>' . esc_html( $link['text'] ) . '</a>';
+			$html .= '<a' . self::href( $link['attrs'] ) . '>' . $link['icon'] . ( '' !== $link['icon'] ? '<span>' . esc_html( $link['text'] ) . '</span>' : esc_html( $link['text'] ) ) . '</a>';
 		}
 
 		return '' !== $html ? '<nav class="' . $class . '" aria-label="' . esc_attr__( 'صفحه‌های سایت', 'cnckaran-core' ) . '">' . $html . '</nav>' : '';
@@ -93,19 +93,29 @@ final class Renderer {
 		}
 		$list = $this->id . '-sugg';
 
-		return '<form class="ck-hd__search" role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get">'
+		return '<form class="ck-hd__search" id="' . $this->id . '-search" role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get">'
 			. '<input type="search" name="s" class="ck-hd__q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="' . $list . '" aria-label="' . esc_attr__( 'جستجوی محصول', 'cnckaran-core' ) . '" placeholder="' . esc_attr( '' !== $this->c->placeholder ? $this->c->placeholder : ' ' ) . '" autocomplete="off">'
 			. '<input type="hidden" name="post_type" value="product">'
 			. '<button type="submit" class="ck-hd__go" aria-label="' . esc_attr__( 'جستجو', 'cnckaran-core' ) . '">' . self::icon( 'search' ) . '</button>'
 			. '<kbd class="ck-hd__kbd" aria-hidden="true">/</kbd>'
 			. '<button type="button" class="ck-hd__wipe" aria-label="' . esc_attr__( 'پاک کردن جستجو', 'cnckaran-core' ) . '">' . self::icon( 'close' ) . '</button>'
+			. '<button type="button" class="ck-hd__back" aria-label="' . esc_attr__( 'بستن جستجو', 'cnckaran-core' ) . '">' . self::icon( 'chevron-right' ) . '</button>'
 			. '<div class="ck-hd__sugg" id="' . $list . '" role="listbox" aria-label="' . esc_attr__( 'پیشنهادهای جستجو', 'cnckaran-core' ) . '"></div></form>';
 	}
 
 	private function end(): string {
-		$html = $this->button( 'call', 'ck-hd__call' ) . $this->button( 'used', 'ck-hd__used' );
+		$html = $this->button( 'call', 'ck-hd__call' ) . $this->tools();
 
 		return '' !== $html ? '<div class="ck-hd__end">' . $html . '</div>' : '';
+	}
+
+	/** موبایل: منو و جستجو، دو تکهٔ جاافتاده در هم؛ جستجو تا زده نشود فقط همین آیکون است */
+	private function tools(): string {
+		$menu = $this->c->dock && $this->c->items;
+		$html = ( $menu ? '<button type="button" class="ck-hd__menu" aria-label="' . esc_attr__( 'منو و انبار', 'cnckaran-core' ) . '" aria-expanded="false" aria-controls="' . $this->id . '-depot"><i></i></button>' : '' )
+			. ( $this->c->search ? '<button type="button" class="ck-hd__find" aria-label="' . esc_attr__( 'جستجو', 'cnckaran-core' ) . '" aria-expanded="false" aria-controls="' . $this->id . '-search">' . self::icon( 'search' ) . '</button>' : '' );
+
+		return '' !== $html ? '<div class="ck-hd__tools' . ( $menu && $this->c->search ? ' is-pair' : '' ) . '">' . $html . '</div>' : '';
 	}
 
 	private function button( string $key, string $class ): string {

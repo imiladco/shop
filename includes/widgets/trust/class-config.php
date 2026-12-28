@@ -17,10 +17,14 @@ final class Config {
 	/** @var bool ورود پله‌ای هنگام رسیدن به دید */
 	public $entrance = true;
 
+	/** @var bool قاب‌ها در هم قفل شوند */
+	public $joints = true;
+
 	public static function from_settings( array $s ): self {
 		$c            = new self();
 		$c->title_tag = in_array( $s['title_tag'] ?? '', [ 'h2', 'h3', 'h4', 'h5', 'h6', 'div' ], true ) ? $s['title_tag'] : 'h3';
 		$c->entrance  = 'yes' === ( $s['entrance'] ?? 'yes' );
+		$c->joints    = 'yes' === ( $s['joints'] ?? 'yes' );
 
 		foreach ( (array) ( $s['items'] ?? [] ) as $item ) {
 			if ( ! is_array( $item ) ) {

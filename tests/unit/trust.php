@@ -7,6 +7,10 @@ test( 'trust: design defaults', function () {
 	T::eq( 1, substr_count( $html, 'is-main' ) );
 	T::contains( 'پست پیشتاز', $html );
 	T::contains( 'تماس با پشتیبانی', $html );
+	T::eq( 4, substr_count( $html, '<i class="ck-tr__cell">' ) );
+	T::contains( 'is-step" style="--i:2"', $html, 'the step is above the main item' );
+	T::contains( 'has-joints" data-ck-tr data-entrance', $html );
+	T::not_contains( 'has-joints', widget_html( Trust::class, [ 'joints' => '' ] ) );
 } );
 
 test( 'trust: button link, empty rows, escaping, controls', function () {

@@ -86,7 +86,7 @@ final class Card {
 		return $product->is_type( 'variable' ) && method_exists( $product, 'get_variation_price' ) ? $product->get_variation_price( 'min' ) : $product->get_price();
 	}
 
-	private function image( \WC_Product $product, string $name ): string {
+	public function image( \WC_Product $product, string $name ): string {
 		$size = sanitize_key( (string) ( $this->s['image_size'] ?? '' ) ) ?: 'woocommerce_thumbnail';
 		$id   = (int) $product->get_image_id();
 		$id   = $id ? $id : absint( $this->s['image_blank']['id'] ?? 0 );
@@ -116,7 +116,7 @@ final class Card {
 		return '' !== $text ? '<span class="ck-card__badge">' . esc_html( $text ) . '</span>' : '';
 	}
 
-	private function price( \WC_Product $product, string $mode ): string {
+	public function price( \WC_Product $product, string $mode ): string {
 		if ( 'buy' !== $mode ) {
 			$note = 'ask' === $mode ? $this->text( 'ask_note', __( 'قیمت روز', 'cnckaran-core' ) ) : $this->text( 'out_note', __( 'ناموجود', 'cnckaran-core' ) );
 
@@ -178,7 +178,7 @@ final class Card {
 	}
 
 	/** جای‌نگهدارهای لینک استعلام؛ مقدارها برای نشستن در متن پیام کدگذاری می‌شوند */
-	private static function fill( string $href, \WC_Product $product, string $url, string $name ): string {
+	public static function fill( string $href, \WC_Product $product, string $url, string $name ): string {
 		return strtr( $href, [
 			'{name}' => rawurlencode( $name ),
 			'{sku}'  => rawurlencode( (string) $product->get_sku() ),

@@ -60,19 +60,24 @@ trait Content_Controls {
 		$this->add_control( $prefix, [ 'label' => esc_html__( 'انتخاب آیکون', 'cnckaran-core' ), 'type' => Controls_Manager::ICONS, 'skin' => 'inline', 'condition' => [ $prefix . '_type' => 'custom' ] ] );
 	}
 
-	/** @param array<int,string> $defaults متن‌های آماده */
-	private function link_list( string $id, string $label, string $prefix, array $defaults ): void {
+	/** @param array<int|string,string> $defaults متن‌های آماده؛ با $icon، کلید هرکدام آیکون آن است */
+	private function link_list( string $id, string $label, string $prefix, array $defaults, bool $icon = false ): void {
 		$row = new Repeater();
 		$row->add_control( $prefix . '_text', [ 'label' => esc_html__( 'متن', 'cnckaran-core' ), 'type' => Controls_Manager::TEXT, 'default' => esc_html__( 'لینک تازه', 'cnckaran-core' ), 'dynamic' => [ 'active' => true ], 'label_block' => true ] );
 		$row->add_control( $prefix . '_link', [ 'label' => esc_html__( 'لینک', 'cnckaran-core' ), 'type' => Controls_Manager::URL, 'dynamic' => [ 'active' => true ] ] );
+		if ( $icon ) {
+			$this->item_icon_controls( $row, $prefix . '_icon', esc_html__( 'آیکون', 'cnckaran-core' ), 'read' );
+		}
+		$rows = [];
+		foreach ( $defaults as $design => $text ) {
+			$rows[] = [ $prefix . '_text' => $text ] + ( $icon ? [ $prefix . '_icon_type' => 'design', $prefix . '_icon_design' => $design ] : [] );
+		}
 		$this->add_control( $id, [
 			'label'       => $label,
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $row->get_controls(),
 			'title_field' => '{{{ ' . $prefix . '_text }}}',
-			'default'     => array_map( static function ( $text ) use ( $prefix ) {
-				return [ $prefix . '_text' => $text ];
-			}, $defaults ),
+			'default'     => $rows,
 		] );
 	}
 
@@ -124,10 +129,6 @@ trait Content_Controls {
 		$this->text_control( 'call_text', esc_html__( 'متن', 'cnckaran-core' ), esc_html__( 'استعلام قیمت', 'cnckaran-core' ) );
 		$this->link_control( 'call_link' );
 		$this->button_icon_controls( 'call_icon', 'nav-tag' );
-		$this->kit_heading( 'heading_used', esc_html__( 'دکمهٔ کنار لوگو (موبایل)', 'cnckaran-core' ) );
-		$this->text_control( 'used_text', esc_html__( 'متن', 'cnckaran-core' ), esc_html__( 'استوک وارداتی', 'cnckaran-core' ) );
-		$this->link_control( 'used_link' );
-		$this->button_icon_controls( 'used_icon', 'nav-globe' );
 		$this->end_controls_section();
 	}
 
@@ -173,7 +174,7 @@ trait Content_Controls {
 		}
 		$this->add_control( 'few', [ 'label' => esc_html__( 'نمایش جمع از این تعداد به بالا', 'cnckaran-core' ), 'type' => Controls_Manager::NUMBER, 'default' => 10, 'min' => 0, 'description' => esc_html__( 'کمتر از این، به‌جای عدد «همهٔ قطعات» نوشته می‌شود.', 'cnckaran-core' ) ] );
 		$this->add_control( 'stock_photo', [ 'label' => esc_html__( 'عکس پنل', 'cnckaran-core' ), 'type' => Controls_Manager::MEDIA ] );
-		$this->link_list( 'depot_pages', esc_html__( 'لینک‌های پایین انبار (موبایل)', 'cnckaran-core' ), 'depot_page', [ esc_html__( 'پیگیری سفارش', 'cnckaran-core' ), esc_html__( 'دربارهٔ ما', 'cnckaran-core' ), esc_html__( 'بلاگ', 'cnckaran-core' ) ] );
+		$this->link_list( 'depot_pages', esc_html__( 'لینک‌های پایین انبار (موبایل)', 'cnckaran-core' ), 'depot_page', [ 'truck' => esc_html__( 'پیگیری سفارش', 'cnckaran-core' ), 'read' => esc_html__( 'بلاگ', 'cnckaran-core' ), 'logo' => esc_html__( 'دربارهٔ ما', 'cnckaran-core' ) ], true );
 		$this->end_controls_section();
 	}
 

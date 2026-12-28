@@ -18,7 +18,7 @@
 	const en = ( v ) => String( v ).replace( /[۰-۹]/g, ( d ) => FA.indexOf( d ) ).replace( /[٠-٩]/g, ( d ) => '٠١٢٣٤٥٦٧٨٩'.indexOf( d ) );
 	const safe = ( t ) => String( t ).replace( /[&<>"']/g, ( c ) => '&#' + c.charCodeAt( 0 ) + ';' );
 	/** مفصل افقی که خوابانده شده: زبانه رو به بالا */
-	const lie = ( pts ) => pts.map( ( [ x, y, ...more ] ) => [ y, x, ...more ] ).reverse();
+	const lie = S.lie;
 	/** گفتگوی واتساپ با متن آماده */
 	const link = ( chat, text ) => chat + ( chat.indexOf( '?' ) < 0 ? '?' : '&' ) + 'text=' + encodeURIComponent( text );
 
@@ -457,9 +457,31 @@
 			this.form = form;
 			this.q = form.querySelector( '.ck-hd__q' );
 			this.list = form.querySelector( '.ck-hd__sugg' );
+			this.finder = hd.el.querySelector( '.ck-hd__find' );
 			this.cache = new Map();
 			this.sel = -1;
 			this.listen();
+		}
+
+		/** روی گوشی، جستجو از دکمه‌اش روی لوگو باز می‌شود */
+		reveal( on, back ) {
+			const row = this.form.parentElement;
+			if ( ! this.finder || on === row.classList.contains( 'is-find' ) ) {
+				return;
+			}
+			row.classList.toggle( 'is-find', on );
+			this.finder.setAttribute( 'aria-expanded', on );
+			if ( on ) {
+				this.q.focus( { preventScroll: true } );
+				this.q.select();
+				return;
+			}
+			this.close();
+			if ( back ) {
+				this.finder.focus( { preventScroll: true } );
+			} else if ( this.form.contains( document.activeElement ) ) {
+				document.activeElement.blur(); // وگرنه صفحه‌کلید روی خانهٔ پنهان باز می‌ماند
+			}
 		}
 
 		/** سه جستجوی آخر، فقط در مرورگر خود کاربر */
@@ -582,19 +604,28 @@
 					q.focus();
 				}
 			} );
+			if ( this.finder ) {
+				on( this.finder, 'click', () => this.reveal( true ) );
+				on( form.querySelector( '.ck-hd__back' ), 'click', () => this.reveal( false, true ) );
+			}
 			on( document, 'click', ( e ) => {
-				if ( e.target.isConnected && ! form.contains( e.target ) ) {
+				if ( e.target.isConnected && ! form.contains( e.target ) && ! ( this.finder && this.finder.contains( e.target ) ) ) {
 					this.close();
+					this.reveal( false );
 				}
 			} );
 			on( form, 'focusout', ( e ) => {
 				if ( e.relatedTarget && ! form.contains( e.relatedTarget ) ) {
 					this.close();
+					this.reveal( false );
 				}
 			} );
 			on( document, 'keydown', ( e ) => {
-				if ( e.key === 'Escape' && list.innerHTML ) {
-					this.close();
+				if ( e.key === 'Escape' ) {
+					if ( list.innerHTML ) {
+						this.close();
+					}
+					this.reveal( false, true );
 				}
 				if ( e.key === '/' && hd.wide && ! e.ctrlKey && ! e.metaKey && ! e.target.closest( 'input,textarea,select,[contenteditable]' ) ) {
 					e.preventDefault();
@@ -616,6 +647,7 @@
 			this.depot = q( '.ck-hd__depot' );
 			this.hail = q( '.ck-hd__hail' );
 			this.amber = q( '.ck-hd__amber' );
+			this.menu = q( '.ck-hd__menu' );
 			this.stops = [ ...hd.el.querySelectorAll( '.ck-hd__stop' ) ];
 			this.home = hd.data.pod;
 			this.at = '';
@@ -655,6 +687,9 @@
 			}
 			this.at = name;
 			this.heed( !! name );
+			if ( this.menu ) {
+				this.menu.setAttribute( 'aria-expanded', name === 'stock' );
+			}
 			this.hd.dialogs.forEach( ( d ) => d.stop !== name && d.shut() );
 			if ( this.depot ) {
 				const box = this.stop( 'stock' ) && this.stop( 'stock' ).getBoundingClientRect(), d = this.depot;
@@ -693,9 +728,9 @@
 			return innerHeight < 480;
 		}
 
-		/** بستن با Escape یا دکمهٔ برگشت؛ فوکوس به همان خانه برمی‌گردد */
+		/** بستن با Escape یا دکمهٔ برگشت؛ فوکوس به همان دکمه‌ای که بازش کرد برمی‌گردد */
 		leave() {
-			const was = this.at === 'make' ? this.amber : this.stop( this.at );
+			const was = this.at === 'make' ? this.amber : this.at === 'stock' && this.byMenu ? this.menu : this.stop( this.at );
 			this.open( '' );
 			if ( was ) {
 				was.focus( { preventScroll: true } );
@@ -852,6 +887,20 @@
 			}
 		}
 
+		/** پنل با صفحه‌کلید باز شده؛ ادامهٔ راه داخل آن است */
+		enter( ev ) {
+			const name = this.at, box = ev.detail ? null : { stock: this.depot, tel: this.hail }[ name ];
+			const go = ( left ) => { // ترنزیشن قالب، دیدنی شدن دکمه‌ها را چند فریم عقب می‌اندازد
+				box.querySelector( 'a, button[type=button]' ).focus( { preventScroll: true } );
+				if ( left && this.at === name && ! box.contains( document.activeElement ) ) {
+					requestAnimationFrame( () => go( left - 1 ) );
+				}
+			};
+			if ( box ) {
+				go( 40 );
+			}
+		}
+
 		/** در صفحهٔ اصلی، «خانه» به بالای صفحه می‌برد */
 		top() {
 			this.open( '' );
@@ -879,17 +928,9 @@
 			this.stops.forEach( ( e ) => on( e, 'click', ( ev ) => {
 				const name = e.dataset.pod;
 				if ( name === 'stock' || name === 'tel' || ( name === 'quote' && hd.quote ) ) {
+					this.byMenu = false;
 					this.pick( name );
-					const box = ev.detail ? null : { stock: depot, tel: this.hail }[ this.at ];
-					if ( box ) { // با صفحه‌کلید باز شده؛ ادامهٔ راه داخل پنل است
-						const go = ( left ) => { // ترنزیشن قالب، دیدنی شدن دکمه‌ها را چند فریم عقب می‌اندازد
-							box.querySelector( 'a, button[type=button]' ).focus( { preventScroll: true } );
-							if ( left && this.at === name && ! box.contains( document.activeElement ) ) {
-								requestAnimationFrame( () => go( left - 1 ) );
-							}
-						};
-						go( 40 );
-					}
+					this.enter( ev );
 				} else if ( name === 'home' && hd.data.pod === 'home' ) {
 					ev.preventDefault();
 					this.top();
@@ -908,15 +949,17 @@
 					}
 				} );
 			}
+			if ( this.menu ) {
+				on( this.menu, 'click', ( ev ) => {
+					this.byMenu = true;
+					this.open( 'stock' );
+					this.enter( ev );
+				} );
+			}
 			on( veil, 'click', () => this.open( '' ) );
 			[ depot, this.hail ].filter( Boolean ).forEach( ( e ) => this.pull( e, () => this.open( '' ) ) );
 			if ( depot ) {
-				on( depot.querySelector( '.ck-hd__close' ), 'click', () => {
-					this.open( '' );
-					if ( this.stop( 'stock' ) ) {
-						this.stop( 'stock' ).focus( { preventScroll: true } );
-					}
-				} );
+				on( depot.querySelector( '.ck-hd__close' ), 'click', () => this.leave() );
 				on( depot, 'change', () => this.tally() );
 				on( depot, 'click', ( e ) => {
 					if ( e.target.closest( 'a' ) ) {
@@ -1087,7 +1130,6 @@
 		}
 
 		fit() {
-			const row = this.search && this.search.form;
 			if ( this.wide !== this.was ) {
 				this.dialogs.forEach( ( d ) => d.close() ); // آن سوی مرز، پنجره شکل دیگری دارد
 			}
@@ -1096,10 +1138,6 @@
 				// نوار و هر فاصله‌ای که بالای هدر در قالب هست، بیرون می‌ماند
 				const above = this.el.getBoundingClientRect().top - this.holder.getBoundingClientRect().top + ( this.band ? this.band.offsetHeight : 0 );
 				this.holder.style.setProperty( '--ck-hd-top', -Math.round( above ) + 'px' );
-			}
-			if ( row && ! this.wide ) {
-				const lift = row.getBoundingClientRect().top - this.top.getBoundingClientRect().top - 12;
-				this.el.style.setProperty( '--ck-hd-lift', Math.max( 0, Math.round( lift ) ) + 'px' );
 			}
 			if ( this.wide ) {
 				if ( this.dock && this.dock.at ) {

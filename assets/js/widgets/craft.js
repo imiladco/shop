@@ -29,7 +29,7 @@
 			this.files = [];
 			this.shown = null;
 			this.listen();
-			this.opens( 'a[href="#craft"], .ck-bt__box[href$="#make"]', '.ck-hd__make', () => this.open() );
+			this.opens( 'a[href="#craft"], .ck-bt__box[href$="#make"]', '.ck-hd__make', ( a ) => this.open( a.dataset.start ) );
 			this.write();
 		}
 
@@ -192,10 +192,11 @@
 			super.seat();
 		}
 
-		open() {
+		/** @param {string} [start] چه چیزی دارد: file | photo | text؛ با فایل، صفحه‌کلید گوشی بی‌خود باز نشود */
+		open( start ) {
 			this.rise();
 			this.write();
-			this.focus( this.text );
+			this.focus( /file|photo/.test( start || '' ) ? this.file : this.text );
 		}
 
 		/** نقشه یا عکس بیشتر وقت‌ها روی گوشی است؛ کد پیام‌رسان روی کاغذ می‌آید تا همان‌جا باز شود */

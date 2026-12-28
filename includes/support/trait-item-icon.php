@@ -14,8 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 trait Item_Icon {
 
-	/** @param array<string,string> $designs خالی = همهٔ آیکون‌های طرح */
-	private function item_icon_controls( Repeater $repeater, string $prefix, string $label, string $default, array $condition = [], array $designs = [] ): void {
+	/**
+	 * @param Repeater|\Elementor\Widget_Base $repeater ردیف تکرارشونده، یا خود ویجت
+	 * @param array<string,string> $designs خالی = همهٔ آیکون‌های طرح
+	 */
+	private function item_icon_controls( $repeater, string $prefix, string $label, string $default, array $condition = [], array $designs = [] ): void {
 		$repeater->add_control( $prefix . '_type', [
 			'label'     => $label,
 			'type'      => Controls_Manager::SELECT,
