@@ -6,12 +6,12 @@
 }
 
 .ck-fc .ck-fc__title {
-	font-size: clamp(24px, 7vw, 38px);
+	font-size: 20px;
 }
 
 .ck-fc .ck-fc__text {
 	margin-top: 6px;
-	font-size: 15.5px;
+	font-size: 15px;
 }
 
 .ck-fc .ck-fc__acts {
@@ -22,7 +22,7 @@
 .ck-fc .ck-fc__button {
 	flex: 1;
 	padding-inline: 12px;
-	font-size: 14.5px;
+	font-size: 14px;
 }
 
 .ck-fc .ck-fc__list {
@@ -46,10 +46,10 @@
 }
 
 .ck-fc :is(.ck-fc__label, .ck-fc__note) {
-	font-size: clamp(12.5px, 3.4vw, 14px);
+	font-size: 13px;
 	line-height: 22px;
 }
 
 .ck-fc .ck-fc__value {
-	font-size: clamp(16px, 4.5vw, 22px);
+	font-size: 16px;
 }

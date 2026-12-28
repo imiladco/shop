@@ -31,7 +31,7 @@ final class Assets {
 		'cnckaran-joint'          => 'assets/css/widgets/joint.css',
 		'cnckaran-stock'          => 'assets/css/widgets/stock.css',
 		'cnckaran-make'           => 'assets/css/widgets/make.css',
-		'cnckaran-posts'          => 'assets/css/widgets/posts.css',
+		'cnckaran-post-list'      => 'assets/css/widgets/post-list.css', // نه cnckaran-posts؛ پوسته استایل بلاگ را با همان نام دارد
 		'cnckaran-page-head'      => 'assets/css/widgets/page-head.css',
 		'cnckaran-sections'       => 'assets/css/widgets/sections.css',
 		'cnckaran-showcase'        => 'assets/css/widgets/showcase.css',
@@ -56,9 +56,9 @@ final class Assets {
 	 * شروع کند، ویجت‌ها هم همان‌جا عوض می‌شوند.
 	 */
 	private const DEVICE_STYLES = [
-		'desktop' => [ 'site-header', 'quote', 'craft', 'posts' ], // بالاتر از مرز موبایل
+		'desktop' => [ 'site-header', 'quote', 'craft', 'post-list' ], // بالاتر از مرز موبایل
 		'tablet' => [ 'trust', 'brands' ],
-		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'stock', 'make', 'posts', 'page-head', 'sections', 'showcase', 'assembly', 'blueprint', 'intro', 'facts', 'hours', 'starts', 'joint', 'identity', 'social', 'links', 'site-header', 'quote', 'craft' ],
+		'mobile' => [ 'section-header', 'product-slider', 'icon-header', 'trust', 'brands', 'stock', 'make', 'post-list', 'page-head', 'sections', 'showcase', 'assembly', 'blueprint', 'intro', 'facts', 'hours', 'starts', 'joint', 'identity', 'social', 'links', 'site-header', 'quote', 'craft' ],
 	];
 
 	/** استایلی که روی استایل ویجت دیگری سوار است و باید بعد از آن بیاید */

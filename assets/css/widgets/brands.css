@@ -102,14 +102,14 @@
 .ck-br .ck-br__name {
 	color: var(--ck-t2);
 	font-size: 14px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.5;
 }
 
 .ck-br .ck-br__note {
 	color: var(--ck-t2);
 	font-size: 12px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 14px;
 }
 
@@ -144,9 +144,9 @@
 	position: absolute;
 	bottom: 10px;
 	color: var(--ck-t3);
-	font-size: 12.5px;
+	font-size: 13px;
 	font-style: normal;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 20px;
 	transition: color 0.18s;
 }
@@ -191,8 +191,8 @@
 .ck-br .ck-br__title {
 	margin: 0;
 	color: inherit;
-	font-size: 17px;
-	font-weight: 900;
+	font-size: 16px;
+	font-weight: 800;
 	line-height: 1.6;
 }
 
@@ -208,7 +208,7 @@
 	border: 0;
 	border-radius: 13px;
 	font-size: 14px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.6;
 	text-decoration: none;
 	cursor: pointer;
@@ -320,19 +320,19 @@
 	display: block;
 	color: inherit;
 	font-size: 14px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 23px;
 }
 
 .ck-br .ck-br__cost {
 	color: var(--ck-t2);
-	font-size: 13.5px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 	line-height: 22px;
 }
 
 .ck-br .ck-br__cost small {
-	font-size: 11.5px;
+	font-size: 12px;
 	font-weight: 500;
 }
 
@@ -342,7 +342,7 @@
 	margin: 14px auto 0;
 	color: var(--ck-brand);
 	font-size: 14px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 24px;
 	text-decoration: none;
 }

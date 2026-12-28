@@ -32,7 +32,7 @@ class Posts extends Widget_Base {
 	}
 
 	public function get_style_depends(): array {
-		return [ 'cnckaran-posts' ];
+		return [ 'cnckaran-post-list' ];
 	}
 
 	public function get_script_depends(): array {

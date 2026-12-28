@@ -112,7 +112,7 @@
 
 /* تیتر عمداً از قطعه بیرون می‌زند و روی زبانه ادامه پیدا می‌کند */
 .ck-jo__slot--part {
-	--ck-headline: var(--ck-jo-headline, min(54px, 4.5cqw));
+	--ck-headline: var(--ck-jo-headline, min(44px, 3.8cqw));
 	--ck-headline-wrap: nowrap;
 
 	z-index: 1;
@@ -126,7 +126,7 @@
 
 .ck-jo__slot--plate {
 	--ck-dial: min(1.3cqw, 16px);
-	--ck-dial-lg: min(2.25cqw, 27px);
+	--ck-dial-lg: min(2.1cqw, 24px);
 
 	padding-block: 28px;
 	padding-inline: calc(var(--tongue, 120px) + var(--ck-jo-clear, 52px)) var(--ck-jo-side, 40px);
@@ -265,7 +265,7 @@
 	}
 
 	.ck-jo__slot--part {
-		--ck-headline: var(--ck-jo-headline, min(6.1cqw, 52px));
+		--ck-headline: var(--ck-jo-headline, min(5.2cqw, 44px));
 		--ck-headline-wrap: normal;
 		--ck-headline-gap: 12px;
 		--ck-sh-items: center;
@@ -281,7 +281,7 @@
 
 	.ck-jo__slot--plate {
 		--ck-dial: min(2.2cqw, 16px);
-		--ck-dial-lg: min(3.5cqw, 28px);
+		--ck-dial-lg: min(3.2cqw, 24px);
 
 		padding: 0 var(--ck-jo-side, 24px) 24px;
 	}
@@ -311,7 +311,7 @@
 	}
 
 	.ck-jo__slot--part {
-		--ck-headline: var(--ck-jo-headline, 9.4cqw);
+		--ck-headline: var(--ck-jo-headline, 7.8cqw);
 		--ck-headline-gap: 8px;
 		--ck-sh-items: flex-start;
 
@@ -328,8 +328,8 @@
 	}
 
 	.ck-jo__slot--plate {
-		--ck-dial: min(4.5cqw, 16px);
-		--ck-dial-lg: min(7.4cqw, 26px);
+		--ck-dial: min(3.9cqw, 15px);
+		--ck-dial-lg: min(6.4cqw, 22px);
 
 		padding: 0 var(--ck-jo-side, 16px) 16px;
 	}

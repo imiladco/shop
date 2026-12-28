@@ -17,15 +17,15 @@
 .ck-fc .ck-fc__title {
 	margin: 0;
 	color: #0b1c4d;
-	font-size: clamp(30px, 2.9vw, 42px);
-	font-weight: 900;
+	font-size: clamp(24px, 2.1vw, 30px);
+	font-weight: 800;
 	line-height: 1.45;
 }
 
 .ck-fc .ck-fc__text {
 	margin-top: 10px;
 	color: var(--ck-t2);
-	font-size: 16.5px;
+	font-size: 16px;
 	line-height: 1.95;
 }
 
@@ -49,8 +49,8 @@
 	background-color: var(--ck-brand);
 	box-shadow: none;
 	color: #fff;
-	font-size: 15.5px;
-	font-weight: 800;
+	font-size: 15px;
+	font-weight: 700;
 	line-height: 1.6;
 	text-decoration: none;
 	white-space: nowrap;
@@ -119,15 +119,15 @@
 .ck-fc :is(.ck-fc__label, .ck-fc__note) {
 	display: block;
 	color: var(--ck-t2);
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 24px;
 }
 
 .ck-fc .ck-fc__value {
 	display: block;
 	color: #0b1c4d;
-	font-size: clamp(20px, 1.7vw, 24px);
-	font-weight: 900;
+	font-size: clamp(18px, 1.5vw, 22px);
+	font-weight: 800;
 	line-height: 1.55;
 	transition: color 0.18s;
 }

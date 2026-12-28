@@ -6,11 +6,11 @@
 }
 
 .ck-as .ck-as__title {
-	font-size: clamp(24px, 7vw, 36px);
+	font-size: 20px;
 }
 
 .ck-as .ck-as__text {
-	font-size: 15.5px;
+	font-size: 15px;
 }
 
 .ck-as .ck-as__row {
@@ -52,7 +52,7 @@
 }
 
 .ck-as .ck-as__name {
-	font-size: 16.5px;
+	font-size: 16px;
 }
 
 .ck-as .ck-as__say p {

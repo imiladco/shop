@@ -43,7 +43,7 @@
 	margin: 0;
 	color: var(--ck-ink);
 	font-size: 16px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 28px;
 }
 
@@ -82,7 +82,7 @@
 	gap: 8px;
 	min-height: var(--ck-ln-row);
 	color: inherit;
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 1.6;
 	text-decoration: none;
 	transition: color 0.2s;

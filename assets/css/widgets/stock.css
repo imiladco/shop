@@ -70,8 +70,8 @@
 .ck-lt .ck-lt__title {
 	margin: 0;
 	color: var(--ck-ink);
-	font-size: clamp(22px, 2.2vw, 28px);
-	font-weight: 900;
+	font-size: clamp(20px, 2.1vw, 30px);
+	font-weight: 800;
 	line-height: 1.5;
 	white-space: nowrap;
 }
@@ -110,7 +110,7 @@
 	box-shadow: none;
 	color: var(--ck-t2);
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.6;
 	letter-spacing: 0;
 	white-space: nowrap;
@@ -131,7 +131,7 @@
 
 .ck-lt .ck-lt__from button[aria-pressed=true] {
 	color: var(--ck-brand);
-	font-weight: 900;
+	font-weight: 800;
 	translate: 0 -7px;
 }
 
@@ -159,8 +159,8 @@
 	border-radius: 14px;
 	background-color: #0b1c4d;
 	color: #fff;
-	font-size: 14.5px;
-	font-weight: 800;
+	font-size: 14px;
+	font-weight: 700;
 	line-height: 1.6;
 	text-decoration: none;
 	white-space: nowrap;
@@ -257,8 +257,8 @@
 	border-radius: 9px;
 	background-color: #fff;
 	color: #0b1c4d;
-	font-size: 12.5px;
-	font-weight: 800;
+	font-size: 13px;
+	font-weight: 700;
 	line-height: 27px;
 	white-space: nowrap;
 	translate: -50%;
@@ -281,8 +281,8 @@
 
 .ck-lt .ck-lt__name {
 	margin: 4px 0 0;
-	font-size: 16.5px;
-	font-weight: 900;
+	font-size: 16px;
+	font-weight: 800;
 	line-height: 27px;
 	text-wrap: balance;
 }
@@ -333,8 +333,8 @@
 
 .ck-lt .ck-card__now {
 	color: var(--ck-ink);
-	font-size: 19px;
-	font-weight: 900;
+	font-size: 18px;
+	font-weight: 800;
 	line-height: 32px;
 }
 
@@ -346,14 +346,14 @@
 
 .ck-lt .ck-card__old {
 	color: var(--ck-t3);
-	font-size: 12.5px;
+	font-size: 13px;
 	line-height: 18px;
 }
 
 .ck-lt .ck-card__note {
 	color: var(--ck-t2);
-	font-size: 14.5px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 }
 
 .ck-lt .ck-lt__get {
@@ -371,7 +371,7 @@
 	background-color: var(--ck-brand);
 	color: #fff;
 	font-size: 14px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.6;
 	text-decoration: none;
 	transition: background-color 0.18s, color 0.18s, scale 0.18s var(--ck-ease);

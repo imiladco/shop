@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** کنترل‌های مطالب بلاگ. پیش‌فرض‌های طرح در assets/css/widgets/posts.css. */
+/** کنترل‌های مطالب بلاگ. پیش‌فرض‌های طرح در assets/css/widgets/post-list.css. */
 trait Controls {
 
 	/** @return array<int,string> فقط در پیشخوان؛ بازدیدکننده به این فهرست نیازی ندارد */

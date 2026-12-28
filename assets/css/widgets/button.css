@@ -24,7 +24,7 @@
 	box-shadow: inset 0 0 0 1.5px var(--ck-bt-ring);
 	color: #0b1c4d;
 	font-size: var(--ck-bt-fs, 16px);
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.5;
 	text-decoration: none;
 	white-space: nowrap;
@@ -74,7 +74,7 @@
 	min-height: var(--ck-bt-h, 48px);
 	border-radius: 10px;
 	box-shadow: inset 0 0 0 1px var(--ck-bt-ring);
-	font-size: var(--ck-bt-fs, 14.5px);
+	font-size: var(--ck-bt-fs, 14px);
 }
 
 :is(.ck-bt--brand, .ck-bt--outline) .ck-bt__icon {

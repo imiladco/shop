@@ -14,15 +14,15 @@
 }
 
 .ck-in .ck-in__title {
-	font-size: clamp(28px, 8.8vw, 48px);
+	font-size: clamp(25px, 7.2vw, 34px);
 }
 
 .ck-in.is-contact .ck-in__title {
-	font-size: clamp(24px, 7vw, 38px);
+	font-size: 22px;
 }
 
 .ck-in :is(.ck-in__text, .ck-in__note) {
-	font-size: 15.5px;
+	font-size: 15px;
 }
 
 .ck-in .ck-in__sheet {
@@ -44,7 +44,7 @@
 }
 
 .ck-in .ck-in__big {
-	font-size: clamp(34px, 12.4vw, 70px);
+	font-size: clamp(30px, 9.6vw, 52px);
 }
 
 .ck-in .ck-in__cells {
@@ -53,7 +53,7 @@
 }
 
 .ck-in .ck-in__cell {
-	font-size: clamp(15px, 4.6vw, 20px);
+	font-size: 16px;
 }
 
 .ck-in .ck-in__chat ul {

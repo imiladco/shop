@@ -68,14 +68,14 @@
 .ck-po .ck-po__title {
 	margin: 0;
 	color: inherit;
-	font-size: 17px;
-	font-weight: 800;
+	font-size: 16px;
+	font-weight: 700;
 	line-height: 28px;
 	text-wrap: balance;
 }
 
 .ck-po .ck-po__sum {
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 26px;
 }
 
@@ -225,8 +225,8 @@
 	align-items: center;
 	height: 100%;
 	color: #0b1c4d;
-	font-size: 14.5px;
-	font-weight: 800;
+	font-size: 14px;
+	font-weight: 700;
 	white-space: nowrap;
 }
 

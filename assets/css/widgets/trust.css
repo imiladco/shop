@@ -183,14 +183,14 @@
 	grid-area: value;
 	margin-top: calc(var(--ck-tr-value-gap) * (1 - var(--ck-tr-join)));
 	margin-inline-start: calc(12px * var(--ck-tr-join));
-	font-size: calc(24px - 7px * var(--ck-tr-join));
-	font-weight: 900;
+	font-size: calc(20px - 4px * var(--ck-tr-join));
+	font-weight: 800;
 	line-height: calc(40px - 16px * var(--ck-tr-join));
 	white-space: nowrap;
 }
 
 .ck-tr .is-main .ck-tr__value {
-	font-size: calc(32px - 8px * var(--ck-tr-join));
+	font-size: calc(26px - 6px * var(--ck-tr-join));
 }
 
 .ck-tr .ck-tr__text {
@@ -222,7 +222,7 @@
 	background-color: var(--ck-brand);
 	color: #fff;
 	font-size: calc(14px + 1px * var(--ck-tr-join));
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.6;
 	text-decoration: none;
 	white-space: nowrap;

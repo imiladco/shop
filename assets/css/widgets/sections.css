@@ -39,15 +39,15 @@
 .ck-qa .ck-qa__heading {
 	margin: 0;
 	color: #0b1c4d;
-	font-size: clamp(23px, 2vw, 29px);
-	font-weight: 900;
+	font-size: clamp(20px, 1.6vw, 24px);
+	font-weight: 800;
 	line-height: 1.45;
 }
 
 .ck-qa .ck-qa__text {
 	max-width: 62ch;
 	color: var(--ck-t2);
-	font-size: 15.5px;
+	font-size: 15px;
 	line-height: 29px;
 	text-wrap: pretty;
 }
@@ -67,7 +67,7 @@
 
 .ck-qa .ck-qa__text a {
 	color: var(--ck-brand);
-	font-weight: 800;
+	font-weight: 700;
 	text-decoration: none;
 }
 
@@ -84,13 +84,13 @@
 /* ---------- سربرگ کنار ---------- */
 
 .ck-qa .ck-qa__head .ck-qa__heading {
-	font-size: clamp(30px, 2.9vw, 42px);
+	font-size: clamp(24px, 2.1vw, 30px);
 }
 
 .ck-qa .ck-qa__head p {
 	margin-top: 10px;
 	color: var(--ck-t2);
-	font-size: 16.5px;
+	font-size: 16px;
 	line-height: 1.95;
 }
 
@@ -101,8 +101,8 @@
 	min-height: 44px;
 	margin-top: 8px;
 	color: var(--ck-brand);
-	font-size: 15.5px;
-	font-weight: 800;
+	font-size: 15px;
+	font-weight: 700;
 	text-decoration: none;
 }
 
@@ -155,8 +155,8 @@
 	gap: 12px;
 	height: var(--ck-qa-topic);
 	color: var(--ck-t2);
-	font-size: 16.5px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 600;
 	text-decoration: none;
 	transition: color 0.18s;
 }
@@ -178,7 +178,7 @@
 }
 
 .ck-qa .ck-qa__topics a[aria-current] {
-	font-weight: 900;
+	font-weight: 800;
 }
 
 .ck-qa .ck-qa__group {
@@ -218,7 +218,7 @@
 	margin: 0;
 	color: var(--ck-ink);
 	font-size: 16px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 27px;
 	transition: color 0.18s;
 }
@@ -304,7 +304,7 @@
 	border-bottom: 1px solid var(--ck-line-2);
 	color: #0b1c4d;
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 26px;
 	text-decoration: none;
 	transition: color 0.18s;
@@ -317,7 +317,7 @@
 .ck-qa .ck-qa__index .ck-qa__no {
 	min-width: 18px;
 	color: #a96900;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* ---------- سند: بندها ---------- */
@@ -347,15 +347,15 @@
 	gap: 14px;
 	margin: 0;
 	color: #0b1c4d;
-	font-size: clamp(21px, 1.8vw, 26px);
-	font-weight: 900;
+	font-size: clamp(18px, 1.5vw, 22px);
+	font-weight: 800;
 	line-height: 1.45;
 }
 
 .ck-qa section .ck-qa__no {
 	min-width: 1.1em;
 	color: #b87506;
-	font-weight: 900;
+	font-weight: 800;
 }
 
 .ck-qa .ck-qa__link {
@@ -367,7 +367,7 @@
 	height: 34px;
 	border-radius: 10px;
 	color: var(--ck-brand);
-	font-size: 19px;
+	font-size: 18px;
 	opacity: 0;
 	transition: opacity 0.18s, background-color 0.18s;
 }
@@ -385,7 +385,7 @@
 .ck-qa section > .ck-qa__text {
 	max-width: none;
 	color: #39414a;
-	font-size: 17px;
+	font-size: 16px;
 	line-height: 2.05;
 }
 
@@ -414,7 +414,7 @@
 	padding: 18px 26px 20px 22px;
 	color: #0b1c4d;
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 26px;
 	counter-increment: ck-step;
 }
@@ -438,7 +438,7 @@
 	order: -1;
 	color: var(--ck-brand);
 	font-size: 22px;
-	font-weight: 900;
+	font-weight: 800;
 }
 
 .ck-qa section > .ck-qa__text > ol > li {
@@ -476,8 +476,8 @@
 
 .ck-qa .ck-qa__memory > div > b {
 	color: var(--ck-ink);
-	font-size: 15.5px;
-	font-weight: 900;
+	font-size: 15px;
+	font-weight: 800;
 }
 
 .ck-qa .ck-qa__memory ul {
@@ -494,12 +494,12 @@
 	gap: 7px;
 	margin: 0;
 	color: var(--ck-t2);
-	font-size: 14.5px;
+	font-size: 14px;
 }
 
 .ck-qa .ck-qa__memory li b {
 	color: var(--ck-brand);
-	font-weight: 900;
+	font-weight: 800;
 }
 
 .ck-qa .ck-qa__memory button {
@@ -516,8 +516,8 @@
 	background-color: var(--ck-brand);
 	box-shadow: none;
 	color: #fff;
-	font-size: 14.5px;
-	font-weight: 800;
+	font-size: 14px;
+	font-weight: 700;
 	cursor: pointer;
 	transition: background-color 0.18s;
 }

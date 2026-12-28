@@ -24,8 +24,8 @@
 }
 
 .ck-hd .ck-hd__says {
-	font-size: 14.5px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 }
 
 .ck-hd .ck-hd__band-img.is-1 {
@@ -242,7 +242,7 @@
 	}
 
 	.ck-hd .ck-lg .ck-lg__tagline {
-		font-size: 10px;
+		font-size: 11px;
 	}
 }
 
@@ -299,8 +299,8 @@ html:has(.ck-hd__veil.is-in) {
 	padding: 6px;
 	border-radius: var(--ck-hd-pod-r, 26px);
 	background: var(--ck-hd-pod-frame, #fff);
-	font-size: 12.5px;
-	font-weight: 700;
+	font-size: 13px;
+	font-weight: 600;
 }
 
 .ck-hd .ck-hd__pod-in::before {
@@ -384,7 +384,7 @@ html:has(.ck-hd__veil.is-in) {
 	margin: 0 5px;
 	padding: 0 5px 9px;
 	font-size: 13px;
-	font-weight: 800;
+	font-weight: 700;
 	white-space: nowrap;
 	color: var(--ck-hd-navy);
 	-webkit-tap-highlight-color: transparent;
@@ -440,7 +440,7 @@ html:has(.ck-hd__veil.is-in) {
 	min-width: 20px;
 	padding: 0 5px;
 	border-radius: 10px;
-	font-size: 12.5px;
+	font-size: 13px;
 	line-height: 20px;
 }
 
@@ -529,8 +529,8 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 .ck-hd .ck-hd__form-title {
 	grid-column: 1 / -1;
 	margin-bottom: 4px;
-	font-size: 19px;
-	font-weight: 900;
+	font-size: 18px;
+	font-weight: 800;
 	line-height: 32px;
 }
 
@@ -561,13 +561,13 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	gap: 10px;
 	height: 46px;
 	border-radius: 14px;
-	font-size: 17px;
-	font-weight: 800;
+	font-size: 16px;
+	font-weight: 700;
 	white-space: nowrap;
 }
 
 .ck-hd .ck-hd__phones li:first-child:nth-last-child(odd) a {
-	font-size: 21px;
+	font-size: 20px;
 }
 
 .ck-hd .ck-hd__hail a:hover {
@@ -591,8 +591,8 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	justify-content: center;
 	gap: 4px;
 	height: 64px;
-	font-size: 13.5px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 }
 
 .ck-hd .ck-hd__chats .ck-icon {
@@ -723,15 +723,15 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	justify-items: center;
 	width: 112px;
 	font-size: 14px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 20px;
 	white-space: nowrap;
 }
 
 .ck-hd .ck-hd__depot-sum b {
 	--reel: 52px;
-	font-size: 48px;
-	font-weight: 900;
+	font-size: 40px;
+	font-weight: 800;
 	line-height: 52px;
 }
 
@@ -788,8 +788,8 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	gap: 7px;
 	height: 44px;
 	border-radius: 14px;
-	font-size: 15.5px;
-	font-weight: 700;
+	font-size: 15px;
+	font-weight: 600;
 	transition: background-color 0.15s, color 0.15s;
 }
 
@@ -848,13 +848,13 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	position: absolute;
 	top: 14px;
 	left: 14px;
-	font-size: 40px;
+	font-size: 34px;
 }
 
 .ck-hd .ck-hd__depot li b {
 	--reel: 42px;
-	font-size: 37px;
-	font-weight: 900;
+	font-size: 32px;
+	font-weight: 800;
 	line-height: 42px;
 }
 
@@ -867,7 +867,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 .ck-hd .ck-hd__depot li a > span:not(.ck-icon) {
 	overflow: hidden;
 	font-size: 16px;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 26px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -912,8 +912,8 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 	gap: 7px;
 	height: 50px;
 	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
-	font-size: min(3.7vw, 14.5px);
-	font-weight: 800;
+	font-size: min(3.7vw, 14px);
+	font-weight: 700;
 	white-space: nowrap;
 }
 
@@ -985,7 +985,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 	.ck-hd .ck-hd__depot li b {
 		--reel: 34px;
-		font-size: 30px;
+		font-size: 28px;
 		line-height: 34px;
 	}
 }
@@ -1015,7 +1015,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 	.ck-hd .ck-hd__depot-sum b {
 		--reel: 44px;
-		font-size: 40px;
+		font-size: 34px;
 		line-height: 44px;
 	}
 
@@ -1036,7 +1036,7 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 	.ck-hd .ck-hd__depot li b {
 		--reel: 28px;
-		font-size: 25px;
+		font-size: 24px;
 		line-height: 28px;
 	}
 
@@ -1145,17 +1145,17 @@ html:has(.ck-hd__q:focus, .ck-q.is-typing[open]) .ck-hd .ck-hd__pod {
 
 @media (max-width: 359px) {
 	.ck-hd .ck-hd__stop {
-		font-size: 11.5px;
+		font-size: 12px;
 	}
 
 	.ck-hd button.ck-hd__send:is(button, :hover, :focus) {
 		padding: 0 6px;
-		font-size: 14.5px;
+		font-size: 14px;
 	}
 
 	.ck-hd .ck-hd__phones a {
 		gap: 6px;
-		font-size: 14.5px;
+		font-size: 14px;
 	}
 
 	.ck-hd .ck-hd__phones .ck-icon {

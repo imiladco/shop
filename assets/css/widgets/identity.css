@@ -157,12 +157,12 @@
 
 .ck-id .elementor-widget-text-editor strong {
 	color: var(--ck-id-strong, var(--ck-ink));
-	font-weight: 800;
+	font-weight: 700;
 }
 
 .ck-id__slot--side .elementor-widget-text-editor.elementor-widget-text-editor {
 	color: var(--ck-id-note, var(--ck-t3));
-	font-size: 12.5px;
+	font-size: 13px;
 	line-height: 24px;
 }
 
@@ -189,7 +189,7 @@
 	color: var(--ck-id-more);
 	font-family: inherit;
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.5;
 	cursor: pointer;
 }
@@ -387,8 +387,8 @@
 	}
 
 	.ck-id__slot--about {
-		--ck-headline: 32px;
-		--ck-headline-lh: 44px;
+		--ck-headline: 26px;
+		--ck-headline-lh: 38px;
 		--ck-headline-line: block;
 		--ck-headline-gap: 8px;
 		--ck-headline-desc-lh: 27px;
@@ -565,7 +565,7 @@
 	}
 
 	.ck-id__slot--about {
-		--ck-headline: min(8.3cqw, 30px);
+		--ck-headline: min(7cqw, 26px);
 		--ck-headline-lh: 1.36;
 		--ck-headline-desc-lh: 26px;
 

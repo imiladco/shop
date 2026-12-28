@@ -38,3 +38,17 @@ test( 'slider: a wide mobile range shows more cards, css and swiper agree', func
 	T::eq( false, $one->fits(), 'a full-width card stays full width' );
 	T::eq( [ 1201, 1202 ], array_keys( (array) $one->swiper( $devices )['breakpoints'] ) );
 } );
+
+test( 'assets: the style handle of the child theme stays free', function () {
+	$source = file_get_contents( CNCKARAN_CORE_PATH . 'includes/class-assets.php' );
+	$styles = substr( $source, 0, strpos( $source, 'DEVICE_STYLES' ) );
+	T::not_contains( "'cnckaran-posts' ", $styles, 'the theme enqueues its blog css under this name' );
+} );
+
+test( 'assets: text sizes come from one scale', function () {
+	foreach ( glob( CNCKARAN_CORE_PATH . 'assets/css/{,widgets/}*.css', GLOB_BRACE ) as $file ) {
+		$css = file_get_contents( $file );
+		T::eq( 0, preg_match( '/font-size: \d+\.\d+px/', $css ), basename( $file ) . ' has a half-pixel size' );
+		T::eq( 0, preg_match( '/font-weight: 900/', $css ), basename( $file ) . ' uses the black weight' );
+	}
+} );

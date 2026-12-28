@@ -8,12 +8,12 @@
 }
 
 .ck-sw .ck-sw__title {
-	font-size: clamp(28px, 8.8vw, 46px);
+	font-size: clamp(25px, 7.2vw, 34px);
 }
 
 .ck-sw .ck-sw__text {
 	margin-top: 14px;
-	font-size: 15.5px;
+	font-size: 15px;
 }
 
 .ck-sw .ck-sw__acts {
@@ -47,10 +47,10 @@
 }
 
 .ck-sw .ck-sw__facts :is(dt, small) {
-	font-size: clamp(12.5px, 3.4vw, 14px);
+	font-size: 13px;
 	line-height: 22px;
 }
 
 .ck-sw .ck-sw__facts dd {
-	font-size: clamp(16px, 4.5vw, 22px);
+	font-size: 16px;
 }

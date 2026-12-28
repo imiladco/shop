@@ -12,12 +12,12 @@
 
 .ck-bp .ck-bp__title {
 	margin-top: 8px;
-	font-size: clamp(24px, 7vw, 36px);
+	font-size: 20px;
 }
 
 .ck-bp .ck-bp__text {
 	margin-top: 12px;
-	font-size: 15.5px;
+	font-size: 15px;
 }
 
 .ck-bp .ck-bp__sheet {

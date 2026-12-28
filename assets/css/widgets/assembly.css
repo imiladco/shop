@@ -29,15 +29,15 @@
 .ck-as .ck-as__title {
 	margin: 0;
 	color: #0b1c4d;
-	font-size: clamp(30px, 2.9vw, 42px);
-	font-weight: 900;
+	font-size: clamp(24px, 2.1vw, 30px);
+	font-weight: 800;
 	line-height: 1.45;
 }
 
 .ck-as .ck-as__text {
 	margin: 6px 0 0;
 	color: var(--ck-t2);
-	font-size: 16.5px;
+	font-size: 16px;
 	line-height: 1.8;
 }
 
@@ -108,8 +108,8 @@
 .ck-as .ck-as__name {
 	margin: 0;
 	color: #0b1c4d;
-	font-size: 17px;
-	font-weight: 900;
+	font-size: 16px;
+	font-weight: 800;
 	line-height: 28px;
 	transition: color 0.18s;
 }
@@ -117,7 +117,7 @@
 .ck-as .ck-as__say p {
 	margin: 4px 0 0;
 	color: var(--ck-t2);
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 25px;
 	text-wrap: balance;
 }

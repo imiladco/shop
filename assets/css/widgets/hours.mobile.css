@@ -1,7 +1,7 @@
 /* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
 
 .ck-hr .ck-hr__title {
-	font-size: clamp(24px, 7vw, 38px);
+	font-size: 20px;
 }
 
 .ck-hr .ck-hr__days {
@@ -40,10 +40,10 @@
 }
 
 .ck-hr .ck-hr__day {
-	font-size: 17px;
+	font-size: 16px;
 }
 
 .ck-hr .is-today .ck-hr__time {
 	color: #0b1c4d;
-	font-weight: 800;
+	font-weight: 700;
 }

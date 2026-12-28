@@ -10,12 +10,12 @@
 }
 
 .ck-qa .ck-qa__head .ck-qa__heading {
-	font-size: clamp(24px, 7vw, 38px);
+	font-size: 20px;
 }
 
 .ck-qa .ck-qa__head p {
 	margin-top: 4px;
-	font-size: 15.5px;
+	font-size: 15px;
 }
 
 .ck-qa .ck-qa__head {
@@ -37,7 +37,7 @@
 }
 
 .ck-qa .ck-qa__topics .ck-qa__icon {
-	font-size: 20px;
+	font-size: 18px;
 }
 
 /* در موبایل فهرست با خواننده نمی‌آید؛ فقط پرش است */
@@ -46,8 +46,8 @@
 	gap: 7px;
 	height: 46px;
 	color: #0b1c4d;
-	font-size: clamp(13.5px, 3.8vw, 15px);
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 }
 
 .ck-qa .ck-qa__group + .ck-qa__group {
@@ -81,7 +81,7 @@
 
 .ck-qa section > .ck-qa__title {
 	position: static;
-	font-size: 20px;
+	font-size: 18px;
 }
 
 .ck-qa .ck-qa__link {
@@ -90,7 +90,7 @@
 
 .ck-qa section > .ck-qa__text {
 	margin-top: 8px;
-	font-size: 15.5px;
+	font-size: 15px;
 	line-height: 2;
 }
 
@@ -104,7 +104,7 @@
 	align-items: center;
 	gap: 14px;
 	padding: 16px 18px 18px;
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 25px;
 }
 

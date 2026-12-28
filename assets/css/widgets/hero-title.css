@@ -7,8 +7,8 @@
 	margin: 0;
 	padding: 0;
 	color: inherit;
-	font-size: calc(var(--ck-he-title, 84) * var(--u, clamp(0.4px, 100vw / 1350, 0.85px)) * var(--fit, 1));
-	font-weight: 900;
+	font-size: calc(var(--ck-he-title, 72) * var(--u, clamp(0.4px, 100vw / 1350, 0.85px)) * var(--fit, 1));
+	font-weight: 800;
 	line-height: 1.28;
 }
 

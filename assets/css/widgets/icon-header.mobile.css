@@ -1,7 +1,7 @@
 /* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
 
 .ck-sh.ck-sh--headline .ck-sh__desc {
-	font-size: var(--ck-headline-desc, 14.5px);
+	font-size: var(--ck-headline-desc, 14px);
 	line-height: var(--ck-headline-desc-lh, 26px);
 }
 
