@@ -87,6 +87,7 @@ trait Style_Controls {
 			'condition'    => $look_condition,
 			'description'  => esc_html__( 'تنظیم‌های زیر روی همین ظاهر می‌نشینند.', 'cnckaran-core' ),
 		] );
+		$this->kit_size( 'icon_image_size', esc_html__( 'اندازهٔ تصویر', 'cnckaran-core' ), $icon, '--ck-img: {{SIZE}}px;', [ 16, 240 ], [ 'size_units' => [ 'px' ], 'condition' => [ 'icon_type' => 'image' ] ] );
 		$this->kit_size( 'icon_size', esc_html__( 'اندازهٔ آیکون', 'cnckaran-core' ), $icon, 'font-size: {{SIZE}}{{UNIT}};', [ 6, 80 ], [ 'size_units' => [ 'px', 'em' ] ] );
 		$this->kit_size( 'icon_box', esc_html__( 'اندازهٔ قاب', 'cnckaran-core' ), $icon, 'width: {{SIZE}}px; height: {{SIZE}}px;', [ 10, 120 ], [ 'size_units' => [ 'px' ] ] );
 		$this->kit_size( 'icon_box_height', esc_html__( 'ارتفاع قاب (اگر مربع نیست)', 'cnckaran-core' ), $icon, 'height: {{SIZE}}px;', [ 10, 240 ], [ 'size_units' => [ 'px' ] ] );

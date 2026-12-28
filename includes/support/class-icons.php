@@ -183,6 +183,8 @@ final class Icons {
 	}
 
 	/** نام‌های معتبر برای کنترل انتخاب نوع آیکون */
+	public const IMAGE = 'image';
+
 	public static function type( $value ): string {
 		return in_array( $value, [ self::NONE, self::DESIGN, self::CUSTOM ], true ) ? $value : self::DESIGN;
 	}
@@ -204,7 +206,22 @@ final class Icons {
 		ob_start();
 		\Elementor\Icons_Manager::render_icon( $custom, [ 'aria-hidden' => 'true' ] );
 
-		return (string) ob_get_clean();
+		return self::framed( (string) ob_get_clean() );
+	}
+
+	/** SVG آپلودی بدون viewBox با کوچک شدن بُریده می‌شود، نه کوچک */
+	public static function framed( string $svg ): string {
+		if ( ! preg_match( '/<svg\b[^>]*>/i', $svg, $tag ) || false !== stripos( $tag[0], 'viewbox=' )
+			|| ! preg_match( '/\swidth=["\']([\d.]+)(?:px)?["\']/i', $tag[0], $w ) || ! preg_match( '/\sheight=["\']([\d.]+)(?:px)?["\']/i', $tag[0], $h ) ) {
+			return $svg;
+		}
+
+		return str_replace( $tag[0], substr( $tag[0], 0, 4 ) . ' viewBox="0 0 ' . $w[1] . ' ' . $h[1] . '"' . substr( $tag[0], 4 ), $svg );
+	}
+
+	/** تصویر رسانه به‌جای آیکون؛ عنوان کنارش هست، پس alt خالی می‌ماند */
+	public static function image( int $id ): string {
+		return $id > 0 ? (string) wp_get_attachment_image( $id, 'medium', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '';
 	}
 
 	/** آیکون آمادهٔ چاپ داخل span.ck-icon؛ رشتهٔ خالی اگر آیکونی نیست */

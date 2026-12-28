@@ -23,6 +23,15 @@
 	stroke-width: var(--ck-icon-stroke, 1.7);
 }
 
+.ck-icon.is-image img {
+	display: block;
+	width: var(--ck-img, var(--ck-img-fit, 100%));
+	max-width: none;
+	height: var(--ck-img, var(--ck-img-fit, 100%));
+	border-radius: 0;
+	object-fit: contain;
+}
+
 .ck-icon i {
 	font-size: 1em;
 	line-height: 1;

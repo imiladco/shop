@@ -64,7 +64,10 @@
 	color: var(--ck-brand);
 }
 
+/* قاب خودش اندازه ندارد؛ تصویر به آیکون نسبت داده می‌شود */
 .ck-sh-icon-plain .ck-sh__icon {
+	--ck-img-fit: 2em;
+
 	width: auto;
 	height: auto;
 	color: var(--ck-brand);

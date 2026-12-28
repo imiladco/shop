@@ -79,6 +79,8 @@
 }
 
 .ck-sh.ck-sh--box .ck-sh__icon {
+	--ck-img-fit: 2em;
+
 	width: auto;
 	height: auto;
 	margin: 0;

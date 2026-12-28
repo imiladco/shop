@@ -5,6 +5,7 @@ description
 show_divider
 icon_type
 icon_design
+icon_image
 icon
 section_link
 show_link
@@ -43,6 +44,7 @@ desc_display
 link_variant
 section_style_icon
 icon_look
+icon_image_size
 icon_size
 icon_box
 icon_box_height
