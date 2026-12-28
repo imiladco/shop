@@ -324,7 +324,7 @@
 	--ck-headline-lh: 1.6;
 	--ck-headline-gap: 0;
 	--ck-headline-kicker: 0.7em;
-	--ck-headline-desc: 15.5px;
+	--ck-headline-desc: 16px;
 	--ck-headline-desc-lh: 28px;
 	right: var(--pad);
 	bottom: var(--ck-he-bottom);
@@ -612,7 +612,7 @@
 		--tail: 14px;
 		--ck-bt-h: 50px;
 		--ck-bt-px: 16px;
-		--ck-bt-fs: 14px;
+		--ck-bt-fs: 15px;
 		--ck-wy-cols: auto minmax(0, 1fr);
 		--ck-wy-gap: 14px;
 		--ck-wy-chip: 46px;
@@ -621,7 +621,7 @@
 		--ck-wy-arrow: none;
 		--ck-wy-title: 16px;
 		--ck-wy-title-lh: 28px;
-		--ck-wy-text: 13px;
+		--ck-wy-text: 14px;
 		--ck-wy-text-lh: 22px;
 	}
 
@@ -634,8 +634,8 @@
 		--width: 300px;
 		--ck-headline: 20px;
 		--ck-headline-lh: 34px;
-		--ck-headline-desc: 14px;
-		--ck-headline-desc-lh: 25px;
+		--ck-headline-desc: 15px;
+		--ck-headline-desc-lh: 26px;
 		right: 28px;
 		bottom: var(--tail);
 	}
@@ -695,6 +695,9 @@
 	:where(.ck-he__slide) :not(i).e-con.ck-he-foot {
 		--width: calc(100% - 2 * var(--rim));
 		--row-gap: var(--ck-he-say-gap, 14px);
+		--ck-headline: 18px;
+		--ck-headline-lh: 30px;
+		--ck-headline-desc: 14px;
 		--ck-headline-desc-lh: 24px;
 		right: var(--rim);
 	}

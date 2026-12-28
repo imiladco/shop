@@ -43,10 +43,10 @@ final class Slide_Content {
 		$custom = __( 'سفارش ساخت', 'cnckaran-core' );
 
 		return [
-			$row( 'dovetail', [ __( 'قطعهٔ CNC،', 'cnckaran-core' ), __( 'دقیقاً سر جایش', 'cnckaran-core' ) ], [ __( 'هولدر، بیس تارت، بوش و کولت', 'cnckaran-core' ), __( 'نو یا استوک، درست به اندازهٔ دستگاه شما.', 'cnckaran-core' ) ], [ $parts, $custom ] ),
-			$row( 'plate', [ __( 'نو، استوک،', 'cnckaran-core' ), __( 'یا سفارشی', 'cnckaran-core' ) ], [ __( 'برای هر قطعه، سه راه دارید', 'cnckaran-core' ), __( 'در انتخاب بهترینش کنارتان هستیم.', 'cnckaran-core' ) ], [ $parts, __( 'مشاورهٔ خرید', 'cnckaran-core' ) ], [ 'show_list' => 'yes' ] ),
-			$row( 'octagon', [ __( 'امروز سفارش،', 'cnckaran-core' ), __( 'فردا ارسال', 'cnckaran-core' ) ], [ __( 'تا یک روز کاری، با پست پیشتاز', 'cnckaran-core' ), __( 'اگر ایرادی داشت، تعویضش می‌کنیم.', 'cnckaran-core' ) ], [ $parts, __( 'شرایط خرید', 'cnckaran-core' ) ], [ 'focus_y' => [ 'unit' => '%', 'size' => 88 ] ] ),
-			$row( 'flange', [ __( 'پیدا نمی‌شود؟', 'cnckaran-core' ), __( 'ما می‌سازیم', 'cnckaran-core' ) ], [ __( 'نمونه یا نقشه‌اش را بفرستید', 'cnckaran-core' ), __( 'طراحی، نقشه‌کشی و ساختش با ما.', 'cnckaran-core' ) ], [ $custom, __( 'تماس با ما', 'cnckaran-core' ) ], [ 'focus_y' => [ 'unit' => '%', 'size' => 62 ] ] ),
+			$row( 'dovetail', [ __( 'قطعهٔ CNC', 'cnckaran-core' ), __( 'برای دستگاه شما', 'cnckaran-core' ) ], [ __( 'هولدر، بیس تارت، بوش و کولت', 'cnckaran-core' ), __( 'در انتخاب اندازهٔ درست کمکتان می‌کنیم.', 'cnckaran-core' ) ], [ $parts, $custom ] ),
+			$row( 'plate', [ __( 'نو، استوک', 'cnckaran-core' ), __( 'یا سفارشی؟', 'cnckaran-core' ) ], [ __( 'قطعه را از سه راه تهیه کنید', 'cnckaran-core' ), __( 'برای انتخاب، راهنمایی‌تان می‌کنیم.', 'cnckaran-core' ) ], [ $parts, __( 'مشاورهٔ خرید', 'cnckaran-core' ) ], [ 'show_list' => 'yes' ] ),
+			$row( 'octagon', [ __( 'ارسال قطعه', 'cnckaran-core' ), __( 'تا یک روز کاری', 'cnckaran-core' ) ], [ __( 'با پست پیشتاز و کد رهگیری', 'cnckaran-core' ), __( 'پس از تسویهٔ فاکتور، با ضمانت تعویض.', 'cnckaran-core' ) ], [ $parts, __( 'شرایط خرید', 'cnckaran-core' ) ], [ 'focus_y' => [ 'unit' => '%', 'size' => 88 ] ] ),
+			$row( 'flange', [ __( 'قطعه پیدا نشد؟', 'cnckaran-core' ), __( 'ما می‌سازیم', 'cnckaran-core' ) ], [ __( 'نمونه، نقشه یا عکسش را بفرستید', 'cnckaran-core' ), __( 'طراحی، نقشه‌کشی و ساخت با ماست.', 'cnckaran-core' ) ], [ $custom, __( 'تماس با ما', 'cnckaran-core' ) ], [ 'focus_y' => [ 'unit' => '%', 'size' => 62 ] ] ),
 		];
 	}
 

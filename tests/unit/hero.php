@@ -33,7 +33,7 @@ test( 'hero: design defaults, each slide holds its own container', function () {
 	T::contains( 'data-form="flange"></div></div>', $html, 'a slide without a container is just empty' );
 	T::contains( '--ck-he-delay:7000ms', $html );
 	T::eq( 4, substr_count( $html, 'data-to=' ) );
-	T::contains( 'aria-label="قطعهٔ CNC، دقیقاً سر جایش"', $html, 'dots carry the slide name' );
+	T::contains( 'aria-label="قطعهٔ CNC برای دستگاه شما"', $html, 'dots carry the slide name' );
 } );
 
 test( 'hero: ready-made slide content', function () {
