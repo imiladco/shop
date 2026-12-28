@@ -47,8 +47,8 @@ trait Controls {
 			'fields'      => $row->get_controls(),
 			'title_field' => '{{{ fact_label }}}: {{{ fact_value }}}',
 			'default'     => [
-				$make( __( 'سابقهٔ تخصصی', 'cnckaran-core' ), __( 'از سال ۱۴۰۳', 'cnckaran-core' ), __( 'در حوزهٔ لوازم CNC', 'cnckaran-core' ) ),
-				$make( __( 'پشتیبانی', 'cnckaran-core' ), __( '۱۰ سال', 'cnckaran-core' ), __( 'تعمیر، تأمین قطعات و پشتیبانی', 'cnckaran-core' ) ),
+				$make( __( 'سابقهٔ تخصصی', 'cnckaran-core' ), __( 'از سال ۱۴۰۳', 'cnckaran-core' ), __( 'در کار قطعات CNC', 'cnckaran-core' ) ),
+				$make( __( 'پشتیبانی', 'cnckaran-core' ), __( '۱۰ سال', 'cnckaran-core' ), __( 'تعمیر و تأمین قطعات', 'cnckaran-core' ) ),
 				$make( __( 'جواز کسب', 'cnckaran-core' ), __( 'رسمی', 'cnckaran-core' ), __( 'اتحادیهٔ ماشین‌کاران تهران', 'cnckaran-core' ) ),
 				$make( __( 'نام حقوقی', 'cnckaran-core' ), __( 'کوشش صنعت اسلامی', 'cnckaran-core' ), __( 'با نام تجاری CNC KARAN', 'cnckaran-core' ) ),
 			],

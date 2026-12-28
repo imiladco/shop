@@ -21,7 +21,7 @@ final class Store {
 	public const OPTION = 'cnckaran_site';
 
 	/** روزها از شنبه؛ نام انگلیسی برای schema.org */
-	public const DAYS = [ 'Saturday' => 'شنبه', 'Sunday' => 'یکشنبه', 'Monday' => 'دوشنبه', 'Tuesday' => 'سه‌شنبه', 'Wednesday' => 'چهارشنبه', 'Thursday' => 'پنجشنبه', 'Friday' => 'جمعه' ];
+	public const DAYS = [ 'Saturday' => 'شنبه', 'Sunday' => 'یکشنبه', 'Monday' => 'دوشنبه', 'Tuesday' => 'سه‌شنبه', 'Wednesday' => 'چهارشنبه', 'Thursday' => 'پنج‌شنبه', 'Friday' => 'جمعه' ];
 
 	/** @var array|null */
 	private static $data = null;
@@ -113,7 +113,7 @@ final class Store {
 		return self::all()['messages'][ $key ] ?? '';
 	}
 
-	/** «شنبه تا چهارشنبه ۹ تا ۱۷، پنجشنبه ۹ تا ۱۳» */
+	/** «شنبه تا چهارشنبه ۹ تا ۱۷، پنج‌شنبه ۹ تا ۱۳» */
 	public static function hours_text(): string {
 		$names = array_values( self::DAYS );
 		$runs  = [];

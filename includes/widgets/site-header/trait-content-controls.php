@@ -95,7 +95,7 @@ trait Content_Controls {
 			'default'     => [
 				[ 'band_text' => esc_html__( 'تخصص ما، اطمینان شما', 'cnckaran-core' ) ],
 				[ 'band_text' => esc_html__( 'ارسال تا یک روز کاری با پست پیشتاز', 'cnckaran-core' ) ],
-				[ 'band_text' => esc_html__( 'تعویض قطعه بابت هر ایراد', 'cnckaran-core' ) ],
+				[ 'band_text' => esc_html__( 'تعویض قطعهٔ ایراددار', 'cnckaran-core' ) ],
 			],
 			'condition'   => $on,
 		] );

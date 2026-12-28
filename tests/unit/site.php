@@ -53,7 +53,7 @@ test( 'site: options of version 0.8 are carried over', function () {
 test( 'site: working hours in one line', function () {
 	$day = [ 'on' => true, 'from' => '09:00', 'to' => '17:30' ];
 	Store::save( [ 'hours' => [ $day, $day, $day, $day, $day, [ 'on' => true, 'from' => '09:00', 'to' => '13:00' ], [] ] ] );
-	T::eq( 'شنبه تا چهارشنبه ۹ تا ۱۷:۳۰، پنجشنبه ۹ تا ۱۳', Store::hours_text() );
+	T::eq( 'شنبه تا چهارشنبه ۹ تا ۱۷:۳۰، پنج‌شنبه ۹ تا ۱۳', Store::hours_text() );
 	Store::save( [] );
 	T::eq( '', Store::hours_text() );
 } );

@@ -68,9 +68,9 @@ trait Controls {
 			'fields'      => $item->get_controls(),
 			'title_field' => '{{{ item_label }}} · {{{ item_value }}}',
 			'default'     => [
-				$row( __( 'زمان ارسال', 'cnckaran-core' ), __( '۱ روز کاری', 'cnckaran-core' ), __( 'همزمان با تسویهٔ فاکتور', 'cnckaran-core' ), 'truck' ),
+				$row( __( 'زمان ارسال', 'cnckaran-core' ), __( '۱ روز کاری', 'cnckaran-core' ), __( 'پس از تسویهٔ فاکتور', 'cnckaran-core' ), 'truck' ),
 				$row( __( 'روش ارسال', 'cnckaran-core' ), __( 'پست پیشتاز', 'cnckaran-core' ), __( 'با کد رهگیری پست', 'cnckaran-core' ), 'box' ),
-				$row( __( 'ضمانت کالا', 'cnckaran-core' ), __( 'تعویض', 'cnckaran-core' ), __( 'بابت هر ایراد، پس از دریافت', 'cnckaran-core' ), 'rotate' ),
+				$row( __( 'ضمانت کالا', 'cnckaran-core' ), __( 'تعویض', 'cnckaran-core' ), __( 'قطعهٔ ایراددار، نو یا استوک', 'cnckaran-core' ), 'rotate' ),
 				$row( __( 'پشتیبانی', 'cnckaran-core' ), __( '۱۰ سال', 'cnckaran-core' ), __( 'تعمیر و تأمین قطعات', 'cnckaran-core' ), 'wrench', [
 					'item_main'          => 'yes',
 					'button_text'        => __( 'تماس با پشتیبانی', 'cnckaran-core' ),

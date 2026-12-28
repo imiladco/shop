@@ -17,9 +17,9 @@ trait Controls {
 		};
 		$this->start_controls_section( 'section_say', [ 'label' => esc_html__( 'محتوا', 'cnckaran-core' ) ] );
 		$this->add_control( 'kicker', $text( esc_html__( 'نوشتهٔ بالای تیتر', 'cnckaran-core' ), __( 'رویکرد ما', 'cnckaran-core' ) ) );
-		$this->add_control( 'title', $text( esc_html__( 'تیتر', 'cnckaran-core' ), __( "تأمین یک قطعهٔ مناسب،\nتنها یک معامله نیست.", 'cnckaran-core' ), Controls_Manager::TEXTAREA ) );
+		$this->add_control( 'title', $text( esc_html__( 'تیتر', 'cnckaran-core' ), __( "قطعهٔ مناسب\nفقط یک خرید نیست", 'cnckaran-core' ), Controls_Manager::TEXTAREA ) );
 		$this->add_control( 'title_tag', [ 'label' => esc_html__( 'تگ HTML تیتر', 'cnckaran-core' ), 'type' => Controls_Manager::SELECT, 'default' => 'h2', 'options' => [ 'h1' => 'H1', 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'div' => 'div' ] ] );
-		$this->add_control( 'text', $text( esc_html__( 'توضیح', 'cnckaran-core' ), __( 'گامی مؤثر در افزایش دقت، کیفیت و بهره‌وری تولید مشتریان است.', 'cnckaran-core' ), Controls_Manager::TEXTAREA ) );
+		$this->add_control( 'text', $text( esc_html__( 'توضیح', 'cnckaran-core' ), __( 'دقت، کیفیت و سرعت تولید شما به آن بستگی دارد.', 'cnckaran-core' ), Controls_Manager::TEXTAREA ) );
 		$this->add_control( 'photo', [ 'label' => esc_html__( 'عکس نیمهٔ فلزی', 'cnckaran-core' ), 'type' => Controls_Manager::MEDIA, 'description' => esc_html__( 'عکس مربع و بی‌پس‌زمینهٔ همین فلنج. بدون عکس، فولاد ساده کشیده می‌شود.', 'cnckaran-core' ) ] );
 		$row = new Repeater();
 		$row->add_control( 'point_title', $text( esc_html__( 'عنوان', 'cnckaran-core' ) ) );
@@ -30,9 +30,9 @@ trait Controls {
 			'fields'      => $row->get_controls(),
 			'title_field' => '{{{ point_title }}}',
 			'default'     => [
-				[ 'point_title' => __( 'تخصص فنی', 'cnckaran-core' ), 'point_text' => __( 'شناخت تجهیزات و برندهای مختلف CNC', 'cnckaran-core' ) ],
+				[ 'point_title' => __( 'تخصص فنی', 'cnckaran-core' ), 'point_text' => __( 'دستگاه‌ها و برندهای CNC را می‌شناسیم', 'cnckaran-core' ) ],
 				[ 'point_title' => __( 'راهکار متناسب با نیاز', 'cnckaran-core' ), 'point_text' => __( 'قطعهٔ نو، استوک یا ساخت سفارشی', 'cnckaran-core' ) ],
-				[ 'point_title' => __( 'همراهی بلندمدت', 'cnckaran-core' ), 'point_text' => __( 'رابطه‌ای قابل‌اعتماد با صنعتگران', 'cnckaran-core' ) ],
+				[ 'point_title' => __( 'همراهی بلندمدت', 'cnckaran-core' ), 'point_text' => __( 'بعد از خرید هم پاسخگوی شما هستیم', 'cnckaran-core' ) ],
 			],
 		] );
 		$this->end_controls_section();

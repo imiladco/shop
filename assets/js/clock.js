@@ -7,7 +7,7 @@
 	'use strict';
 
 	const WEEK = [ 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri' ];
-	const NAMES = [ 'شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه' ];
+	const NAMES = [ 'شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه' ];
 	const fa = ( t ) => String( t ).replace( /\d/g, ( d ) => '۰۱۲۳۴۵۶۷۸۹'[ d ] );
 	const time = ( m ) => fa( Math.floor( m / 60 ) + ( m % 60 ? ':' + String( m % 60 ).padStart( 2, '0' ) : '' ) );
 

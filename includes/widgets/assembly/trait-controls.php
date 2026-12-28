@@ -33,12 +33,12 @@ trait Controls {
 			'fields'      => $row->get_controls(),
 			'title_field' => '{{{ item_title }}}',
 			'default'     => [
-				$make( 'base', __( 'بیس تارت و هولدر', 'cnckaran-core' ), __( 'تأمین و فروش انواع بیس تارت و هولدرهای CNC', 'cnckaran-core' ) ),
-				$make( 'bush', __( 'زیره هولدر و بوش تبدیل', 'cnckaran-core' ), __( 'عرضهٔ انواع زیره هولدر و بوش‌های تبدیل در سایزهای مختلف', 'cnckaran-core' ) ),
-				$make( 'collet', __( 'تجهیزات و لوازم جانبی', 'cnckaran-core' ), __( 'تأمین تجهیزات و لوازم جانبی ماشین‌آلات CNC', 'cnckaran-core' ) ),
-				$make( 'flange', __( 'قطعات نو و استوک', 'cnckaran-core' ), __( 'عرضهٔ قطعات نو و استوک وارداتی', 'cnckaran-core' ) ),
-				$make( 'gear', __( 'ساخت قطعه', 'cnckaran-core' ), __( 'پذیرش سفارش ساخت قطعات صنعتی و CNC', 'cnckaran-core' ) ),
-				$make( 'draft', __( 'طراحی و نقشه‌کشی', 'cnckaran-core' ), __( 'طراحی و نقشه‌کشی قطعات سفارشی متناسب با نیاز مشتری', 'cnckaran-core' ) ),
+				$make( 'base', __( 'بیس تارت و هولدر', 'cnckaran-core' ), __( 'بیس تارت VDI و BMT و هولدر BT و SK', 'cnckaran-core' ) ),
+				$make( 'bush', __( 'زیر هولدری و بوش تبدیل', 'cnckaran-core' ), __( 'در اندازه‌های مختلف، برای جا افتادن درست ابزار', 'cnckaran-core' ) ),
+				$make( 'collet', __( 'تجهیزات و لوازم جانبی', 'cnckaran-core' ), __( 'کولت، نازل آب صابون و ابزارآلات', 'cnckaran-core' ) ),
+				$make( 'flange', __( 'قطعات نو و استوک', 'cnckaran-core' ), __( 'قطعهٔ نو، یا قطعهٔ اصل دست‌دوم با ضمانت تعویض', 'cnckaran-core' ) ),
+				$make( 'gear', __( 'ساخت قطعه', 'cnckaran-core' ), __( 'قطعه‌ای که در بازار نیست، از روی نقشه یا نمونه', 'cnckaran-core' ) ),
+				$make( 'draft', __( 'طراحی و نقشه‌کشی', 'cnckaran-core' ), __( 'اگر نقشه ندارید، کشیدنش با ماست', 'cnckaran-core' ) ),
 			],
 		] );
 		$this->end_controls_section();
