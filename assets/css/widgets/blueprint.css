@@ -1,0 +1,129 @@
+/** رویکرد با نقشه: نیمی نقشه، نیمی فلز. blueprint.js یک بار نقشه را می‌کشد و خط برش را رد می‌کند. */
+
+.ck-bp {
+	--ck-bp-ink: #0b1c4d;
+	--ck-bp-dim: var(--ck-brand);
+	--ck-bp-cut: #ffb21a;
+	--ck-bp-grid: rgb(36 71 198 / 0.1);
+
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+	gap: 0 44px;
+}
+
+.ck-bp::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -40px auto -40px 0;
+	width: 62%;
+	background: linear-gradient(var(--ck-bp-grid) 1px, transparent 1px) 50% 50% / 36px 36px, linear-gradient(90deg, var(--ck-bp-grid) 1px, transparent 1px) 50% 50% / 36px 36px;
+	pointer-events: none;
+	-webkit-mask: radial-gradient(closest-side, #000, transparent);
+	mask: radial-gradient(closest-side, #000, transparent);
+}
+
+.ck-bp .ck-bp__say {
+	align-self: end;
+}
+
+.ck-bp .ck-bp__kicker {
+	margin: 0;
+	color: var(--ck-brand);
+	font-size: 14.5px;
+	font-weight: 800;
+	line-height: 1.8;
+}
+
+.ck-bp .ck-bp__title {
+	margin: 12px 0 0;
+	color: #0b1c4d;
+	font-size: clamp(30px, 2.9vw, 42px);
+	font-weight: 900;
+	line-height: 1.5;
+	text-wrap: balance;
+}
+
+.ck-bp .ck-bp__text {
+	max-width: 32em;
+	margin: 18px 0 0;
+	color: var(--ck-t2);
+	font-size: 16.5px;
+	line-height: 1.95;
+}
+
+.ck-bp .ck-bp__points {
+	display: grid;
+	grid-area: 2 / 1;
+	grid-template-columns: repeat(3, auto);
+	align-self: start;
+	justify-content: space-between;
+	gap: 0 40px;
+	margin: 44px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-bp .ck-bp__points > li {
+	position: relative;
+	min-width: 0;
+	margin: 0;
+}
+
+.ck-bp .ck-bp__points > li + li::before {
+	content: "";
+	position: absolute;
+	inset-block: 4px;
+	inset-inline-start: -20px;
+	width: 1px;
+	background: var(--ck-line-2);
+}
+
+.ck-bp .ck-bp__point {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: 17px;
+	font-weight: 900;
+	line-height: 1.55;
+}
+
+.ck-bp .ck-bp__points p {
+	max-width: 11.5em;
+	margin: 4px 0 0;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	line-height: 1.85;
+}
+
+/* ---------- نقشه ---------- */
+
+.ck-bp .ck-bp__sheet {
+	display: block;
+	grid-area: 1 / 2 / 3 / 3;
+	align-self: center;
+	justify-self: end;
+	width: 100%;
+	height: auto;
+	fill: none;
+	stroke-width: 1.5;
+}
+
+.ck-bp-ink { stroke: var(--ck-bp-ink); }
+.ck-bp-ink :is(.ck-bp-b, .ck-bp-h) { stroke: var(--ck-bp-dim); }
+.ck-bp .ck-bp-axis { stroke: var(--ck-bp-cut); stroke-dasharray: 20 5 4 5; stroke-width: 1.2; }
+.ck-bp-dims path { stroke: var(--ck-bp-dim); stroke-opacity: 0.65; stroke-width: 1; }
+.ck-bp-dims .ck-bp-tip { fill: var(--ck-bp-dim); stroke: none; }
+
+.ck-bp__sheet text {
+	direction: ltr;
+	fill: var(--ck-bp-dim);
+	font-size: 18px;
+	font-weight: 600;
+	text-anchor: middle;
+}
+
+.ck-bp-sec-line { stroke: var(--ck-bp-cut); stroke-linejoin: round; stroke-width: 2; }
+.ck-bp-sec-tip { fill: var(--ck-bp-cut); }
+.ck-bp-cut text { fill: #a96900; font-weight: 800; }

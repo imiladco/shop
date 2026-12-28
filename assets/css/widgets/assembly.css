@@ -1,0 +1,171 @@
+/** زمینه‌های فعالیت: مجموعه‌ای روی یک محور. --d و --p را assembly.js می‌دهد؛ بدون آن قطعه‌ها باز و خوانا هستند. */
+
+.ck-as {
+	--ck-as-h: 280px;
+	--ck-as-axis: #ffb21a;
+	--ck-as-grid: rgb(36 71 198 / 0.21);
+	--ck-as-shadow: rgb(11 28 77 / 0.24);
+	--ck-as-draft: var(--ck-brand);
+
+	position: relative;
+	isolation: isolate;
+}
+
+.ck-as::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -30px 0 -36px;
+	background: linear-gradient(var(--ck-as-grid) 1px, transparent 1px) 50% 50% / 40px 40px, linear-gradient(90deg, var(--ck-as-grid) 1px, transparent 1px) 50% 50% / 40px 40px;
+	pointer-events: none;
+	-webkit-mask: radial-gradient(50% 58% at 50% 56%, #000 12%, transparent);
+	mask: radial-gradient(50% 58% at 50% 56%, #000 12%, transparent);
+}
+
+.ck-as .ck-as__metal {
+	position: absolute;
+}
+
+.ck-as .ck-as__title {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: clamp(30px, 2.9vw, 42px);
+	font-weight: 900;
+	line-height: 1.45;
+}
+
+.ck-as .ck-as__text {
+	margin: 6px 0 0;
+	color: var(--ck-t2);
+	font-size: 16.5px;
+	line-height: 1.8;
+}
+
+.ck-as .ck-as__row {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-as .ck-as__row::before {
+	content: "";
+	position: absolute;
+	top: calc(var(--ck-as-h) / 2);
+	right: 0;
+	left: 0;
+	height: 1.5px;
+	background: repeating-linear-gradient(90deg, var(--ck-as-axis) 0 26px, transparent 26px 33px, var(--ck-as-axis) 33px 39px, transparent 39px 46px);
+}
+
+.ck-as .ck-as__row > li {
+	position: relative;
+	margin: 0;
+}
+
+.ck-as .ck-as__item {
+	--ck-as-pin: #b9c7ea;
+
+	display: block;
+	color: inherit;
+	text-align: center;
+	text-decoration: none;
+}
+
+.ck-as .ck-as__part {
+	position: relative;
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: var(--ck-as-h);
+	overflow: visible;
+	translate: calc(var(--d, 0px) * (1 - var(--p, 1)));
+	filter: drop-shadow(0 26px 16px var(--ck-as-shadow));
+}
+
+.ck-as .ck-as__part > g {
+	transform-origin: 100px 120px;
+	transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.ck-as .ck-as__say {
+	padding: 26px 12px 0;
+	opacity: clamp(0, (var(--p, 1) - 0.55) * 2.6, 1);
+}
+
+.ck-as .ck-as__say::before {
+	content: "";
+	display: block;
+	width: 2px;
+	height: 28px;
+	margin: -34px auto 12px;
+	background: var(--ck-as-pin);
+	transition: height 0.32s var(--ck-ease), margin 0.32s var(--ck-ease), background-color 0.18s;
+}
+
+.ck-as .ck-as__name {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: 17px;
+	font-weight: 900;
+	line-height: 28px;
+	transition: color 0.18s;
+}
+
+.ck-as .ck-as__say p {
+	margin: 4px 0 0;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	line-height: 25px;
+	text-wrap: balance;
+}
+
+@media (hover: hover) {
+	.ck-as .ck-as__item:hover {
+		--ck-as-pin: #ffb21a;
+	}
+
+	.ck-as .ck-as__item:hover .ck-as__part > g {
+		scale: 1.13;
+	}
+
+	.ck-as .ck-as__item:hover .ck-as__name {
+		color: var(--ck-brand);
+	}
+
+	.ck-as .ck-as__item:hover .ck-as__say::before {
+		height: 42px;
+		margin-top: -48px;
+	}
+}
+
+.ck-as a.ck-as__item:focus-visible {
+	border-radius: 18px;
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 2px;
+}
+
+/* ---------- جنس قطعه‌ها: فولاد s، کهربایی o، نقشه w ---------- */
+
+.ck-as-sb { fill: url(#ck-as-st-b); }
+.ck-as-sf { fill: url(#ck-as-st-f); stroke: #7484ab; stroke-width: 0.8; }
+.ck-as-sa { fill: #a9b8d8; stroke: #5e6e96; }
+.ck-as-sd { fill: #111d45; }
+.ck-as-sl { fill: none; stroke: #1f2d5c; stroke-width: 2; opacity: 0.55; }
+.ck-as-ob { fill: url(#ck-as-am-b); }
+.ck-as-of { fill: url(#ck-as-am-f); stroke: #b87506; stroke-width: 0.8; }
+.ck-as-od { fill: #5b3400; }
+.ck-as-ol { fill: none; stroke: #7a4700; stroke-width: 2; opacity: 0.6; }
+.ck-as-wb,
+.ck-as-wf,
+.ck-as-wd { fill: #fff; stroke: var(--ck-as-draft); stroke-linejoin: round; stroke-width: 1.8; }
+.ck-as-wl { fill: none; stroke: var(--ck-as-draft); stroke-opacity: 0.5; stroke-width: 1.1; }
+.ck-as-dim { fill: none; stroke: #e59400; stroke-width: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-as * {
+		transition: none !important;
+	}
+}

@@ -26,11 +26,12 @@ final class Renderer {
 			return '';
 		}
 
-		$html = '';
+		$panel = $fits && ! $c->to_page;
+		$html  = '';
 		foreach ( $items as $i => $item ) {
 			$logo  = self::logo( $c, $item );
-			$tag   = '' !== ( $links[ $i ]['href'] ?? '' ) ? 'a' : ( $fits ? 'button' : 'div' );
-			$data  = $fits ? ' data-name="' . esc_attr( $item['name'] ) . '" data-fits="' . implode( ',', array_slice( $fits->of[ $i ], 0, $c->fits_max ) ) . '" data-n="' . count( $fits->of[ $i ] ) . '"' : '';
+			$tag   = '' !== ( $links[ $i ]['href'] ?? '' ) ? 'a' : ( $panel ? 'button' : 'div' );
+			$data  = $panel ? ' data-name="' . esc_attr( $item['name'] ) . '" data-fits="' . implode( ',', array_slice( $fits->of[ $i ], 0, $c->fits_max ) ) . '" data-n="' . count( $fits->of[ $i ] ) . '"' : '';
 			$html .= '<li class="ck-br__item' . ( '' !== $logo ? ' has-logo' : '' ) . '"><' . $tag . ' class="ck-br__tile"' . Attrs::html( $links[ $i ] ?? [] ) . ( 'button' === $tag ? ' type="button"' : '' ) . $data . '>'
 				. ( '' !== $logo ? $logo : '<span class="ck-br__name" dir="auto">' . esc_html( $item['name'] ) . '</span>' )
 				. ( '' !== $item['note'] ? '<small class="ck-br__note" dir="auto">' . esc_html( $item['note'] ) . '</small>' : '' )
@@ -40,7 +41,7 @@ final class Renderer {
 
 		$class = 'ck-br' . ( $c->skeleton ? ' ck-br--sk' : '' ) . ( $edit && $c->skeleton_preview ? ' is-sk-preview' : '' ) . ( $fits ? ' has-fits' : '' );
 
-		return '<div class="' . $class . '" data-ck-br><ul class="ck-br__list" aria-label="' . esc_attr( '' !== $c->label ? $c->label : __( 'برندها', 'cnckaran-core' ) ) . '">' . $html . '</ul>' . ( $fits ? self::panel( $c, $fits, $ask ) : '' ) . '</div>';
+		return '<div class="' . $class . '" data-ck-br><ul class="ck-br__list" aria-label="' . esc_attr( '' !== $c->label ? $c->label : __( 'برندها', 'cnckaran-core' ) ) . '">' . $html . '</ul>' . ( $panel ? self::panel( $c, $fits, $ask ) : '' ) . '</div>';
 	}
 
 	private static function count_text( Config $c, int $n ): string {

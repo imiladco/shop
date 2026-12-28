@@ -121,10 +121,18 @@ trait Controls {
 		};
 		$this->start_controls_section( 'section_fits', [ 'label' => esc_html__( 'قطعه‌های هر برند', 'cnckaran-core' ) ] );
 		$this->add_control( 'fits', [
-			'label'       => esc_html__( 'باز شدن قطعه‌ها با زدن برند', 'cnckaran-core' ),
+			'label'       => esc_html__( 'تعداد قطعه‌های هر برند', 'cnckaran-core' ),
 			'type'        => Controls_Manager::SWITCHER,
 			'default'     => 'yes',
 			'description' => esc_html__( 'برند با نامش پیدا می‌شود؛ «نوشتهٔ زیر لوگو» هم نام دوم همان برند حساب می‌شود.', 'cnckaran-core' ),
+		] );
+		$this->add_control( 'tap', [
+			'label'       => esc_html__( 'با زدن برند', 'cnckaran-core' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'panel',
+			'options'     => [ 'panel' => esc_html__( 'قطعه‌هایش همان‌جا باز شود', 'cnckaran-core' ), 'page' => esc_html__( 'به صفحهٔ برند برود', 'cnckaran-core' ) ],
+			'description' => esc_html__( 'صفحهٔ هر برند، لینک همان ردیف است.', 'cnckaran-core' ),
+			'condition'   => $fits,
 		] );
 		$this->add_control( 'fits_taxonomy', [
 			'label'     => esc_html__( 'از کدام ویژگی محصول', 'cnckaran-core' ),

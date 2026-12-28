@@ -69,7 +69,7 @@ final class Fits {
 		}
 
 		$card = new Card( [ 'show_old_price' => '', 'image_size' => 'woocommerce_thumbnail' ] );
-		foreach ( $fits->of as $ids ) {
+		foreach ( $c->to_page ? [] : $fits->of as $ids ) {
 			foreach ( array_slice( $ids, 0, $c->fits_max ) as $id ) {
 				$product = isset( $fits->cards[ $id ] ) ? null : wc_get_product( $id );
 				if ( $product instanceof \WC_Product ) {

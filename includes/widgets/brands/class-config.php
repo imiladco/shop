@@ -39,6 +39,9 @@ final class Config {
 	/** @var bool با زدن برند، قطعه‌هایش زیر فهرست باز شوند */
 	public $fits = true;
 
+	/** @var bool کلیک صفحهٔ برند را باز می‌کند، نه پنل قطعه‌ها را */
+	public $to_page = false;
+
 	/** @var string */
 	public $fits_taxonomy = 'pa_machine-brand';
 
@@ -71,6 +74,7 @@ final class Config {
 		$c->label      = trim( (string) ( $s['aria_label'] ?? '' ) );
 
 		$c->fits          = 'yes' === ( $s['fits'] ?? 'yes' );
+		$c->to_page       = 'page' === ( $s['tap'] ?? '' );
 		$c->fits_taxonomy = sanitize_key( (string) ( $s['fits_taxonomy'] ?? 'pa_machine-brand' ) );
 		$c->fits_max      = min( 24, max( 1, absint( $s['fits_max'] ?? 8 ) ?: 8 ) );
 		$c->ask_link      = is_array( $s['ask_link'] ?? null ) ? $s['ask_link'] : [];

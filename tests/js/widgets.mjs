@@ -15,7 +15,7 @@ const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 const demo = ( name, settings ) => { process.env.DEMO = '1'; try { return widget( name, settings ); } finally { delete process.env.DEMO; } };
 
 /** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
-const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust', 'PageHead', 'Sections' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust', 'PageHead', 'Sections', 'Showcase', 'Assembly', 'Blueprint' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only', url: 'https://shop.test/' } ).window;
@@ -253,6 +253,28 @@ const tests = {
 		assert.ok( ! /NaN/.test( q( '.ck-qa__bed' ).getAttribute( 'style' ) ) );
 		all( '.ck-qa__tabs button' )[ 0 ].click();
 		assert.ok( all( '.ck-qa__item' ).every( ( e ) => ! e.hidden ) );
+	},
+
+	'about: still without motion; the cut line turns the drawing to metal'() {
+		for ( const [ name, script ] of [ [ 'Showcase\\Showcase', 'showcase' ], [ 'Assembly\\Assembly', 'assembly' ], [ 'Blueprint\\Blueprint', 'blueprint' ] ] ) {
+			const t = page( widget( name, {} ), [ 'shape', 'widgets/' + script ], { reduced: true } );
+			assert.ok( ! /(--p|--grow|--d|stroke-dash)/.test( t.w.document.body.innerHTML ), name );
+		}
+		const t = page( widget( 'Blueprint\\Blueprint', {} ), [ 'shape' ] );
+		let see;
+		const frames = [];
+		t.w.IntersectionObserver = class { constructor( fn ) { see = fn; } observe() {} disconnect() {} };
+		t.w.requestAnimationFrame = ( fn ) => frames.push( fn );
+		t.w.eval( source( 'widgets/blueprint' ) );
+		start( t.w );
+		const metal = t.q( '.ck-bp-win-metal' );
+		assert.equal( metal.getAttribute( 'width' ), '70' );
+		see( [ { isIntersecting: true } ] );
+		frames.shift()( 1 );
+		frames.shift()( 5000 );
+		assert.equal( metal.getAttribute( 'width' ), '400' );
+		assert.equal( t.q( '.ck-bp-late' ).style.opacity, '' );
+		assert.equal( frames.length, 0 );
 	},
 
 	'make and trust: cut to fit, no NaN'() {

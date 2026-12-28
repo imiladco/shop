@@ -1,0 +1,61 @@
+/* فقط در موبایل: محور ایستاده است و هر قطعه کنار نوشته‌اش؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-as {
+	--ck-small: 1;
+	--ck-as-h: 150px;
+}
+
+.ck-as .ck-as__title {
+	font-size: clamp(24px, 7vw, 36px);
+}
+
+.ck-as .ck-as__text {
+	font-size: 15.5px;
+}
+
+.ck-as .ck-as__row {
+	grid-template-columns: minmax(0, 1fr);
+	margin-top: 12px;
+}
+
+.ck-as .ck-as__row::before {
+	top: 0;
+	right: 65px;
+	bottom: 40px;
+	left: auto;
+	width: 1.5px;
+	height: auto;
+	background: repeating-linear-gradient(var(--ck-as-axis) 0 26px, transparent 26px 33px, var(--ck-as-axis) 33px 39px, transparent 39px 46px);
+}
+
+.ck-as .ck-as__item {
+	display: grid;
+	grid-template-columns: 132px minmax(0, 1fr);
+	align-items: center;
+	gap: 16px;
+	text-align: start;
+}
+
+.ck-as .ck-as__part {
+	translate: none;
+	rotate: -90deg;
+	filter: drop-shadow(-14px 0 10px var(--ck-as-shadow)); /* همراه قطعه می‌چرخد؛ سایه پایین می‌افتد */
+}
+
+.ck-as .ck-as__say {
+	padding: 0;
+	opacity: 1;
+}
+
+.ck-as .ck-as__say::before {
+	display: none;
+}
+
+.ck-as .ck-as__name {
+	font-size: 16.5px;
+}
+
+.ck-as .ck-as__say p {
+	font-size: 14px;
+	text-wrap: pretty;
+}

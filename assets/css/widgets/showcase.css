@@ -1,0 +1,307 @@
+/** معرفی با نشان. نشان یک قطعهٔ فلزی با ضخامت است؛ showcase.js نور و زاویه‌اش را با ماوس می‌چرخاند. */
+
+.ck-sw {
+	--ck-sw-mark: clamp(500px, 47vw, 680px);
+	--ck-sw-depth: 1;
+	--ck-sw-body: #3f64e6;
+	--ck-sw-body2: #0b1c4d;
+	--ck-sw-halo: #d5e0fd;
+	--ck-sw-dial: #2447c6;
+	--ck-sw-tool: #ffb21a;
+	--tx: 0;
+	--ty: 0;
+	--grow: 1;
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0 24px;
+}
+
+.ck-sw .ck-sw__title {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: clamp(40px, 4.3vw, 62px);
+	font-weight: 900;
+	line-height: 1.36;
+}
+
+.ck-sw .ck-sw__text {
+	max-width: 32em;
+	margin-top: 22px;
+	color: var(--ck-t2);
+	font-size: 16.5px;
+	line-height: 1.95;
+}
+
+.ck-sw .ck-sw__text p {
+	margin: 0;
+	color: inherit;
+	font: inherit;
+	text-wrap: pretty;
+}
+
+.ck-sw .ck-sw__text p + p {
+	margin-top: 12px;
+}
+
+.ck-sw .ck-sw__acts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 14px;
+	margin-top: 28px;
+}
+
+.ck-sw .ck-sw__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-height: 54px;
+	padding: 6px 26px;
+	border-radius: 14px;
+	background-color: var(--ck-brand);
+	color: #fff;
+	font-size: 15.5px;
+	font-weight: 800;
+	line-height: 1.6;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.18s, color 0.18s, scale 0.18s var(--ck-ease);
+}
+
+.ck-sw .ck-sw__button.is-ghost {
+	padding-inline: 14px;
+	background-color: transparent;
+	color: #0b1c4d;
+}
+
+.ck-sw a.ck-sw__button.is-primary:hover {
+	background-color: #0b1c4d;
+	color: #fff;
+}
+
+.ck-sw a.ck-sw__button.is-ghost:hover {
+	color: var(--ck-brand);
+}
+
+.ck-sw a.ck-sw__button:active {
+	scale: 0.97;
+}
+
+.ck-sw a:focus-visible {
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 3px;
+}
+
+.ck-sw .ck-sw__arrow {
+	font-size: 16px;
+	transition: translate 0.25s var(--ck-ease);
+}
+
+.ck-sw a:hover > .ck-sw__arrow {
+	translate: -4px 0;
+}
+
+/* ---------- نشان ---------- */
+
+.ck-sw .ck-sw__mark {
+	display: block;
+	width: var(--ck-sw-mark);
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	overflow: hidden;
+	fill: none;
+}
+
+.ck-sw .ck-sw-halo {
+	stroke: var(--ck-sw-halo);
+	stroke-linejoin: round;
+	stroke-width: 34px;
+	filter: blur(13px);
+	opacity: 0.75;
+}
+
+.ck-sw .ck-sw-halo use + use {
+	stroke-width: 10px;
+}
+
+.ck-sw .ck-sw-ring {
+	stroke: var(--ck-sw-dial);
+	stroke-opacity: 0.22;
+}
+
+.ck-sw .ck-sw-ticks {
+	stroke: var(--ck-sw-dial);
+	stroke-dasharray: 0.5 2.5;
+	stroke-dashoffset: -1.2;
+	stroke-opacity: 0.34;
+	stroke-width: 5px;
+}
+
+.ck-sw .ck-sw-ticks.is-long {
+	stroke-dasharray: 0.6 29.4;
+	stroke-dashoffset: -15;
+	stroke-opacity: 0.8;
+	stroke-width: 13px;
+}
+
+.ck-sw .ck-sw-arc {
+	stroke: var(--ck-sw-tool);
+	stroke-dasharray: 34 146;
+	stroke-dashoffset: -60;
+	stroke-linecap: round;
+	stroke-width: 3px;
+}
+
+.ck-sw .ck-sw-turn {
+	transform-origin: 135px 135px;
+}
+
+.ck-sw .ck-sw-axis {
+	stroke: var(--ck-sw-tool);
+	stroke-dasharray: 20 5 4 5;
+	stroke-width: 1.3px;
+}
+
+.ck-sw .ck-sw-shadow {
+	transform: translate(calc((13px - 12px * var(--tx)) * var(--grow)), calc((26px - 10px * var(--ty)) * var(--grow)));
+	fill: #0b1c4d;
+	fill-rule: evenodd;
+	filter: blur(13px);
+	opacity: 0.34;
+}
+
+.ck-sw .ck-sw-body {
+	fill: var(--ck-sw-body);
+	fill-rule: evenodd;
+}
+
+/* لبهٔ جلو روشن‌تر، ته قطعه تاریک‌تر */
+@supports (color: color-mix(in srgb, red, blue)) {
+	.ck-sw .ck-sw-body use {
+		fill: color-mix(in srgb, var(--ck-sw-body2) calc(22% + var(--i) * 5.5%), var(--ck-sw-body));
+	}
+}
+
+.ck-sw .ck-sw-body use {
+	transform: translate(calc((0.5px - 0.6px * var(--tx)) * var(--i) * var(--ck-sw-depth) * var(--grow)), calc((0.72px - 0.55px * var(--ty)) * var(--i) * var(--ck-sw-depth) * var(--grow)));
+}
+
+.ck-sw .ck-sw-body use:first-child {
+	fill: var(--ck-sw-body2);
+}
+
+.ck-sw .ck-sw-photo {
+	transform: translate(calc(-11px * var(--tx)), calc(-8px * var(--ty)));
+}
+
+.ck-sw .ck-sw-edge {
+	stroke-width: 5px;
+}
+
+.ck-sw .ck-sw-shine {
+	transform: translateX(-60px);
+	opacity: 0;
+}
+
+.ck-sw .ck-sw-tool {
+	stroke: var(--ck-sw-tool);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 4px;
+	opacity: 0;
+}
+
+.ck-sw .ck-sw-tip {
+	stroke: #ffc64f;
+	stroke-linecap: round;
+	stroke-width: 1.8px;
+	opacity: 0;
+}
+
+.ck-sw .ck-sw-tip circle {
+	stroke: none;
+}
+
+.ck-sw.is-live .ck-sw-turn {
+	animation: ck-sw-turn 120s linear infinite;
+}
+
+.ck-sw.is-off .ck-sw-turn {
+	animation-play-state: paused;
+}
+
+.ck-sw.is-shine .ck-sw-shine {
+	animation: ck-sw-shine 1.25s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+@keyframes ck-sw-turn {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes ck-sw-shine {
+	from { transform: translateX(-60px); opacity: 1; }
+	to { transform: translateX(440px); opacity: 1; }
+}
+
+/* ---------- مشخصات ---------- */
+
+.ck-sw .ck-sw__facts {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: repeat(4, auto);
+	justify-content: space-between;
+	gap: 0 48px;
+	margin: 20px 0 0;
+	padding: 28px 0 0;
+	border-top: 1px solid var(--ck-line-2);
+}
+
+.ck-sw .ck-sw__facts > div {
+	position: relative;
+	min-width: 0;
+}
+
+.ck-sw .ck-sw__facts > div + div::before {
+	content: "";
+	position: absolute;
+	inset-block: 4px;
+	inset-inline-start: -24px;
+	width: 1px;
+	background: var(--ck-line-2);
+}
+
+.ck-sw .ck-sw__facts dt {
+	margin: 0;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	font-weight: 500;
+	line-height: 24px;
+}
+
+.ck-sw .ck-sw__facts dd {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: clamp(20px, 1.7vw, 24px);
+	font-weight: 900;
+	line-height: 1.55;
+}
+
+.ck-sw .ck-sw__facts small {
+	display: block;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	font-weight: 500;
+	line-height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-sw * {
+		animation: none !important;
+		transition: none !important;
+	}
+}
