@@ -668,11 +668,11 @@
 
 		--pad: 20px;
 		--ck-bt-fs: 15px;
-		--ck-wy-chip: 28px;
-		--ck-wy-chip-r: 8px;
-		--ck-wy-icon: 16px;
-		--ck-wy-title: 15px;
-		--ck-wy-title-lh: 25px;
+		--ck-wy-chip: 36px;
+		--ck-wy-chip-r: 11px;
+		--ck-wy-icon: 20px;
+		--ck-wy-title: clamp(11px, 3.7cqw, 14px);
+		--ck-wy-title-lh: 24px;
 		--ck-wy-text-show: none;
 
 		height: var(--ck-he-h, clamp(390px, 100svh - 400px, 420px));
@@ -703,7 +703,36 @@
 
 	:where(.ck-he__slide) :not(i).e-con.ck-he-side {
 		--width: auto;
-		inset: calc(250 * var(--u)) var(--pad) calc(134px + var(--tail));
+		--justify-content: center;
+		inset: calc(222 * var(--u)) var(--pad) calc(122px + var(--tail));
+	}
+
+	/* سه راه کنار هم، کارت‌های هم‌اندازه: آیکون بالا، نام پایین */
+	.ck-he .ck-he-side > .elementor-widget-cnckaran-ways {
+		flex: none;
+	}
+
+	.ck-he .ck-he-side .ck-wy {
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+		gap: 8px;
+		height: auto;
+	}
+
+	.ck-he .ck-he-side .ck-wy__item + .ck-wy__item {
+		border-top: 0;
+	}
+
+	.ck-he .ck-he-side .ck-wy__way {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		align-content: center;
+		gap: 8px;
+		padding: 12px 2px 10px;
+		border-radius: 14px;
+		background-color: color-mix(in srgb, currentColor 10%, transparent);
+		text-align: center;
+		white-space: nowrap;
 	}
 }
 
