@@ -161,12 +161,6 @@
 	transform-origin: 135px 135px;
 }
 
-.ck-sw .ck-sw-axis {
-	stroke: var(--ck-sw-tool);
-	stroke-dasharray: 20 5 4 5;
-	stroke-width: 1.3px;
-}
-
 .ck-sw .ck-sw-shadow {
 	transform: translate(calc((13px - 12px * var(--tx)) * var(--grow)), calc((26px - 10px * var(--ty)) * var(--grow)));
 	fill: #0b1c4d;

@@ -100,6 +100,7 @@
 /* ---------- نقشه ---------- */
 
 .ck-bp .ck-bp__sheet {
+	touch-action: pan-y;
 	display: block;
 	grid-area: 1 / 2 / 3 / 3;
 	align-self: center;

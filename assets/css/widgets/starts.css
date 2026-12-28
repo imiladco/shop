@@ -1,0 +1,135 @@
+/** راه‌های شروع: چند کار کنار هم، هرکدام با نقاشی خودش. */
+
+.ck-gt {
+	--ck-gt-art: 200px;
+	--ck-gt-gap: 72px;
+}
+
+.ck-gt :is(p, ul, li) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-gt .ck-gt__defs {
+	position: absolute;
+}
+
+.ck-gt .ck-gt__title {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: clamp(30px, 2.9vw, 42px);
+	font-weight: 900;
+	line-height: 1.45;
+}
+
+.ck-gt .ck-gt__text {
+	max-width: 33em;
+	margin-top: 10px;
+	color: var(--ck-t2);
+	font-size: 16.5px;
+	line-height: 1.95;
+}
+
+.ck-gt .ck-gt__list {
+	display: grid;
+	grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	gap: 0 var(--ck-gt-gap);
+	margin-top: 34px;
+}
+
+.ck-gt .ck-gt__list > li {
+	position: relative;
+}
+
+.ck-gt .ck-gt__list > li + li::before {
+	content: "";
+	position: absolute;
+	inset-block: 4px;
+	inset-inline-start: calc(var(--ck-gt-gap) / -2);
+	width: 1px;
+	background: var(--ck-line-2);
+}
+
+.ck-gt .ck-gt__item {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.ck-gt a.ck-gt__item:focus-visible {
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 8px;
+	border-radius: 8px;
+}
+
+.ck-gt .ck-gt__art {
+	display: block;
+	width: var(--ck-gt-art);
+	max-width: 100%;
+	margin-bottom: 14px;
+	transition: translate 0.32s var(--ck-ease);
+}
+
+.ck-gt .ck-gt__art :is(svg, img) {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	overflow: visible;
+	object-fit: contain;
+}
+
+.ck-gt .ck-gt__name {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: 17.5px;
+	font-weight: 900;
+	line-height: 1.65;
+}
+
+.ck-gt .ck-gt__about {
+	display: block;
+	margin-top: 2px;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	line-height: 1.85;
+}
+
+.ck-gt .ck-gt__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 44px;
+	margin-top: 8px;
+	color: var(--ck-brand);
+	font-size: 15.5px;
+	font-weight: 800;
+}
+
+.ck-gt .ck-gt__arrow {
+	font-size: 16px;
+	transition: translate 0.25s var(--ck-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ck-gt a:hover .ck-gt__art {
+		translate: -8px 0;
+	}
+
+	.ck-gt a:hover .ck-gt__arrow {
+		translate: -4px 0;
+	}
+}
+
+/* ---------- نقاشی‌ها ---------- */
+
+.ck-gt .ck-gt-s1 { fill: var(--ck-gt-a); }
+.ck-gt .ck-gt-s2 { fill: var(--ck-gt-b); stroke: #7484ab; stroke-width: 0.7; }
+.ck-gt .ck-gt-s3 { fill: #111d45; }
+.ck-gt .ck-gt-l1 { fill: #fff; stroke: var(--ck-brand); stroke-width: 1.7; }
+.ck-gt .ck-gt-l2 { fill: none; stroke: #f0a00c; stroke-width: 1.4; }
+.ck-gt .ck-gt-k1 { fill: #ffd98a; }
+.ck-gt .ck-gt-k2 { fill: #ffb931; }
+.ck-gt .ck-gt-k3 { fill: #e39300; }
+.ck-gt .ck-gt-k4 { fill: #fff; opacity: 0.75; }

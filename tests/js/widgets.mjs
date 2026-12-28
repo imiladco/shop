@@ -15,7 +15,7 @@ const tick = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
 const demo = ( name, settings ) => { process.env.DEMO = '1'; try { return widget( name, settings ); } finally { delete process.env.DEMO; } };
 
 /** سند jsdom هنوز «در حال بارگذاری» است؛ همان init عمومی را صدا بزن */
-const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust', 'PageHead', 'Sections', 'Showcase', 'Assembly', 'Blueprint' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
+const start = ( w ) => [ 'Hero', 'Joint', 'Links', 'Brands', 'Identity', 'SiteHeader', 'Stock', 'Make', 'Posts', 'Trust', 'PageHead', 'Sections', 'Showcase', 'Assembly', 'Blueprint', 'Intro', 'Hours' ].forEach( ( name ) => w[ 'cnckaran' + name ]?.init() );
 
 function page( html, scripts, { width = 1200, height = 560, reduced = false, small = false } = {} ) {
 	const w = new JSDOM( `<html dir="rtl"><body>${ html }</body></html>`, { runScripts: 'outside-only', url: 'https://shop.test/' } ).window;
@@ -244,23 +244,76 @@ const tests = {
 		assert.equal( all( '.ck-lt__from [aria-pressed=true]' ).length, 1 );
 	},
 
-	'sections: a group keeps its own questions'() {
-		const items = [ [ 'الف', 'خرید' ], [ 'ب', 'ارسال' ], [ 'ج', 'ارسال' ] ].map( ( [ item_title, item_group ] ) => ( { item_title, item_group, item_text: 'x' } ) );
-		const { q, all } = page( widget( 'Sections\\Sections', { items } ), [ 'shape', 'widgets/sections' ], { reduced: true } );
-		assert.ok( q( '.ck-qa' ).classList.contains( 'is-ready' ) );
-		all( '.ck-qa__tabs button' )[ 2 ].click();
-		assert.deepEqual( all( '.ck-qa__item' ).map( ( e ) => e.hidden ), [ true, false, false ] );
-		assert.ok( ! /NaN/.test( q( '.ck-qa__bed' ).getAttribute( 'style' ) ) );
-		all( '.ck-qa__tabs button' )[ 0 ].click();
-		assert.ok( all( '.ck-qa__item' ).every( ( e ) => ! e.hidden ) );
+	'sections: search leaves the questions that match'() {
+		const items = [ [ 'قیمت قطعهٔ كولت؟', 'خرید', 'پیش‌فاکتور' ], [ 'کی می‌رسد؟', 'ارسال', 'تا ۲ روز' ], [ 'با چه؟', 'ارسال', 'پست' ] ].map( ( [ item_title, item_group, item_text ] ) => ( { item_title, item_group, item_text } ) );
+		const { w, q, all } = page( widget( 'Intro\\Intro', { kind: 'search', object: 'question' } ) + widget( 'Sections\\Sections', { items } ), [ 'shape', 'cut', 'clock', 'widgets/intro', 'widgets/sections' ], { reduced: true } );
+		const ask = ( text ) => {
+			q( '.ck-in__find input' ).value = text;
+			q( '.ck-in__find input' ).dispatchEvent( new w.Event( 'input' ) );
+			return all( '.ck-qa__item' ).map( ( e ) => ( e.hidden ? 0 : e.open ? 2 : 1 ) ).join( '' );
+		};
+		assert.equal( ask( 'کولت' ), '200', 'arabic kaf' );
+		assert.ok( all( '.ck-qa__group' )[ 1 ].hidden );
+		assert.equal( ask( '2 روز' ).slice( 1 ), '20' );
+		assert.equal( ask( 'ارسال' ), '022', 'the topic counts' );
+		assert.equal( ask( 'هیچ' ), '000' );
+		assert.match( q( '.ck-in__told' ).textContent, /اینجا نیست/ );
+		assert.equal( ask( '' ), '111' );
+		assert.equal( q( '.ck-in__told' ).textContent, '' );
+	},
+
+	'sections: steps lock together, browser memory counts and clears'() {
+		const html = widget( 'Sections\\Sections', { look: 'doc', items: [ { item_title: 'الف', item_text: '<ol><li>یک</li><li>دو</li><li>سه</li></ol>', item_memory: 'yes' } ] } );
+		const t = page( html, [ 'shape' ], { reduced: true } );
+		t.w.sessionStorage.setItem( 'ck-quote', '[{"name":"x"},{"name":"y"}]' );
+		let forgot = 0;
+		t.w.addEventListener( 'cnckaran:forget', () => forgot++ );
+		t.w.eval( source( 'widgets/sections' ) );
+		start( t.w );
+		t.all( '.ck-qa__text > ol > li' ).forEach( ( li ) => assert.match( li.getAttribute( 'style' ) || '', /ck-qa-step: ?path\((?!.*NaN)/ ) );
+		const says = () => t.all( '[data-key]' ).map( ( e ) => e.textContent );
+		assert.deepEqual( says(), [ 'خالی', '۲' ] );
+		t.q( '.ck-qa__memory button' ).click();
+		assert.deepEqual( [ says(), forgot, t.q( '.ck-qa__memory button' ).disabled, t.w.sessionStorage.length ], [ [ 'خالی', 'خالی' ], 1, true, 0 ] );
+	},
+
+	'clock: open, closed and the next working day, in Tehran'() {
+		const { w } = page( '', [ 'clock' ] );
+		const day = [ 540, 1050 ], hours = [ day, day, day, day, day, null, null ];
+		const at = ( iso ) => w.cnckaranClock.state( hours, new Date( iso + '+03:30' ) );
+		assert.deepEqual( [ at( '2026-12-28T10:00' ).day, at( '2026-12-28T10:00' ).text ], [ 2, 'دفتر باز است، تا ساعت ۱۷:۳۰' ] );
+		assert.match( at( '2026-12-28T08:00' ).text, /امروز از ساعت ۹$/ );
+		assert.match( at( '2026-12-28T18:00' ).text, /فردا از/ );
+		assert.match( at( '2026-12-30T18:00' ).text, /؛ شنبه از/ );
+		assert.match( at( '2027-01-01T10:00' ).text, /فردا از/ );
+		assert.equal( w.cnckaranClock.state( Array( 7 ).fill( null ) ).text, '' );
+	},
+
+	async 'copy: the text, the link of a clause, a phone only by mouse'() {
+		const { w, q } = page( '<button data-ck-copy="الف"></button><a id="l" href="#c2" data-ck-copy></a><a id="t" href="tel:+98" data-ck-copy="021"></a>', [ 'copy' ] );
+		const got = [];
+		Object.defineProperty( w.navigator, 'clipboard', { value: { writeText: async ( t ) => got.push( t ) } } );
+		q( 'button' ).click();
+		q( '#l' ).click();
+		const tap = new w.MouseEvent( 'click', { bubbles: true, cancelable: true, detail: 1 } );
+		let left;
+		w.addEventListener( 'click', ( e ) => {
+			left = ! e.defaultPrevented;
+			e.preventDefault();
+		} );
+		q( '#t' ).dispatchEvent( tap );
+		await tick( 5 );
+		assert.deepEqual( got, [ 'الف', 'https://shop.test/#c2' ] );
+		assert.ok( left, 'a tap without a mouse still calls' );
+		assert.ok( q( '.ck-toast.is-on' ) );
 	},
 
 	'about: still without motion; the cut line turns the drawing to metal'() {
 		for ( const [ name, script ] of [ [ 'Showcase\\Showcase', 'showcase' ], [ 'Assembly\\Assembly', 'assembly' ], [ 'Blueprint\\Blueprint', 'blueprint' ] ] ) {
-			const t = page( widget( name, {} ), [ 'shape', 'widgets/' + script ], { reduced: true } );
+			const t = page( widget( name, {} ), [ 'shape', 'cut', 'widgets/' + script ], { reduced: true } );
 			assert.ok( ! /(--p|--grow|--d|stroke-dash)/.test( t.w.document.body.innerHTML ), name );
 		}
-		const t = page( widget( 'Blueprint\\Blueprint', {} ), [ 'shape' ] );
+		const t = page( widget( 'Blueprint\\Blueprint', {} ), [ 'shape', 'cut' ] );
 		let see;
 		const frames = [];
 		t.w.IntersectionObserver = class { constructor( fn ) { see = fn; } observe() {} disconnect() {} };

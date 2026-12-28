@@ -68,7 +68,7 @@ trait Controls {
 			'body2' => esc_html__( 'رنگ لبهٔ بدنه', 'cnckaran-core' ),
 			'halo'  => esc_html__( 'رنگ هاله', 'cnckaran-core' ),
 			'dial'  => esc_html__( 'رنگ حلقهٔ مدرج', 'cnckaran-core' ),
-			'tool'  => esc_html__( 'رنگ ابزار و محورها', 'cnckaran-core' ),
+			'tool'  => esc_html__( 'رنگ ابزار و کمان حلقه', 'cnckaran-core' ),
 		] as $key => $label ) {
 			$this->kit_color( 'mark_' . $key, $label, $root, '--ck-sw-' . $key . ': {{VALUE}};' );
 		}

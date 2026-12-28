@@ -40,6 +40,10 @@
 				this.open( it && it.name ? it : null );
 			} );
 			this.draw();
+			window.addEventListener( 'cnckaran:forget', () => { // «پاک کردن حافظهٔ مرورگر» در برگهٔ حریم خصوصی
+				this.items = [];
+				this.draw();
+			} );
 		}
 
 		/* ---------- خواندن نوشته ---------- */

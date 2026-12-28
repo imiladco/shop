@@ -45,7 +45,7 @@ class Sections extends Widget_Base {
 	protected function render(): void {
 		$this->guard( function () {
 			$c = Config::from_settings( $this->get_settings_for_display() );
-			echo Renderer::render( $c, 'ck-qa-' . $this->get_id() ); // phpcs:ignore WordPress.Security.EscapeOutput -- Renderer escapes.
+			echo Renderer::render( $c, 'ck-qa-' . $this->get_id(), $this->link_attrs( 'ck_qa_more', $c->more_link ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Renderer escapes.
 		} );
 	}
 }

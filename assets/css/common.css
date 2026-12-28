@@ -96,6 +96,10 @@
 .ck-sw,
 .ck-as,
 .ck-bp,
+.ck-in,
+.ck-fc,
+.ck-hr,
+.ck-gt,
 .ck-po,
 .ck-jo,
 .ck-id,
@@ -116,6 +120,33 @@
 	--ck-sk-base: #eef0f4;
 	--ck-sk-shine: #fafbfd;
 	--ck-sk-speed: 1.5s;
+}
+
+/* ---------- پیام کوتاه copy.js ---------- */
+
+.ck-toast {
+	position: fixed;
+	z-index: 99999;
+	bottom: max(110px, env(safe-area-inset-bottom));
+	left: 50%;
+	padding: 11px 20px;
+	border-radius: 14px;
+	background: #0b1c4d;
+	box-shadow: 0 14px 34px -12px rgb(11 28 77 / 0.6);
+	color: #fff;
+	font-size: 14.5px;
+	font-weight: 700;
+	line-height: 1.7;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	translate: -50% 12px;
+	transition: opacity 0.2s, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ck-toast.is-on {
+	opacity: 1;
+	translate: -50% 0;
 }
 
 /* ---------- اسکلتون ---------- */

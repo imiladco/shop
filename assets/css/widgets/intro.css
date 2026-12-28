@@ -1,0 +1,391 @@
+/** سربرگ با قطعه: متن یک طرف، قطعه‌ای نیمه‌نقشه طرف دیگر، روی کاغذ شطرنجی که محو می‌شود. */
+
+.ck-in {
+	--ck-in-h: clamp(400px, 40vw, 560px);
+	--ck-in-ink: #0b1c4d;
+	--ck-in-dim: var(--ck-brand);
+	--ck-in-cut: #ffb21a;
+	--ck-in-grid: rgb(36 71 198 / 0.12);
+
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 0 clamp(24px, 4vw, 60px);
+	min-height: clamp(440px, 42vw, 590px);
+}
+
+.ck-in::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -20px auto -20px 0;
+	width: 66%;
+	background: linear-gradient(var(--ck-in-grid) 1px, transparent 1px) 50% 50% / 36px 36px, linear-gradient(90deg, var(--ck-in-grid) 1px, transparent 1px) 50% 50% / 36px 36px;
+	pointer-events: none;
+	-webkit-mask: radial-gradient(closest-side, #000, transparent);
+	mask: radial-gradient(closest-side, #000, transparent);
+}
+
+.ck-in :is(p, ul) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-in .ck-in__title {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: clamp(40px, 4.3vw, 62px);
+	font-weight: 900;
+	line-height: 1.36;
+	text-wrap: balance;
+}
+
+.ck-in .ck-in__text {
+	max-width: 33em;
+	margin-top: 10px;
+	color: var(--ck-t2);
+	font-size: 16.5px;
+	line-height: 1.95;
+	text-wrap: pretty;
+}
+
+.ck-in :is(a, button):focus-visible {
+	outline: 2px solid var(--ck-brand);
+	outline-offset: 3px;
+}
+
+/* ---------- دکمه‌ها ---------- */
+
+.ck-in .ck-in__acts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 22px;
+	margin-top: 28px;
+}
+
+.ck-in .ck-in__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	box-sizing: border-box;
+	min-height: 52px;
+	margin: 0;
+	padding: 6px 24px;
+	border: 0;
+	border-radius: 14px;
+	background-color: var(--ck-brand);
+	box-shadow: none;
+	color: #fff;
+	font-size: 15.5px;
+	font-weight: 800;
+	line-height: 1.6;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.18s, color 0.18s, scale 0.18s var(--ck-ease);
+}
+
+.ck-in .ck-in__button.is-line {
+	background-color: #fff;
+	box-shadow: inset 0 0 0 1px var(--ck-line-2);
+	color: var(--ck-ink);
+}
+
+.ck-in .ck-in__button.is-primary:hover {
+	background-color: #0b1c4d;
+	color: #fff;
+}
+
+.ck-in .ck-in__button.is-line:hover {
+	background-color: var(--ck-tint);
+	color: var(--ck-brand);
+}
+
+.ck-in .ck-in__button:active {
+	scale: 0.97;
+}
+
+.ck-in .ck-in__icon {
+	font-size: 21px;
+}
+
+.ck-in .ck-in__stamp {
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	line-height: 1.8;
+}
+
+/* ---------- تماس ---------- */
+
+.ck-in.is-contact .ck-in__title {
+	font-size: clamp(30px, 2.9vw, 42px);
+	line-height: 1.45;
+}
+
+.ck-in .ck-in__now {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	font-weight: 700;
+	line-height: 1.8;
+}
+
+.ck-in .ck-in__now[hidden] {
+	display: none;
+}
+
+.ck-in .ck-in__now i {
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #f0a00c;
+}
+
+.ck-in .ck-in__now.is-open {
+	color: #14703d;
+}
+
+.ck-in .ck-in__now.is-open i {
+	background: #1fa45b;
+	box-shadow: 0 0 0 5px rgb(31 164 91 / 0.16);
+}
+
+.ck-in .ck-in__big {
+	display: block;
+	width: fit-content;
+	margin-top: 2px;
+	color: var(--ck-brand);
+	font-size: clamp(44px, 5.7vw, 82px);
+	font-weight: 900;
+	line-height: 1.32;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color 0.18s;
+}
+
+.ck-in .ck-in__big:hover {
+	color: #0b1c4d;
+}
+
+.ck-in .ck-in__note {
+	margin-top: 10px;
+	color: var(--ck-t2);
+	font-size: 16.5px;
+	line-height: 1.95;
+}
+
+.ck-in .ck-in__cells {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 30px;
+	margin-top: 14px;
+}
+
+.ck-in .ck-in__cell {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	color: #0b1c4d;
+	font-size: 20px;
+	font-weight: 800;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color 0.18s;
+}
+
+.ck-in .ck-in__cell:hover {
+	color: var(--ck-brand);
+}
+
+.ck-in .ck-in__cell .ck-in__icon {
+	color: var(--ck-brand);
+	font-size: 20px;
+}
+
+.ck-in .ck-in__chat {
+	margin-top: 20px;
+	padding-top: 22px;
+	border-top: 1px solid var(--ck-line-2);
+}
+
+.ck-in .ck-in__chat .ck-in__text {
+	margin: 0;
+	font-size: 14.5px;
+	line-height: 1.9;
+}
+
+.ck-in .ck-in__chat ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.ck-in .ck-in__chat li {
+	margin: 0;
+}
+
+.ck-in .ck-in__chat a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding-inline: 14px 16px;
+	border-radius: 14px;
+	background-color: #eef2fd;
+	color: #0b1c4d;
+	font-size: 15px;
+	font-weight: 800;
+	text-decoration: none;
+	transition: background-color 0.18s, color 0.18s;
+}
+
+.ck-in .ck-in__chat .ck-in__icon {
+	color: var(--ck-brand);
+	font-size: 23px;
+	transition: color 0.18s;
+}
+
+.ck-in .ck-in__chat a:hover {
+	background-color: var(--ck-brand);
+	color: #fff;
+}
+
+.ck-in .ck-in__chat a:hover .ck-in__icon {
+	color: #fff;
+}
+
+/* ---------- جستجو ---------- */
+
+.ck-in .ck-in__find {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	max-width: 560px;
+	height: 68px;
+	margin: 30px 0 0;
+	padding: 8px;
+	padding-inline-start: 20px;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1.5px #0b1c4d;
+	transition: box-shadow 0.18s;
+}
+
+.ck-in .ck-in__find:focus-within {
+	box-shadow: inset 0 0 0 2px var(--ck-brand), 0 0 0 4px #eef2fd;
+}
+
+.ck-in .ck-in__find > .ck-in__icon {
+	color: var(--ck-brand);
+	font-size: 23px;
+}
+
+.ck-in .ck-in__find input {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	margin: 0;
+	padding: 0 12px;
+	border: 0;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	color: #0b1c4d;
+	font-size: 17px;
+	font-weight: 600;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.ck-in .ck-in__find input::placeholder {
+	color: var(--ck-t3);
+	opacity: 1;
+}
+
+.ck-in .ck-in__find input::-webkit-search-cancel-button {
+	display: none;
+}
+
+.ck-in .ck-in__told {
+	min-height: 28px;
+	margin-top: 10px;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 28px;
+}
+
+/* ---------- قطعه ---------- */
+
+.ck-in .ck-in__sheet {
+	justify-self: end;
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: var(--ck-in-h);
+	overflow: visible;
+	fill: none;
+	stroke-linejoin: round;
+	stroke-width: 1.6;
+	touch-action: pan-y;
+}
+
+.ck-in .ck-in-ink { stroke: var(--ck-in-ink); }
+.ck-in .ck-in-ink .ck-in-b { stroke: var(--ck-in-dim); }
+.ck-in .ck-in-grad { stroke: #16203f; stroke-opacity: 0.8; stroke-width: 1.5; }
+.ck-in .ck-in-dims path { stroke: var(--ck-in-dim); stroke-opacity: 0.65; stroke-width: 1; }
+.ck-in .ck-in-dims .ck-in-tip { fill: var(--ck-in-dim); stroke: none; }
+.ck-in .ck-in-dims .ck-in-axis { stroke: var(--ck-in-cut); stroke-dasharray: 20 5 4 5; stroke-opacity: 1; stroke-width: 1.2; }
+.ck-in .ck-in-cut path { stroke: var(--ck-in-cut); stroke-linecap: round; stroke-width: 2.2; }
+
+.ck-in .ck-in__sheet text {
+	direction: ltr;
+	fill: var(--ck-in-dim);
+	stroke: none;
+	font-size: 18px;
+	font-weight: 600;
+	text-anchor: middle;
+}
+
+.ck-in .ck-in__sheet :is(.ck-in-n1, .ck-in-n2) {
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.ck-in .ck-in__sheet .ck-in-n1 {
+	fill: #16203f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ck-in * {
+		transition: none !important;
+	}
+}
+
+/* برگه‌ای که دکمهٔ چاپ دارد: فقط عنوان و متن سند */
+@media print {
+	body:has([data-ck-print]) :is(.elementor-location-header, .elementor-location-footer, .ck-in__sheet, .ck-in [data-ck-print], .ck-fc, .ck-qa__index, .ck-qa__link, .ck-qa__memory, .ck-toast, #wpadminbar) {
+		display: none !important;
+	}
+
+	.ck-in {
+		display: block;
+		min-height: 0;
+	}
+
+	.ck-in::before {
+		display: none;
+	}
+}

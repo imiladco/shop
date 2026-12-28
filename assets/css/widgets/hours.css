@@ -1,0 +1,98 @@
+/** ساعت کاری: هفته روی یک نوار؛ نشانهٔ کهربایی جای همین لحظه است. */
+
+.ck-hr {
+	--ck-hr-bar: var(--ck-brand);
+	--ck-hr-now: #ffb21a;
+}
+
+.ck-hr .ck-hr__title {
+	margin: 0;
+	color: #0b1c4d;
+	font-size: clamp(30px, 2.9vw, 42px);
+	font-weight: 900;
+	line-height: 1.45;
+}
+
+.ck-hr .ck-hr__days {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ck-hr .ck-hr__title + .ck-hr__days {
+	margin-top: 26px;
+}
+
+.ck-hr .ck-hr__days li {
+	position: relative;
+	margin: 0;
+	padding-top: 24px;
+}
+
+.ck-hr .ck-hr__days li::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 4px;
+	background: var(--ck-hr-bar);
+}
+
+.ck-hr .ck-hr__days li:first-child::before {
+	border-start-start-radius: 2px;
+	border-end-start-radius: 2px;
+}
+
+.ck-hr .ck-hr__days li:last-child::before {
+	border-start-end-radius: 2px;
+	border-end-end-radius: 2px;
+}
+
+.ck-hr .ck-hr__days .is-off::before {
+	background: var(--ck-line-2);
+}
+
+.ck-hr .ck-hr__day {
+	display: block;
+	color: #0b1c4d;
+	font-size: 17.5px;
+	font-weight: 900;
+	line-height: 1.65;
+}
+
+.ck-hr .is-today .ck-hr__day[data-today]::after {
+	content: "\200c" attr(data-today); /* نیم‌فاصله: «دوشنبه» به آن نچسبد */
+	margin-inline-start: 6px;
+	color: #a96900;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.ck-hr .ck-hr__time {
+	display: block;
+	color: var(--ck-t2);
+	font-size: 14.5px;
+	line-height: 24px;
+}
+
+.ck-hr .is-off :is(.ck-hr__day, .ck-hr__time) {
+	color: var(--ck-t3);
+}
+
+.ck-hr .ck-hr__days i {
+	position: absolute;
+	top: -8px;
+	inset-inline-start: calc(var(--h, 0) * 100%);
+	display: none;
+	width: 6px;
+	height: 20px;
+	margin-inline-start: -3px;
+	border-radius: 3px;
+	background: var(--ck-hr-now);
+	box-shadow: 0 0 0 3px #fff;
+}
+
+.ck-hr .is-today i {
+	display: block;
+}

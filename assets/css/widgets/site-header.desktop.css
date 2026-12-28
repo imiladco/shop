@@ -812,5 +812,7 @@
 
 /* مقصد لینک‌های داخل صفحه زیر هدر چسبیده نماند */
 html:has(.ck-hd--sticky) {
-	scroll-padding-top: calc(var(--wp-admin--admin-bar--height, 0px) + 116px);
+	--ck-head: 116px; /* ستون‌های چسبیدهٔ ویجت‌های دیگر هم زیر آن می‌مانند */
+
+	scroll-padding-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--ck-head));
 }

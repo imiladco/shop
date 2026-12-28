@@ -1,0 +1,86 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-in {
+	--ck-small: 1;
+	--ck-in-h: min(92vw, 430px);
+
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 0;
+}
+
+.ck-in::before {
+	inset: 0;
+	width: 100%;
+}
+
+.ck-in .ck-in__title {
+	font-size: clamp(28px, 8.8vw, 48px);
+}
+
+.ck-in.is-contact .ck-in__title {
+	font-size: clamp(24px, 7vw, 38px);
+}
+
+.ck-in :is(.ck-in__text, .ck-in__note) {
+	font-size: 15.5px;
+}
+
+.ck-in .ck-in__sheet {
+	justify-self: center;
+	margin-top: 26px;
+}
+
+.ck-in .ck-in__sheet text {
+	font-size: 26px;
+}
+
+.ck-in .ck-in__sheet :is(.ck-in-n1, .ck-in-n2) {
+	font-size: 21px;
+}
+
+.ck-in .ck-in__acts {
+	gap: 10px 16px;
+	margin-top: 20px;
+}
+
+.ck-in .ck-in__big {
+	font-size: clamp(34px, 12.4vw, 70px);
+}
+
+.ck-in .ck-in__cells {
+	gap: 2px 22px;
+	margin-top: 8px;
+}
+
+.ck-in .ck-in__cell {
+	font-size: clamp(15px, 4.6vw, 20px);
+}
+
+.ck-in .ck-in__chat ul {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ck-in .ck-in__find {
+	height: 62px;
+	margin-top: 22px;
+	padding: 6px;
+	padding-inline-start: 16px;
+	border-radius: 18px;
+}
+
+.ck-in .ck-in__find input {
+	padding-inline: 10px 6px;
+	font-size: 16px;
+}
+
+.ck-in .ck-in__ask {
+	width: 50px;
+	min-height: 50px;
+	padding: 0;
+	border-radius: 13px;
+}
+
+.ck-in .ck-in__ask > span:last-child {
+	display: none;
+}

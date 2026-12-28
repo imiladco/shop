@@ -1,0 +1,48 @@
+/* فقط در موبایل؛ مرزش را Assets از تنظیمات المنتور می‌گذارد */
+
+.ck-gt {
+	--ck-gt-art: 104px;
+}
+
+.ck-gt .ck-gt__title {
+	font-size: clamp(24px, 7vw, 38px);
+}
+
+.ck-gt .ck-gt__text {
+	margin-top: 6px;
+	font-size: 15.5px;
+}
+
+.ck-gt .ck-gt__list {
+	display: block;
+	margin-top: 14px;
+}
+
+.ck-gt .ck-gt__item {
+	display: grid;
+	grid-template-columns: var(--ck-gt-art) minmax(0, 1fr);
+	align-items: center;
+	gap: 0 18px;
+	padding-block: 18px;
+}
+
+.ck-gt .ck-gt__list > li + li::before {
+	inset: 0 0 auto;
+	width: auto;
+	height: 1px;
+}
+
+.ck-gt .ck-gt__art {
+	grid-row: 1 / span 3;
+	margin: 0;
+}
+
+.ck-gt .ck-gt__name {
+	grid-column: 2;
+	font-size: 17px;
+}
+
+.ck-gt :is(.ck-gt__about, .ck-gt__more) {
+	grid-column: 2;
+	margin: 0;
+}

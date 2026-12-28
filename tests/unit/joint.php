@@ -44,3 +44,11 @@ test( 'joint: editor template matches the renderer; controls', function () {
 	check_widget_controls( Joint::class, 'joint', [] );
 	T::true( '' !== Requirements::label( 'nested-elements' ) );
 } );
+
+test( 'joint: stays away from the pages that already say it', function () {
+	$GLOBALS['wp_is_page'] = 243;
+	T::eq( '', widget_html( Joint::class, [ 'hide_on' => [ '243' ] ] ) );
+	$GLOBALS['wp_is_page'] = 245;
+	T::contains( 'ck-jo', widget_html( Joint::class, [ 'hide_on' => [ '243' ] ] ) );
+	unset( $GLOBALS['wp_is_page'] );
+} );

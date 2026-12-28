@@ -353,7 +353,7 @@ if ( ! function_exists( 'wp_generate_password' ) ) {
 	function wp_generate_password( $len = 12, $special = true, $extra = false ) { static $n = 0; $n++; return substr( str_pad( 'abc' . $n, $len, 'x' ), 0, $len ); }
 }
 
-function is_page( $id = null ) { return null !== $id && (int) $id === (int) ( $GLOBALS['wp_is_page'] ?? 0 ); }
+function is_page( $id = null ) { return null !== $id && in_array( (int) ( $GLOBALS['wp_is_page'] ?? 0 ), array_map( 'intval', (array) $id ), true ); }
 function has_action( $hook, $cb = false ) { foreach ( (array) ( $GLOBALS['wp_actions'][ $hook ] ?? [] ) as $c ) { if ( $c === $cb ) { return 10; } } return false; }
 function remove_action( $hook, $cb, $prio = 10 ) { $GLOBALS['wp_actions'][ $hook ] = array_values( array_filter( (array) ( $GLOBALS['wp_actions'][ $hook ] ?? [] ), function ( $c ) use ( $cb ) { return $c !== $cb; } ) ); return true; }
 
@@ -376,3 +376,5 @@ class WC_Data_Store {
 		return array_slice( array_keys( array_filter( $GLOBALS['wc_products'], function ( $p ) use ( $term ) { return false !== mb_stripos( $p->get_name(), $term ); } ) ), 0, $limit );
 	}
 }
+function get_pages() { return []; }
+function wp_list_pluck( $list, $field, $key = null ) { return array_column( $list, $field, $key ); }

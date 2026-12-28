@@ -12,6 +12,7 @@ test( 'showcase: the mark is a window onto the photo', function () {
 	T::contains( 'class="ck-sw__button is-primary" href="/shop/"', $html );
 	T::eq( 4, substr_count( $html, '<dt>' ) );
 	T::contains( 'data-ck-sw', $html );
+	T::not_contains( 'ck-sw-axis', $html, 'no centre lines over the mark' );
 	preg_match_all( '/(?:url\(|href=")#([\w-]+)/', $html, $refs );
 	foreach ( array_unique( $refs[1] ) as $id ) {
 		T::contains( 'id="' . $id . '"', $html );

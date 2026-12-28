@@ -61,7 +61,7 @@ final class Renderer {
 			. '<linearGradient id="' . $id . '-shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
 			. '<radialGradient id="' . $id . '-spark"><stop stop-color="#fff"/><stop offset=".22" stop-color="#ffd98a"/><stop offset=".5" stop-color="#ffb21a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb21a" stop-opacity="0"/></radialGradient></defs>'
 			. '<g class="ck-sw-halo">' . $use . '/>' . $use . '/></g>'
-			. ( $c->dial ? '<g class="ck-sw-dial"><circle class="ck-sw-ring" cx="135" cy="135" r="207"/><g class="ck-sw-turn"><circle class="ck-sw-ticks" cx="135" cy="135" r="200" pathLength="360"/><circle class="ck-sw-ticks is-long" cx="135" cy="135" r="196" pathLength="360"/><circle class="ck-sw-arc" cx="135" cy="135" r="207" pathLength="360"/></g><path class="ck-sw-axis" d="M-76 135H346M135 -76V346"/></g>' : '' )
+			. ( $c->dial ? '<g class="ck-sw-dial"><circle class="ck-sw-ring" cx="135" cy="135" r="207"/><g class="ck-sw-turn"><circle class="ck-sw-ticks" cx="135" cy="135" r="200" pathLength="360"/><circle class="ck-sw-ticks is-long" cx="135" cy="135" r="196" pathLength="360"/><circle class="ck-sw-arc" cx="135" cy="135" r="207" pathLength="360"/></g></g>' : '' )
 			. '<g class="ck-sw-shadow">' . $use . '/></g><g class="ck-sw-body">' . $body . '</g>'
 			. '<g clip-path="url(#' . $id . '-c)"><rect x="-10" y="-40" width="290" height="350" fill="url(#' . $id . '-steel)"/>'
 			. ( '' !== $photo ? '<image class="ck-sw-photo" href="' . esc_url( $photo ) . '" x="-132" y="-64" width="524" height="400" preserveAspectRatio="xMidYMid slice"/>' : '' )

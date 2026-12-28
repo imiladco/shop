@@ -346,3 +346,8 @@
 		transition: none !important;
 	}
 }
+
+/* برگه‌ای که سکشن در آن خاموش است (hide_on) */
+.elementor-widget-cnckaran-joint:not(:has(.ck-jo)) {
+	display: none;
+}
